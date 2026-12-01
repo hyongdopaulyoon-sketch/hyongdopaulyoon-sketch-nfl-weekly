@@ -1755,6 +1755,9 @@ def main():
         star_of[gk] = P.fnum(b_.get("p_pick")) if b_ and b_.get("p_pick") else pp   # 펼침 머리 별점 — 발행 예측 확률(없으면 시장)
         # 킥오프 뒤 발행(기록용 · 집계 제외 — 10/18 Paul 「기록용으로 발행 요청한 건데」)은 꼬리표로 구분
         late_tag = ' <small class="muted" title="킥오프 뒤 발행 — 예측만 기록, 시즌 발행 예측 집계에서 빠짐">기록용(킥오프 뒤)</small>' if b_ and "기록용" in (b_.get("flag") or "") else ""
+        if b_ and (b_.get("flag") or "").startswith("소급"):   # 12/01 Paul 「전날 전전날 개임들도 정식으로 발행하고 복기해서 데이터 남기자」 — check_nfl --retro(f79a160)
+            late_tag = (' <small class="muted" title="세션 정지로 발행이 없던 경기 — 킥오프 전 마지막 판 값으로 뒤늦게 발행(12/01 Paul) · 시즌 발행 예측 집계에 포함 · '
+                        '판 시각 뒤 부상 보고·공식 비활성은 반영 전 값">소급</small>')
 
         def nm(t):   # 표·끝난 경기 줄의 팀 이름 — 우리 픽은 색
             return f'<span class="tn">{esc(name_kr(t))}</span>'   # 파란 글씨(우리 픽)는 발행문 칸에만(10/18 Paul 「너무 정신없으니」)
@@ -1973,7 +1976,7 @@ def main():
     for g in games:
         gk = f'{g["away"]}@{g["home"]}'
         b0 = preds.get(gk, {}).get("발행")
-        if b0 and not b0.get("flag"):
+        if b0 and not str(b0.get("flag") or "").startswith("킥오프 뒤"):   # 정식 발행(flag 없음 · 소급 · 상한 예외) — 「킥오프 뒤」 만 기록용
             continue
         try:
             ko = datetime.strptime(g.get("kickoff_utc", ""), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
