@@ -202,6 +202,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--week", type=int, required=True); ap.add_argument("--file", required=True); ap.add_argument("--record", action="store_true")
     ap.add_argument("--digest", help="귀속 대조 기준판(DIGEST-MMDD-HHMM.md 경로) — 기본은 발행문 머리의 판 시각으로 고름")
+    ap.add_argument("--retro", action="store_true", help="소급 발행(2026-12-01 Paul): 킥오프 지난 경기도 킥오프 전 판 값으로 쓴 발행문이면 flag 「소급(킥오프 전 판 값)」 으로 정식 집계에 기록 — 판단·새 정보 픽은 적지 않는다")
     a = ap.parse_args()
     wd = os.path.join(DATA, f"{SEASON}-w{a.week:02d}")
     games = rd(os.path.join(wd, "games.csv")); model = {f'{r["away"]}@{r["home"]}': r for r in rd(os.path.join(wd, "model.csv"))}
@@ -415,6 +416,10 @@ def main():
                 # 킥오프 전에 이미 기록된 발행 행이 있으면 그것이 정본 — 덮지 않는다. 판단·새 정보는 킥오프 뒤면 기록 안 함.
                 if k in _have:
                     print(f"  ⏭ {k}: 킥오프 지남 — 킥오프 전 기록이 있어 유지(덮지 않음)"); continue
+                if a.retro:   # 2026-12-01 Paul 「전날 전전날 게임들도 정식으로 발행하고 복기해서 데이터 남기자」: 세션 정지로 발행이 없던 경기 — 킥오프 전 판(--digest) 값으로 쓴 발행문을 집계에 넣되 꼬리표로 구분. 라인은 킥오프 전 시장 행 값.
+                    _mk = next((r for r in PR.N.rd(PR.path(a.week)) if r["game"] == k and r.get("src") == "시장"), {})
+                    PR.add_pub(a.week, k, pk, pp, sa, sh, flag=PR.RETRO_FLAG + (f" · {fl}" if fl else ""), line_home=_mk.get("line_home"), total_line=_mk.get("total_line"))
+                    print(f"  📝 {k}: 킥오프 지남 — 소급 발행({PR.RETRO_FLAG} · 집계 포함)으로 기록, 판단·새 정보 제외"); continue
                 PR.add_pub(a.week, k, pk, pp, sa, sh, flag="킥오프 뒤·기록용(집계 제외)" + (f" · {fl}" if fl else ""))
                 print(f"  📝 {k}: 킥오프 지남 — 예측만 기록용(집계 제외)으로 적음, 판단·새 정보 제외"); continue
             PR.add_pub(a.week, k, pk, pp, sa, sh, flag=fl)

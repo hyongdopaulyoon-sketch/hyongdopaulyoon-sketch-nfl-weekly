@@ -324,3 +324,15 @@ def test_active_names_drop_from_new_info_candidates():
     assert {"travis glover", "micah parsons", "bo melton"} <= act and "josh jacobs" not in act and "ty simpson" not in act
     assert SC.active_names("") == set() and SC.active_names("- 🏥 결장 명단: GB Out 1 — A.J. Brown(WR)") == set()
     assert "aj brown" in SC.active_names("★A.J. Brown(D → Active 10:02)")
+
+
+def test_add_pub_retro_flag_counts(tmp_path, monkeypatch):
+    """2026-12-01 소급 발행: flag 「소급(킥오프 전 판 값)」 은 「킥오프 뒤」 로 시작하지 않아 발행 집계에 들어가고, 라인은 넘겨준 킥오프 전 값을 쓴다."""
+    import os, predictions as PR
+    wd = tmp_path / "w"; wd.mkdir()
+    monkeypatch.setattr(PR.N, "week_dir", lambda w: str(wd)); monkeypatch.setattr(PR, "path", lambda w: str(wd / "predictions.csv"))
+    PR.N.wcsv(str(wd / "games.csv"), ["game_id", "away", "home", "kickoff_utc", "spread_home", "total"], [["g1", "DEN", "PIT", "2026-11-27T20:00Z", "", ""]])
+    PR.N.wcsv(str(wd / "predictions.csv"), PR.HDR, [])
+    PR.add_pub(12, "DEN@PIT", "DEN", 0.68, 21.0, 16.5, flag=PR.RETRO_FLAG, line_home="4.5", total_line="37.5")
+    r = PR.N.rd(str(wd / "predictions.csv"))[0]
+    assert r["flag"] == PR.RETRO_FLAG and not r["flag"].startswith("킥오프 뒤") and r["line_home"] == "4.5" and r["total_line"] == "37.5" and r["src"] == "발행"

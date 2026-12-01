@@ -72,7 +72,7 @@ def game_rows():
         act = (float(m.group(2)) - float(m.group(1))) if m else None
         win = "" if act is None or act == 0 else (h if act > 0 else a)
         if pb:
-            pw, pp, kind, at = pb.get("pick", ""), fnum(pb.get("p_pick")), ("기록용(킥오프 뒤)" if pb.get("flag") else "정식"), pb.get("made_at", "")
+            pw, pp, kind, at = pb.get("pick", ""), fnum(pb.get("p_pick")), ("기록용(킥오프 뒤)" if str(pb.get("flag", "")).startswith("킥오프 뒤") else "소급(킥오프 전 판 값)" if str(pb.get("flag", "")).startswith("소급") else "정식"), pb.get("made_at", "")
         else:
             pw, pp, kind, at = mk.get("pick", ""), fnum(mk.get("p_pick")), "소급(시장 값)", ""
         hit = "" if not win or not pw or kind.startswith("기록용") else ("W" if pw == win else "L")

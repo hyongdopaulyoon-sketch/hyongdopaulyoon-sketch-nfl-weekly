@@ -104,16 +104,19 @@ def record(week):
     print(f"predictions record week {week}: {len(keep)}행")
 
 
-def add_pub(week, game, pick, p, sa, sh, made_at="", flag=""):
-    """발행 세션 예측 한 줄(check_nfl --record 가 부른다)."""
+RETRO_FLAG = "소급(킥오프 전 판 값)"   # 2026-12-01: 세션 정지로 발행이 없던 경기를 킥오프 전 판 값으로 뒤늦게 발행 — 집계 포함(「킥오프 뒤」 로 시작하지 않는다) · 꼬리표로 구분
+
+
+def add_pub(week, game, pick, p, sa, sh, made_at="", flag="", line_home=None, total_line=None):
+    """발행 세션 예측 한 줄(check_nfl --record 가 부른다). line_home·total_line 을 주면 games.csv 대신 그 값(소급 발행 — 킥오프 전 시장 행 라인)."""
     rows = N.rd(path(week)); keep = {(r["game"], r["src"]): r for r in rows}
     games = {f'{g["away"]}@{g["home"]}': g for g in N.rd(os.path.join(N.week_dir(week), "games.csv"))}
     g = games.get(game, {})
     keep[(game, "발행")] = {k: "" for k in HDR} | dict(game_id=g.get("game_id", ""), week=week, game=game, kickoff_utc=g.get("kickoff_utc", ""),
                                                     made_at=made_at or datetime.now().strftime("%m-%d %H:%M"), src="발행", pick=pick,
                                                     p_pick=f"{p:.3f}" if p is not None else "", score_away=f"{sa:.1f}" if sa is not None else "",
-                                                    score_home=f"{sh:.1f}" if sh is not None else "", line_home=g.get("spread_home", ""),
-                                                    total_line=g.get("total", ""), flag=flag)
+                                                    score_home=f"{sh:.1f}" if sh is not None else "", line_home=(line_home if line_home not in (None, "") else g.get("spread_home", "")),
+                                                    total_line=(total_line if total_line not in (None, "") else g.get("total", "")), flag=flag)
     N.wcsv(path(week), HDR, [[r.get(k, "") for k in HDR] for r in keep.values()])
 
 
