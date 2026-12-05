@@ -1,21 +1,31 @@
 {
 "JAX@CHI": {
 "spread_home": "-3.0",
-"total": "44.5",
-"ml": "+140/-166",
+"total": "43.5",
+"ml": "+141/-167",
 "qb": {
 "JAX": "Trevor Lawrence",
 "CHI": "Caleb Williams"
 },
 "out": {
-"JAX": [],
-"CHI": []
+"JAX": [
+"Bhayshul Tuten",
+"Brenton Strange",
+"Jarrian Jones",
+"Parker Washington",
+"Walker Little",
+"Wyatt Milum"
+],
+"CHI": [
+"Colston Loveland",
+"Hayden Large"
+]
 }
 },
 "CAR@MIN": {
 "spread_home": "-7.0",
 "total": "44.5",
-"ml": "+255/-315",
+"ml": "+266/-329",
 "qb": {
 "CAR": "Bryce Young",
 "MIN": "Kirk Cousins"
@@ -24,22 +34,35 @@
 "CAR": [
 "Xavier Legette"
 ],
-"MIN": []
+"MIN": [
+"Blake Cashman",
+"Isaiah Rodgers"
+]
 }
 },
 "HOU@PIT": {
-"spread_home": "2.5",
+"spread_home": "1.5",
 "total": "37.5",
-"ml": "-133/+114",
+"ml": "-130/+112",
 "qb": {
 "HOU": "C.J. Stroud",
 "PIT": "Mason Rudolph"
 },
 "out": {
-"HOU": [],
+"HOU": [
+"Danielle Hunter",
+"Jacob Hummel",
+"Jake Hansen",
+"Kayshon Boutte",
+"Nikko Remigio"
+],
 "PIT": [
 "Ben Skowronek",
+"Brandin Echols",
+"DeShon Elliott",
 "Derrick Harmon",
+"Gennings Dunker",
+"Jack Sawyer",
 "Mason McCormick"
 ]
 }
@@ -47,7 +70,7 @@
 "BUF@NE": {
 "spread_home": "8.5",
 "total": "44.5",
-"ml": "-522/+398",
+"ml": "-523/+398",
 "qb": {
 "BUF": "Josh Allen",
 "NE": "Tommy DeVito"
@@ -55,7 +78,11 @@
 "out": {
 "BUF": [],
 "NE": [
-"A.J. Brown"
+"A.J. Brown",
+"Carlton Davis III",
+"Christian Barmore",
+"Drake Maye",
+"Romeo Doubs"
 ]
 }
 },
@@ -69,12 +96,20 @@
 },
 "out": {
 "LAC": [
+"Brenen Thompson",
+"Daiyan Henley",
 "Deane Leonard",
+"Derius Davis",
 "Isas Waxter",
+"Kimani Vidal",
+"Logan Taylor",
 "Rodney Shelley"
 ],
 "TB": [
-"Benjamin Morrison"
+"Antoine Winfield Jr.",
+"Benjamin Morrison",
+"Jalen McMillan",
+"Josh Hayes"
 ]
 }
 },
@@ -113,8 +148,12 @@
 "NO": "Spencer Rattler"
 },
 "out": {
-"GB": [],
-"NO": []
+"GB": [
+"Jonathan Ford"
+],
+"NO": [
+"Tyler Shough"
+]
 }
 },
 "WAS@TEN": {
@@ -126,8 +165,19 @@
 "TEN": "Cam Ward"
 },
 "out": {
-"WAS": [],
+"WAS": [
+"Ale Kaho",
+"Amik Robertson",
+"Antonio Williams",
+"Dyami Brown",
+"Luke McCaffrey"
+],
 "TEN": [
+"Chandler Zavala",
+"Chimere Dike",
+"Dan Moore Jr.",
+"Fernando Carmona",
+"Jackson Slater",
 "Tyjae Spears",
 "Wan'Dale Robinson"
 ]
@@ -143,36 +193,46 @@
 },
 "out": {
 "MIA": [
+"Austin Jackson",
+"Bradley Pinion",
+"Jared Wayne",
 "Jordan Phillips",
 "Malik Washington",
 "Zeek Biggers"
 ],
 "DEN": [
+"Caleb Lohner",
+"RJ Harvey",
 "Sai'vion Jones"
 ]
 }
 },
 "SF@NYG": {
-"spread_home": "7.0",
+"spread_home": "6.5",
 "total": "46.5",
-"ml": "-327/+264",
+"ml": "-302/+246",
 "qb": {
 "SF": "Brock Purdy",
 "NYG": "J.J. McCarthy"
 },
 "out": {
 "SF": [
-"Colton McKivitz"
+"Colton McKivitz",
+"Deebo Samuel Sr."
 ],
 "NYG": [
-"Greg Newsome II"
+"Cam Skattebo",
+"Greg Newsome II",
+"Korie Black",
+"Tavierre Thomas",
+"Tyrone Tracy Jr."
 ]
 }
 },
 "CIN@CLE": {
 "spread_home": "7.0",
-"total": "41.5",
-"ml": "-361/+289",
+"total": "40.5",
+"ml": "-355/+284",
 "qb": {
 "CIN": "Joe Burrow",
 "CLE": "Shedeur Sanders"
@@ -182,15 +242,42 @@
 "Oren Burks"
 ],
 "CLE": [
+"Derek Barnett",
 "Deshaun Watson",
+"Malachi Corley",
 "Michael Burton"
+]
+}
+},
+"PHI@ARI": {
+"spread_home": "3.5",
+"total": "37.5",
+"ml": "-186/+156",
+"qb": {
+"PHI": "Joe Milton III",
+"ARI": "Kedon Slovis"
+},
+"out": {
+"PHI": [
+"Dallas Goedert",
+"Jonathan Jones",
+"Marcus Epps",
+"Tank Bigsby",
+"Zack Baun"
+],
+"ARI": [
+"Andrew Wingard",
+"Bam Knight",
+"Carson Beck",
+"Cody Simon",
+"Jeremiyah Love"
 ]
 }
 },
 "DAL@SEA": {
 "spread_home": "-6.5",
 "total": "51.5",
-"ml": "+239/-293",
+"ml": "+240/-295",
 "qb": {
 "DAL": "Dak Prescott",
 "SEA": "Sam Darnold"
@@ -216,27 +303,16 @@
 "out": {
 "DET": [
 "Aidan Hutchinson",
+"Ennis Rakestraw Jr.",
+"Isiah Pacheco",
+"Malcolm Rodriguez",
 "Skyler Gill-Howard"
 ],
-"ATL": []
-}
-},
-"PHI@ARI": {
-"spread_home": "4.5",
-"total": "37.5",
-"ml": "-213/+178",
-"qb": {
-"PHI": "Joe Milton III",
-"ARI": "Kedon Slovis"
-},
-"out": {
-"PHI": [
-"Zack Baun"
-],
-"ARI": [
-"Andrew Wingard"
+"ATL": [
+"Billy Bowman Jr.",
+"Jahan Dotson"
 ]
 }
 },
-"_stamp": "12-04 13:52"
+"_stamp": "12-05 00:05"
 }
