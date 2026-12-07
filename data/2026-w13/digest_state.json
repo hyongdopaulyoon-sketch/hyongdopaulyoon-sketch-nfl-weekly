@@ -1,8 +1,8 @@
 {
 "JAX@CHI": {
 "spread_home": "-3.0",
-"total": "43.5",
-"ml": "+141/-167",
+"total": "42.5",
+"ml": "?/?",
 "qb": {
 "JAX": "Trevor Lawrence",
 "CHI": "Caleb Williams"
@@ -12,38 +12,64 @@
 "Bhayshul Tuten",
 "Brenton Strange",
 "Jarrian Jones",
+"Kaevon Merriweather",
 "Parker Washington",
 "Walker Little",
 "Wyatt Milum"
 ],
 "CHI": [
 "Colston Loveland",
-"Hayden Large"
+"Hayden Large",
+"Kyler Gordon"
 ]
 }
 },
 "CAR@MIN": {
-"spread_home": "-7.0",
+"spread_home": "-6.5",
 "total": "44.5",
-"ml": "+266/-329",
+"ml": "?/?",
 "qb": {
 "CAR": "Bryce Young",
 "MIN": "Kirk Cousins"
 },
 "out": {
-"CAR": [
-"Xavier Legette"
-],
+"CAR": [],
 "MIN": [
 "Blake Cashman",
-"Isaiah Rodgers"
+"Isaiah Rodgers",
+"Myles Price"
+]
+}
+},
+"DET@ATL": {
+"spread_home": "6.5",
+"total": "54.5",
+"ml": "?/?",
+"qb": {
+"DET": "Jared Goff",
+"ATL": "Andy Dalton"
+},
+"out": {
+"DET": [
+"Derrick Moore",
+"Ennis Rakestraw Jr.",
+"Isiah Pacheco",
+"Malcolm Rodriguez",
+"Skyler Gill-Howard"
+],
+"ATL": [
+"Billy Bowman Jr.",
+"Divine Deablo",
+"Divine Deablo",
+"Jahan Dotson",
+"Michael Penix Jr."
 ]
 }
 },
 "HOU@PIT": {
-"spread_home": "1.5",
-"total": "37.5",
-"ml": "-130/+112",
+"spread_home": "2.5",
+"total": "36.5",
+"ml": "?/?",
 "qb": {
 "HOU": "C.J. Stroud",
 "PIT": "Mason Rudolph"
@@ -61,55 +87,27 @@
 "Brandin Echols",
 "DeShon Elliott",
 "Derrick Harmon",
-"Gennings Dunker",
-"Jack Sawyer",
-"Mason McCormick"
+"Jack Sawyer"
 ]
 }
 },
 "BUF@NE": {
 "spread_home": "8.5",
 "total": "44.5",
-"ml": "-523/+398",
+"ml": "?/?",
 "qb": {
 "BUF": "Josh Allen",
 "NE": "Tommy DeVito"
 },
 "out": {
-"BUF": [],
+"BUF": [
+"T.J. Sanders"
+],
 "NE": [
 "A.J. Brown",
 "Carlton Davis III",
 "Christian Barmore",
-"Drake Maye",
-"Romeo Doubs"
-]
-}
-},
-"LAC@TB": {
-"spread_home": "-6.0",
-"total": "41.5",
-"ml": "+247/-304",
-"qb": {
-"LAC": "DJ Uiagalelei",
-"TB": "Baker Mayfield"
-},
-"out": {
-"LAC": [
-"Brenen Thompson",
-"Daiyan Henley",
-"Deane Leonard",
-"Derius Davis",
-"Isas Waxter",
-"Kimani Vidal",
-"Logan Taylor",
-"Rodney Shelley"
-],
-"TB": [
-"Antoine Winfield Jr.",
-"Benjamin Morrison",
-"Jalen McMillan",
-"Josh Hayes"
+"Drake Maye"
 ]
 }
 },
@@ -139,27 +137,10 @@
 ]
 }
 },
-"GB@NO": {
-"spread_home": "5.5",
-"total": "43.5",
-"ml": "-274/+225",
-"qb": {
-"GB": "Jordan Love",
-"NO": "Spencer Rattler"
-},
-"out": {
-"GB": [
-"Jonathan Ford"
-],
-"NO": [
-"Tyler Shough"
-]
-}
-},
 "WAS@TEN": {
 "spread_home": "3.5",
-"total": "43.5",
-"ml": "-202/+169",
+"total": "41.5",
+"ml": "?/?",
 "qb": {
 "WAS": "Jayden Daniels",
 "TEN": "Cam Ward"
@@ -169,24 +150,23 @@
 "Ale Kaho",
 "Amik Robertson",
 "Antonio Williams",
-"Dyami Brown",
 "Luke McCaffrey"
 ],
 "TEN": [
+"Alontae Taylor",
 "Chandler Zavala",
 "Chimere Dike",
 "Dan Moore Jr.",
-"Fernando Carmona",
 "Jackson Slater",
-"Tyjae Spears",
-"Wan'Dale Robinson"
+"John Franklin-Myers",
+"Terrell Burgess"
 ]
 }
 },
 "MIA@DEN": {
 "spread_home": "-16.5",
-"total": "36.5",
-"ml": "+890/-1540",
+"total": "37.5",
+"ml": "?/?",
 "qb": {
 "MIA": "Kyle McCord",
 "DEN": "Bo Nix"
@@ -196,21 +176,19 @@
 "Austin Jackson",
 "Bradley Pinion",
 "Jared Wayne",
-"Jordan Phillips",
 "Malik Washington",
-"Zeek Biggers"
+"Willie Gay Jr."
 ],
 "DEN": [
 "Caleb Lohner",
-"RJ Harvey",
 "Sai'vion Jones"
 ]
 }
 },
 "SF@NYG": {
-"spread_home": "6.5",
-"total": "46.5",
-"ml": "-302/+246",
+"spread_home": "7.0",
+"total": "47.5",
+"ml": "?/?",
 "qb": {
 "SF": "Brock Purdy",
 "NYG": "J.J. McCarthy"
@@ -218,10 +196,13 @@
 "out": {
 "SF": [
 "Colton McKivitz",
-"Deebo Samuel Sr."
+"Deebo Samuel Sr.",
+"Dominick Puni"
 ],
 "NYG": [
+"Abdul Carter",
 "Cam Skattebo",
+"Francis Mauigoa",
 "Greg Newsome II",
 "Korie Black",
 "Tavierre Thomas",
@@ -229,30 +210,76 @@
 ]
 }
 },
+"GB@NO": {
+"spread_home": "6.5",
+"total": "44.5",
+"ml": "?/?",
+"qb": {
+"GB": "Jordan Love",
+"NO": "Spencer Rattler"
+},
+"out": {
+"GB": [
+"Jonathan Ford",
+"Kevin Zeitler"
+],
+"NO": [
+"Martin Emerson",
+"Quincy Riley",
+"Tyler Shough"
+]
+}
+},
+"LAC@TB": {
+"spread_home": "-6.0",
+"total": "41.5",
+"ml": "?/?",
+"qb": {
+"LAC": "Justin Herbert",
+"TB": "Baker Mayfield"
+},
+"out": {
+"LAC": [
+"Brenen Thompson",
+"Bud Dupree",
+"Daiyan Henley",
+"Deane Leonard",
+"Derius Davis",
+"Isas Waxter",
+"Kimani Vidal",
+"Logan Taylor"
+],
+"TB": [
+"Antoine Winfield Jr.",
+"Benjamin Morrison",
+"Josh Hayes"
+]
+}
+},
 "CIN@CLE": {
 "spread_home": "7.0",
-"total": "40.5",
-"ml": "-355/+284",
+"total": "39.5",
+"ml": "?/?",
 "qb": {
 "CIN": "Joe Burrow",
 "CLE": "Shedeur Sanders"
 },
 "out": {
 "CIN": [
-"Oren Burks"
+"Demetrius Knight Jr.",
+"Tee Higgins"
 ],
 "CLE": [
 "Derek Barnett",
 "Deshaun Watson",
-"Malachi Corley",
-"Michael Burton"
+"Malachi Corley"
 ]
 }
 },
 "PHI@ARI": {
 "spread_home": "3.5",
-"total": "37.5",
-"ml": "-186/+156",
+"total": "38.5",
+"ml": "?/?",
 "qb": {
 "PHI": "Joe Milton III",
 "ARI": "Kedon Slovis"
@@ -262,57 +289,45 @@
 "Dallas Goedert",
 "Jonathan Jones",
 "Marcus Epps",
-"Tank Bigsby",
-"Zack Baun"
+"Tank Bigsby"
 ],
 "ARI": [
-"Andrew Wingard",
 "Bam Knight",
 "Carson Beck",
 "Cody Simon",
-"Jeremiyah Love"
+"Eku Leota",
+"Jeremiyah Love",
+"Jon Gaines II",
+"Max Melton"
 ]
 }
 },
 "DAL@SEA": {
-"spread_home": "-6.5",
+"spread_home": "-6.0",
 "total": "51.5",
-"ml": "+240/-295",
+"ml": "+224/-272",
 "qb": {
 "DAL": "Dak Prescott",
 "SEA": "Sam Darnold"
 },
 "out": {
 "DAL": [
-"DaRon Bland"
+"DaRon Bland",
+"Jake Ferguson",
+"Jonathan Mingo",
+"KaVontae Turpin",
+"LT Overton",
+"TJ Bass"
 ],
 "SEA": [
+"Abraham Lucas",
+"Anthony Bradford",
 "Drew Lock",
-"George Holani"
+"George Holani",
+"Jadarian Price",
+"Jarran Reed"
 ]
 }
 },
-"DET@ATL": {
-"spread_home": "6.5",
-"total": "53.5",
-"ml": "-317/+254",
-"qb": {
-"DET": "Jared Goff",
-"ATL": "Michael Penix Jr."
-},
-"out": {
-"DET": [
-"Aidan Hutchinson",
-"Ennis Rakestraw Jr.",
-"Isiah Pacheco",
-"Malcolm Rodriguez",
-"Skyler Gill-Howard"
-],
-"ATL": [
-"Billy Bowman Jr.",
-"Jahan Dotson"
-]
-}
-},
-"_stamp": "12-05 00:05"
+"_stamp": "12-07 14:18"
 }
