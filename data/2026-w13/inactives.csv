@@ -149,7 +149,6 @@ DET@ATL,ATL,James Pearce Jr.,LB,Active,,,2026-12-04T19:02,0,0,29
 DET@ATL,ATL,Mike Ford Jr.,CB,Active,,,2026-12-03T03:04,0,0,
 DET@ATL,ATL,Khalil Herbert,RB,Active,,,2026-12-02T02:37,0,0,16
 DET@ATL,ATL,Jammie Robinson,S,Active,,,2026-12-01T19:51,0,1,62
-JAX@CHI,JAX,Matt Dickerson,DE,Out,IR · Undisclosed,Not Specified,2026-12-07T22:00,0,0,20
 JAX@CHI,JAX,Travis Hunter,WR,Active,,,2026-12-07T17:17,0,1,94
 JAX@CHI,JAX,Brenton Strange,TE,Out,Concussion,Concussion,2026-12-07T16:24,0,1,70
 JAX@CHI,JAX,Bhayshul Tuten,RB,Out,Ankle,Not Specified,2026-12-07T16:24,0,0,43
@@ -228,6 +227,7 @@ CIN@CLE,CIN,Cam Grandy,TE,Active,,,2026-11-24T12:38,0,0,8
 CIN@CLE,CIN,Oren Burks,LB,Out,IR · Groin,Not Specified,2026-11-21T19:53,0,0,
 CIN@CLE,CIN,Cashius Howell,DE,Out,IR · Wrist,Surgery,2026-11-04T01:35,0,0,
 CIN@CLE,CIN,Erick All Jr.,TE,Out,IR · Knee - ACL,Surgery,2026-10-28T19:05,0,0,
+CIN@CLE,CLE,Easton Mascarenas-Arnold,LB,Active,,,2026-12-07T22:32,0,0,21
 CIN@CLE,CLE,Malachi Corley,WR,Out,Quadriceps,Not Specified,2026-12-07T16:13,0,0,23
 CIN@CLE,CLE,Derek Barnett,DE,Out,Hamstring,Not Specified,2026-12-07T16:13,0,0,30
 CIN@CLE,CLE,Parker Brailsford,C,Active,,,2026-12-07T16:13,0,0,
@@ -252,7 +252,6 @@ CIN@CLE,CLE,Elgton Jenkins,C,Active,,,2026-12-04T23:08,0,1,100
 CIN@CLE,CLE,Austin Barber,OT,Active,,,2026-12-04T23:08,0,1,100
 CIN@CLE,CLE,Grant Delpit,S,Active,,,2026-12-03T21:35,0,1,97
 CIN@CLE,CLE,Dillon Bell,WR,Active,,,2026-12-01T20:51,0,0,
-CIN@CLE,CLE,Maliek Collins,DT,Active,,,2026-12-01T16:30,0,1,63
 WAS@TEN,WAS,Jayden Daniels,QB,Questionable,Ankle,Sprain,2026-12-07T20:07,0,1,71
 WAS@TEN,WAS,Antonio Williams,WR,Out,Knee - Meniscus,Surgery,2026-12-07T16:49,0,1,77
 WAS@TEN,WAS,Luke McCaffrey,WR,Out,Neck,Stinger,2026-12-07T16:49,0,0,9
@@ -355,6 +354,7 @@ GB@NO,NO,Alvin Kamara,RB,Active,,,2026-11-30T04:22,0,0,13
 GB@NO,NO,Mike Reid,CB,Active,,,2026-11-29T16:43,0,0,
 GB@NO,NO,Pete Werner,LB,Active,,,2026-11-28T00:19,0,0,55
 GB@NO,NO,Erik McCoy,C,Active,,,2026-11-27T02:05,0,1,100
+SF@NYG,SF,C.J. West,DT,Out,Knee,Not Specified,2026-12-07T23:06,0,0,28
 SF@NYG,SF,Deebo Samuel Sr.,WR,Out,Shoulder,Soreness,2026-12-07T16:46,0,0,59
 SF@NYG,SF,Khalid Kareem,DE,Active,,,2026-12-07T16:46,0,0,
 SF@NYG,SF,Ephesians Prysock,CB,Active,,,2026-12-07T16:46,0,0,19
@@ -367,7 +367,6 @@ SF@NYG,SF,Keenan Allen,WR,Active,,,2026-12-06T22:27,0,0,58
 SF@NYG,SF,Brock Purdy,QB,Active,,,2026-12-06T21:52,0,1,94
 SF@NYG,SF,Christian McCaffrey,RB,Active,,,2026-12-06T21:51,0,1,77
 SF@NYG,SF,Malik Mustapha,S,Out,Forearm,Surgery,2026-12-06T21:36,0,0,52
-SF@NYG,SF,C.J. West,DT,Questionable,Knee,Not Specified,2026-12-06T21:12,0,0,28
 SF@NYG,SF,Dominick Puni,G,Out,Knee,Bruise,2026-12-06T17:29,0,1,84
 SF@NYG,SF,DeForest Buckner,DT,Active,,,2026-12-06T17:03,0,1,66
 SF@NYG,SF,Mac Jones,QB,Active,,,2026-12-06T16:43,0,0,56
@@ -380,6 +379,7 @@ SF@NYG,SF,De'Zhaun Stribling,WR,Out,IR · Ankle,Surgery,2026-12-02T19:36,0,0,
 SF@NYG,SF,Jacob Cowing,WR,Active,,,2026-12-02T03:06,0,0,9
 SF@NYG,SF,Demarcus Robinson,WR,Active,,,2026-12-02T02:52,0,0,28
 SF@NYG,SF,Nick Bosa,DE,Active,,,2026-12-01T18:48,0,1,66
+SF@NYG,NYG,Malik Nabers,WR,Active,,,2026-12-07T22:29,0,1,73
 SF@NYG,NYG,Tyrone Tracy Jr.,RB,Out,IR · Hamstring,Strain,2026-12-07T21:04,0,0,
 SF@NYG,NYG,Cam Skattebo,RB,Out,Calf,Not Specified,2026-12-07T20:54,0,1,69
 SF@NYG,NYG,Tavierre Thomas,S,Out,Hamstring,Not Specified,2026-12-07T16:43,0,0,
@@ -390,9 +390,7 @@ SF@NYG,NYG,J.C. Davis,OT,Active,,,2026-12-07T16:43,0,0,
 SF@NYG,NYG,Jameis Winston,QB,Active,,,2026-12-07T16:32,0,0,6
 SF@NYG,NYG,Malachi Fields,WR,Active,,,2026-12-07T16:19,0,1,86
 SF@NYG,NYG,Darnell Mooney,WR,Active,,,2026-12-06T23:12,0,0,59
-SF@NYG,NYG,Devin Singletary,RB,Active,,,2026-12-06T22:40,0,0,47
 SF@NYG,NYG,J.J. McCarthy,QB,Active,,,2026-12-06T22:36,0,1,94
-SF@NYG,NYG,Malik Nabers,WR,Active,,,2026-12-06T22:29,0,1,73
 SF@NYG,NYG,Isaiah Likely,TE,Active,,,2026-12-06T22:26,0,1,78
 SF@NYG,NYG,Dru Phillips,CB,Active,,,2026-12-06T20:48,0,0,
 SF@NYG,NYG,Colton Hood,CB,Questionable,Concussion,Concussion,2026-12-06T20:34,0,0,4
@@ -405,6 +403,7 @@ SF@NYG,NYG,Jordan Stout,P,Active,,,2026-12-04T22:19,0,0,
 SF@NYG,NYG,Jevon Holland,S,Active,,,2026-12-03T21:20,0,1,100
 SF@NYG,NYG,DJ Reader,DT,Active,,,2026-12-03T21:20,0,1,67
 SF@NYG,NYG,Tyler Nubin,S,Active,,,2026-12-03T03:22,0,0,8
+SF@NYG,NYG,Shelby Harris,DT,Active,,,2026-12-03T03:00,0,1,67
 LAC@TB,LAC,David Njoku,TE,Active,,,2026-12-07T17:08,0,0,44
 LAC@TB,LAC,Keaton Mitchell,RB,Active,,,2026-12-07T16:55,0,0,21
 LAC@TB,LAC,Tre' Harris,WR,Active,,,2026-12-07T16:42,0,1,64
@@ -509,6 +508,7 @@ MIA@DEN,DEN,Sai'vion Jones,DE,Out,IR · Hamstring,Not Specified,2026-11-27T02:24
 MIA@DEN,DEN,Jonah Elliss,LB,Out,IR · Ankle,Not Specified,2026-11-25T00:37,0,0,
 MIA@DEN,DEN,Eyioma Uwazurike,DE,Out,IR · Shoulder,Not Specified,2026-11-08T03:38,0,0,
 MIA@DEN,DEN,Nick Gargiulo,G,Out,Knee - ACL,Surgery,2026-08-31T23:24,0,0,
+PHI@ARI,PHI,Jalen Hurts,QB,Out,IR · Calf,Not Specified,2026-12-07T22:11,0,0,
 PHI@ARI,PHI,Riq Woolen,CB,Questionable,Undisclosed,Not Specified,2026-12-07T20:39,0,1,84
 PHI@ARI,PHI,Eli Stowers,TE,Active,,,2026-12-07T18:12,0,0,29
 PHI@ARI,PHI,Will Shipley,RB,Active,,,2026-12-07T17:53,0,0,56
@@ -528,7 +528,6 @@ PHI@ARI,PHI,AJ Dillon,RB,Active,,,2026-12-06T01:21,0,0,15
 PHI@ARI,PHI,Tank Bigsby,RB,Out,IR · Abdomen,Surgery,2026-12-05T21:16,0,0,
 PHI@ARI,PHI,Arnold Ebiketie,LB,Active,,,2026-12-05T02:25,0,0,39
 PHI@ARI,PHI,Cooper DeJean,CB,Active,,,2026-12-05T01:13,0,1,68
-PHI@ARI,PHI,Jalen Hurts,QB,Out,IR · Calf,Not Specified,2026-12-05T00:32,0,0,
 PHI@ARI,PHI,Smael Mondon Jr.,LB,Active,,,2026-12-04T22:02,0,1,60
 PHI@ARI,PHI,Drew Kendall,C,Active,,,2026-12-04T22:02,0,1,100
 PHI@ARI,PHI,Markel Bell,OT,Active,,,2026-12-04T22:02,0,1,100
@@ -714,6 +713,7 @@ HOU@PIT,PIT,Payton Wilson,LB,Active,,,2026-11-29T19:06,0,1,89
 HOU@PIT,PIT,T.J. Watt,LB,Active,,,2026-11-29T18:58,0,1,76
 HOU@PIT,PIT,Jalen Ramsey,CB,Active,,,2026-11-29T18:45,0,1,99
 HOU@PIT,PIT,Max Hurleman,WR,Active,,,2026-11-29T02:08,0,0,24
+JAX@CHI,JAX,Matt Dickerson,DE,Out,IR · Undisclosed,Not Specified,2026-12-07T22:00,0,0,20
 KC@LA,LA,Bill Murray,G,Out,IR · Achilles,Not Specified,2026-11-29T01:39,0,1,68
 DET@ATL,DET,Skyler Gill-Howard,DT,Out,IR · Knee,Surgery,2026-11-26T03:23,0,0,47
 DET@ATL,ATL,Delarrin Turner-Yell,S,Out,IR · Wrist,Surgery,2026-12-01T01:27,0,0,
