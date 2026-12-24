@@ -16,6 +16,7 @@ import team_hex as TH   # noqa: E402  11/15 육각형(선수 위주)
 import team_track as TT   # noqa: E402  11/16 팀별 기록(추적기 「팀별」 시트와 같은 값)
 import recent_chart as RC   # noqa: E402  11/19 최근 10경기 점수 차 막대(11주차~)
 import sack_allow_watch as AW   # noqa: E402  11/26 Paul 「보드에도 색 허용률 차 보이게 해줘」(값만)
+import board3d as B3   # noqa: E402  12/24 Paul 「보드 3d화해주고 업그레이드시켜줘」 — 입체는 그림·판에만(16주차~)
 import backup_board as BB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 🧾 백업·대체 선수 기록(다이제스트 줄 그대로 · 16주차~ · 값만)
 
 KR = N.TEAM_KR
@@ -1784,6 +1785,12 @@ def main():
                               + (" — 시장과 반대" if d_["pick"] != m_["pick"] else "") + "</div>")
             elif d_ and d_["pick"] != m_["pick"]:
                 pred_html += f'<div class="sub">우리 모델은 {esc(d_["pick"])} 쪽 — 시장과 반대(덜 정확한 두 번째 의견)</div>'
+            if B3.on(a.week):   # 12/24 「보드 3d화」 — 이길 확률 입체 게이지(숫자는 막대 밖 글자 · 위 글과 같은 값)
+                def _pa(r):
+                    p_ = P.fnum(r.get("p_pick")) if r else None
+                    return None if p_ is None or r.get("pick") not in (A, H) else (p_ if r["pick"] == A else 1 - p_)
+                pred_html += B3.gauge(A, H, [("시장", _pa(m_)), ("발행" + ("(기록용)" if b_ and "기록용" in (b_.get("flag") or "") else ""), _pa(b_)),
+                                             ("우리 모델", _pa(d_))], pick_t)
             pred_html += "</div>"
         # ── 결론 줄(낱말만, 근거는 title)
         items = []
@@ -1820,6 +1827,8 @@ def main():
         else:
             so_cell, so_line = '<td data-s=""><span class="muted">—</span></td>', ""
         hex_html = TH.block(A, H, pick_t, hexv.get(gk)) if hexv else ""
+        if B3.on(a.week):   # 12/24 「보드 3d화」 — 기울인 바닥·두께·그림자(값·표는 그대로)
+            hex_html = B3.hex3d(hex_html)
         try:   # 팀별 기록(11/16 Paul 「보드에도 팀별 기록 넣어줘」) — 값만, 설명은 머리 안내에 한 번
             _tl = [TT.team_line(t).split(" — ", 1) for t in (A, H)]
             _tb = TT.table()[0]
@@ -1845,7 +1854,7 @@ def main():
             print("팀별 기록 생략:", e_, file=sys.stderr)
             tt_line = ""
         try:   # 최근 10경기 점수 차 막대(11/19 Paul 「nfl보드도 똑같이」 · 11주차~ · 값만)
-            rc_html = RC.team_block(a.week, A, H, pick_t)
+            rc_html = RC.team_block(a.week, A, H, pick_t, d3=B3.on(a.week))
         except Exception as e_:
             print("최근 경기 차트 생략:", e_, file=sys.stderr)
             rc_html = ""
@@ -2190,19 +2199,20 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
 @media (max-width:420px){{h1{{font-size:2rem}}.grid{{grid-template-columns:1fr}}}}
 {EXTRA_CSS}
 {BB.CSS if a.week >= BB.FROM_WEEK else ""}
+{B3.CSS if B3.on(a.week) else ""}
 {logo_css}
 </style>
 <div class="wrap">
   <div class="top"><h1>NFL {a.week}주차 보드</h1><div class="muted">갱신 {now} PT · 표시 전용(정본: 다이제스트·발행문) · 시간은 PT(캘리포니아)</div></div>
   {week_nav(a.week)}
   <div class="chips">
-    <div class="stat"><span class="k">승자 예측 시즌</span><span class="v">{ms.get("w", 0) - wm.get("w", 0) + live_wl[0]}-{ms.get("l", 0) - wm.get("l", 0) + live_wl[1]}</span></div>
-    <div class="stat"><span class="k">승자 예측 이번 주</span><span class="v">{live_wl[0]}-{live_wl[1]}</span></div>
+    <div class="stat{" tilt3" if B3.on(a.week) else ""}"><span class="k">승자 예측 시즌</span><span class="v">{ms.get("w", 0) - wm.get("w", 0) + live_wl[0]}-{ms.get("l", 0) - wm.get("l", 0) + live_wl[1]}</span></div>
+    <div class="stat{" tilt3" if B3.on(a.week) else ""}"><span class="k">승자 예측 이번 주</span><span class="v">{live_wl[0]}-{live_wl[1]}</span></div>
   </div>
   {aw_line}
   <div class="headline">{headline}</div>
   {unrec_html}<h2>{a.week}주차 전체 경기 <span class="muted" style="font-size:.9rem">— 머리 누르면 정렬 · 줄 누르면 바로 아래 펼침(다시 누르면 접힘)</span></h2>
-  {RC.CSS}{RC.logo_defs(logo_uri)}{cmp_tbl}
+  {RC.CSS}{RC.logo_defs(logo_uri)}{B3.DEFS if B3.on(a.week) else ""}{cmp_tbl}
   <section class="legend">
     <div><b>읽는 법</b> — 점선 밑줄 낱말에 손가락·마우스를 대면 뜻이 나와요.</div>
     <div><span class="star">★</span> = <b>이길 확률이 높은 정도</b>(2018~25 실제 적중 ★ 50% · ★★ 61% · ★★★ 71% · ★★★★ 82%). <b>돈 버는 신호가 아니에요</b> — 별이 많은 팀일수록 ML 배당이 비싸서, 맞혀도 남는 돈이 적어요.</div>
@@ -2211,6 +2221,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
     <div><b>발행문 글자</b> — <b style="color:var(--acc2)">파란 굵은 팀</b> = 우리 예측 팀 · <b style="color:var(--acc)">주황 굵은 팀</b> = 상대 · <b>굵은 검정</b> = 선수(처음 나올 때 「팀 · 포지션 · 역할 · 상태」) · <b style="color:var(--muted)">회색 굵은 낱말</b> = 스탯 이름(EPA·CPOE·야드/캐리 …) · 긴 줄은 묶음·문장마다 줄을 바꾸고, 「NE 값 vs CHI 값」 줄은 비교표로 · 선수 표는 왼쪽 원정 / 오른쪽 홈, 색이 진할수록 큰 값(표 아래 풀이). 상자 순서: 결론 → 보완 → 시장 → 팀 상태 → 선수 → 팀 비교 → 심판.</div>
     {gloss_all()}
     {leg_new}
+    {"<div><b>입체 그림</b>(16주차~) — 육각형·최근 10경기 기둥·이길 확률 막대는 입체로 그렸어요. 마우스를 대면 살짝 기울어지고, 육각형은 평평하게 펴져요(휴대폰은 그대로). 숫자·표는 평면 그대로예요.</div>" if B3.on(a.week) else ""}
     <div><b>색 = 누가 더 좋은가</b> — <span class="better">초록 굵은 글씨</span> = 두 팀 중 더 좋은 값(선수·수비 표 열 1등 · 합계 · 육각형 · 팀 전적 · 발행문 비교표) · <span class="worse">빨강 굵게</span> = 주전이 더 많이 빠진 쪽 · <span class="pkw">파랑 굵게</span> = 예측 승자 · 최근 10경기 막대는 위 초록 = 이긴 점수 차, 아래 빨강 = 진 점수 차.</div>
     <div><b>표 줄을 누르면</b> 그 줄 바로 아래에 {"팀 상태 표·" + ("백업·대체 선수 기록·" if a.week >= BB.FROM_WEEK else "") + "최근 10경기·육각형·예측·관찰 표·발행문" if NEWTBL["on"] else "주전 결장·팀별 기록·예측·각도·발행문"}이 펼쳐지고, 다시 누르면 접혀요. <b>팀별 기록</b> = 올 시즌 그 팀 전적 · 우리가 그 팀을 승자로 예측했을 때 맞힘-틀림 · 상대를 승자로 예측했을 때 맞힘-틀림 · 팀 스프레드 커버 기록(마감 라인) — 추적기 엑셀 「팀별」 시트와 같은 값만, 예측 확률·★ 근거 아님. 표 머리(예측 승자·★·발행 예측 …)를 누르면 그 기준으로 정렬돼요.</div>
   </section>
@@ -2223,7 +2234,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
   </details>
   {prev_week_link(a.week)}
   <p class="note">표시 전용 — 재계산 없음 · 정본은 다이제스트(DIGEST.md)·발행문·picks.csv · 배당은 DraftKings(ESPN), 경기가 시작되면 ESPN 에서 사라져 끝난 경기엔 표시하지 않아요.</p>
-</div>''' + BOARD_JS
+</div>''' + BOARD_JS + (B3.JS if B3.on(a.week) else "")
     out = a.out or os.path.join(os.path.dirname(HERE), "board", f"board-w{a.week:02d}.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(page)

@@ -104,19 +104,39 @@ def _bar(x, w, y0, y1, r=3):
             f"Q{x + w:.1f},{y1:.1f} {x + w:.1f},{y1 - r:.1f}V{y0:.1f}Z")
 
 
+DX, DY = 5.0, -4.0   # 3D 기둥 깊이(오른쪽 위로) — 12/24 Paul 「보드 3d화」(16주차~ · board3d)
+
+
+def _pillar(cx, w, y0, y1, cls):
+    """3D 기둥 — 옆면 + 윗면 + 앞면 + 앞면 광택. 앞면+옆면 전체가 cx 가운데. cls = rcw-b(이김) / rcl-b(짐)."""
+    x = cx - w / 2 - DX / 2
+    up = y1 < y0
+    ty, by = (y1, y0) if up else (y0, y1)
+    k = "rcw" if cls == "rcw-b" else "rcl"
+    hgt = max(1.0, by - ty)
+    return (f'<polygon points="{x + w:.1f},{ty:.1f} {x + w + DX:.1f},{ty + DY:.1f} {x + w + DX:.1f},{by + DY:.1f} {x + w:.1f},{by:.1f}" class="{k}-s"/>'
+            f'<polygon points="{x:.1f},{ty:.1f} {x + DX:.1f},{ty + DY:.1f} {x + w + DX:.1f},{ty + DY:.1f} {x + w:.1f},{ty:.1f}" class="{k}-t"/>'
+            f'<rect x="{x:.1f}" y="{ty:.1f}" width="{w:.1f}" height="{hgt:.1f}" class="{cls}"/>'
+            f'<rect x="{x:.1f}" y="{ty:.1f}" width="{w:.1f}" height="{hgt:.1f}" class="rcsh"/>')
+
+
 def _sp(v):
     return "—" if v is None else ("PK" if v == 0 else f"{v:+g}")
 
 
-def team_svg(team, rows, M):
+def team_svg(team, rows, M, d3=False):
     W, HH, top, mid_h = 320, 168, 14, 40   # 막대 반높이 40 · 위 글씨 14 · 아래: 진 점수 글씨 → 상대 로고·약자 → 커버 점 → 주차
+    if d3:   # 3D 기둥 윗면·숫자가 위로 4px 더 올라간다
+        HH, top = 172, 18
     y0 = top + mid_h
     hi = max(range(len(rows)), key=lambda j: rows[j]["margin"]) if rows else -1   # 최고·최저 = 굵게
     lo = min(range(len(rows)), key=lambda j: rows[j]["margin"]) if rows else -1
     slot = W / N
     bw = min(18.0, slot * 0.56)
-    o = [f'<svg class="rcs" viewBox="0 0 {W} {HH}" role="img" aria-label="{_e(team)} 최근 {len(rows)}경기 점수 차 막대">',
+    o = [f'<svg class="rcs{" d3" if d3 else ""}" viewBox="0 0 {W} {HH}" role="img" aria-label="{_e(team)} 최근 {len(rows)}경기 점수 차 막대">',
          f'<line x1="0" y1="{y0}" x2="{W}" y2="{y0}" class="rcax"/>']
+    if d3:   # 바닥판(기준선 뒤 얇은 띠)
+        o.insert(1, f'<polygon points="0,{y0} {DX:.1f},{y0 + DY:.1f} {W},{y0 + DY:.1f} {W - DX:.1f},{y0}" class="rcfl"/>')
     pad = N - len(rows)   # 10경기 미만이면 왼쪽을 비운다(최근 경기는 늘 오른쪽 끝)
     for i, g in enumerate(rows):
         cx = (pad + i) * slot + slot / 2
@@ -130,8 +150,8 @@ def team_svg(team, rows, M):
         tip = (f'{g["week"]}주차 · {"홈" if g["home"] else "원정"} {"vs" if g["home"] else "@"} {g["opp"]} · {g["pf"]}-{g["pa"]} {res} {g["margin"]:+d}'
                f' · 마감 스프레드 {team} {_sp(g["spread"])} → {cvt}')
         o.append(f'<g><title>{_e(tip)}</title><rect x="{cx - slot / 2:.1f}" y="0" width="{slot:.1f}" height="{HH}" class="rchit"/>'
-                 f'<path d="{_bar(cx - bw / 2, bw, y0, y1)}" class="{cls}"/>')
-        ty = y1 - 3 if g["margin"] > 0 else y1 + 10
+                 + (_pillar(cx, bw, y0, y1, cls) if d3 and g["margin"] != 0 else f'<path d="{_bar(cx - bw / 2, bw, y0, y1)}" class="{cls}"/>'))
+        ty = (y1 - 3 + (DY if d3 else 0)) if g["margin"] > 0 else y1 + 10
         o.append(f'<text x="{cx:.1f}" y="{ty:.1f}" text-anchor="middle" class="{"rcvx" if i in (hi, lo) else "rcv"}">{g["margin"]:+d}</text>')
         USED.add(g["opp"])
         o.append(f'<use href="#rclg-{_e(g["opp"])}" x="{cx - 9:.1f}" y="{y0 + mid_h + 13:.1f}" width="18" height="18"/>')
@@ -171,14 +191,14 @@ def _summary(team, rows, pick):
             + f' <span class="sub">· 스프레드 커버 {cw}-{cl}' + (f"-{cp}" if cp else "") + "</span></div>")
 
 
-def team_block(week, A, H, pick=""):
+def team_block(week, A, H, pick="", d3=False):
     if int(week) < FROM_WEEK:
         return ""
     ra, rh = team_recent(A, int(week)), team_recent(H, int(week))
     if not ra and not rh:
         return ""
     M = min(max([10] + [abs(g["margin"]) for g in ra + rh]), 40)
-    cells = "".join(f'<div class="rcb">{_summary(t, rows, pick)}{team_svg(t, rows, M)}</div>' for t, rows in ((A, ra), (H, rh)) if rows)
+    cells = "".join(f'<div class="rcb{" tilt3" if d3 else ""}"{" data-tm=4" if d3 else ""}>{_summary(t, rows, pick)}{team_svg(t, rows, M, d3)}</div>' for t, rows in ((A, ra), (H, rh)) if rows)
     return ('<div class="rcw"><p class="rct"><b>최근 10경기</b>(올 시즌 · 왼쪽 = 오래된 주 → 오른쪽 = 가장 최근) · 막대 위 초록 = 이긴 점수 차 · 아래 빨강 = 진 점수 차(숫자 = 점수 차 · 굵은 숫자 = 최고·최저) · '
             '두 팀 같은 눈금 · 막대 밑 = 상대 로고와 이름(@ = 원정 · 없으면 홈) · 점 = 마감 스프레드 커버(채움 = 커버 · 빈 원 = 못함 · 가로줄 = 푸시/라인 없음) · 마우스를 대면 점수 · 값만(확률·픽 무영향)</p>'
             f'<div class="rcg">{cells}</div></div>')
