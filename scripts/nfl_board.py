@@ -19,6 +19,7 @@ import sack_allow_watch as AW   # noqa: E402  11/26 Paul 「보드에도 색 허
 import board_phone as BP   # noqa: E402  12/24 Paul 「핸드폰용이랑 맞아」 — 폭 640px 이하 핸드폰 배치(16주차~)
 import board_field as BF   # noqa: E402  12/24 Paul 「nfl조금더 다른스타일로」 — 경기장 스타일(겉모습만 · 16주차~ · board3d 위에 덮는다)
 import board3d as B3   # noqa: E402  12/24 Paul 「보드 3d화해주고 업그레이드시켜줘」 — 입체는 그림·판에만(16주차~)
+import pub_fill as PF   # noqa: E402  12/24 간결판 발행문 — 빠진 선수 표·수비 표·색 맥락·팀 비교 줄을 킥오프 전 마지막 다이제스트에서 채움(16주차~)
 import wide_board as WB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 팀 소식·Kalshi·FPI·스페셜팀·패스 성향 접힘 칸(다이제스트 줄 그대로 · 16주차~ · 값만)
 import backup_board as BB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 🧾 백업·대체 선수 기록(다이제스트 줄 그대로 · 16주차~ · 값만)
 
@@ -2020,6 +2021,11 @@ def main():
     for g in sorted(games, key=lambda x: x.get("kickoff_utc", "")):
         A, H = g["away"], g["home"]; gk = f"{A}@{H}"
         d = ptext.get(gk); pk_ = pick_of.get(gk, "")
+        if a.week >= PF.FROM_WEEK and d and d["main"]:   # 12/24 간결판 — 「보드에 실림」 표를 다이제스트에서(표가 이미 있으면 그대로)
+            try:
+                d["main"][-1] = d["main"][-1][:2] + (PF.fill(d["main"][-1][2], wd, g),)
+            except Exception as e_:
+                print("발행문 표 채우기 생략:", gk, e_, file=sys.stderr)
 
         # 강조·꼬리표 재료(10/25 NBA 10/24 이식): 우리 픽 팀 파랑 · 상대 주황 · 선수 굵게 · 스탯 회색 굵게 · 선수 첫 등장 (팀 · 포지션 · 역할 · 상태)
         opp_ = H if pk_ == A else A if pk_ == H else ""
