@@ -84,3 +84,19 @@ details.pubd .md{padding:0 10px 12px}
 CSS = CSS.replace("%%TD%%", "\n".join(
     f'table.cmp>tbody>tr[data-g]>td:nth-child({i + 1}){{grid-area:{a}}}' + (f'\ntable.cmp>tbody>tr[data-g]>td:nth-child({i + 1})::before{{content:"{lab}"}}' if lab else "")
     for i, (a, lab) in enumerate(zip(_AREA, _LAB))))
+
+# 허브(전체 주차 페이지) — 주차마다 한 줄 두 단: 윗줄 = 주차 · 성적 · 열기, 아랫줄 = 날짜 · 발행 성적
+HUB_CSS = """
+@media (max-width:640px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.wrap{padding:18px 12px 40px}
+h1{font-size:1.6rem}
+.meta{font-size:.84rem;margin:8px 0 14px}
+a.latest{padding:14px;align-items:center}
+h2{margin:22px 0 8px}h2 small{display:block;margin:2px 0 0}
+ol.list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"d r go" "sp r2 go";gap:2px 14px;min-height:56px;align-items:center;padding:9px 14px}
+ol.list .d{grid-area:d;font-size:1rem}ol.list .sp{grid-area:sp}
+ol.list .r{grid-area:r;text-align:right;font-size:1rem}ol.list .r2{grid-area:r2;text-align:right}
+ol.list .go{grid-area:go;margin:0;white-space:nowrap}
+}
+"""

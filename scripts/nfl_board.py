@@ -1240,7 +1240,7 @@ def hub_html(live=None):
     items = "".join(f'<li><a href="{esc(u)}"><span class="d">{w}주차</span><span class="sp">{esc(span(w))}</span>{wl(w)}'
                     f'<span class="go">열기 →</span></a></li>' for w, u in reversed(links))
     return f"""<!DOCTYPE html>
-<meta charset="utf-8"><title>NFL 주간 보드</title>
+<meta charset="utf-8">{BP.META}<title>NFL 주간 보드</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <style>
 :root {{ --bg:#f3f5f8; --sur:#ffffff; --ink:#101828; --ink2:#3d4757; --line:#cfd5de; --acc:#e8590c; --accT:#fbe9df; }}
@@ -1270,7 +1270,7 @@ ol.list a:hover, ol.list a:focus-visible {{ background:var(--accT); outline:none
 .r2 {{ color:var(--ink2); font-size:.82rem; }}
 .r.none {{ color:var(--ink2); font-weight:400; font-family:inherit; font-size:.84rem; }}
 ol.list .go {{ margin-left:auto; color:var(--acc); font-size:.84rem; }}
-</style>
+{BP.HUB_CSS}</style>
 <div class="wrap">
 <h1>🏈 NFL 주간 보드</h1>
 <p class="meta">주차별 보드는 그 주 결과가 찍힌 채로 남아요. 새 주차 보드가 생기면 맨 위 링크가 바뀝니다. 숫자 = 승자 예측(시장 ML 승자) 맞힘-틀림.</p>
