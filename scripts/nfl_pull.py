@@ -1894,6 +1894,16 @@ def ph_digest(week, force=False):
             L += _BL.digest_lines(a, h, ia, ih, week=week)
         except Exception as _e:
             L.append(f"- 🧾 백업·대체 선수 기록: 계산 실패({type(_e).__name__})")
+        try:   # 📰 팀 소식 · 공식 선수 이동 — 2026-12-24 Paul 「수집범위 넓혀보자」 → 후보 1·2번 「ㄱㄱ」(값만 · scripts/team_news.py)
+            import team_news as _TN
+            L += _TN.digest_lines(a, h, wd, g.get("kickoff_utc") or "")
+        except Exception as _e:
+            L.append(f"- 📰 팀 소식 · 공식 선수 이동: 계산 실패({type(_e).__name__})")
+        try:   # 💱 Kalshi · 🧮 ESPN FPI · 📐 스페셜팀·패스 성향 — 2026-12-24 Paul 「모두진행」(수집 범위 확대 후보 3·4·5·8번 · 값만 · scripts/wide_values.py)
+            import wide_values as _WV
+            L += _WV.digest_lines(a, h, wd, g, week)
+        except Exception as _e:
+            L.append(f"- 💱 Kalshi · 🧮 FPI · 📐 스페셜팀·패스 성향: 계산 실패({type(_e).__name__})")
         L.append(_inactives_line(wd, g, a, h))    # 🏥 ESPN 공식 비활성 명단 — 2026-10-15 Paul 「여기서 수집」
         L.append(_angles_line(week, g))             # 🔎 관찰 각도(페이퍼) — 2026-10-17 Paul 「발행 시 반영되도록」
         try:
