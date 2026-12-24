@@ -1889,6 +1889,11 @@ def ph_digest(week, force=False):
                         if str(x.get("n_starters_missing") or "0") not in ("0", "") else "")
                      + ((lambda _eo: f' · ESPN 명단에만 Out {len(_eo)}: {" · ".join(_eo)}(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)' if _eo else "")(_espn_only_out(wd, t, x)))
                      + (f' (보고 {x.get("report_week")}주차)' if x.get("report_week") and str(x.get("report_week")) != str(week) else ""))
+        try:   # 🧾 백업·대체 선수 기록 — 2026-12-24 Paul 「백업 쿼터백이 뛸 때 성적 · 대학 성적이라도 · 다른 선수들도」(값만 · scripts/backup_log.py)
+            import backup_log as _BL
+            L += _BL.digest_lines(a, h, ia, ih, week=week)
+        except Exception as _e:
+            L.append(f"- 🧾 백업·대체 선수 기록: 계산 실패({type(_e).__name__})")
         L.append(_inactives_line(wd, g, a, h))    # 🏥 ESPN 공식 비활성 명단 — 2026-10-15 Paul 「여기서 수집」
         L.append(_angles_line(week, g))             # 🔎 관찰 각도(페이퍼) — 2026-10-17 Paul 「발행 시 반영되도록」
         try:
