@@ -17,6 +17,7 @@ import team_track as TT   # noqa: E402  11/16 팀별 기록(추적기 「팀별�
 import recent_chart as RC   # noqa: E402  11/19 최근 10경기 점수 차 막대(11주차~)
 import sack_allow_watch as AW   # noqa: E402  11/26 Paul 「보드에도 색 허용률 차 보이게 해줘」(값만)
 import board_phone as BP   # noqa: E402  12/24 Paul 「핸드폰용이랑 맞아」 — 폭 640px 이하 핸드폰 배치(16주차~)
+import board_field as BF   # noqa: E402  12/24 Paul 「nfl조금더 다른스타일로」 — 경기장 스타일(겉모습만 · 16주차~ · board3d 위에 덮는다)
 import board3d as B3   # noqa: E402  12/24 Paul 「보드 3d화해주고 업그레이드시켜줘」 — 입체는 그림·판에만(16주차~)
 import wide_board as WB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 팀 소식·Kalshi·FPI·스페셜팀·패스 성향 접힘 칸(다이제스트 줄 그대로 · 16주차~ · 값만)
 import backup_board as BB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 🧾 백업·대체 선수 기록(다이제스트 줄 그대로 · 16주차~ · 값만)
@@ -1861,7 +1862,7 @@ def main():
             print("팀별 기록 생략:", e_, file=sys.stderr)
             tt_line = ""
         try:   # 최근 10경기 점수 차 막대(11/19 Paul 「nfl보드도 똑같이」 · 11주차~ · 값만)
-            rc_html = RC.team_block(a.week, A, H, pick_t, d3=B3.on(a.week))
+            rc_html = RC.team_block(a.week, A, H, pick_t, d3=B3.on(a.week) and not BF.on(a.week))
         except Exception as e_:
             print("최근 경기 차트 생략:", e_, file=sys.stderr)
             rc_html = ""
@@ -2135,7 +2136,7 @@ def main():
     page = f'''<!DOCTYPE html>
 <meta charset="utf-8">{BP.META if BP.on(a.week) else ""}<title>NFL {a.week}주차 보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">{BF.FONTS if BF.on(a.week) else ""}
 <style>
 /* 11/15 Paul 「전체적인 색이 칙칙해」 → 잔디 기운 회녹색 걷어내고 맑은 회색·흰 판·짙은 남색 글자 · 원래: 구장 라인 감성 — 흰 분필선 · 10/22 Paul 「깔끔하게 — 팀명 색 빼」: 강조색(주황)은 진행 중·정렬 표시만, 색은 맞힘/틀림 칩 · 소제목(파랑) */
 :root{{--bg:#f3f5f8;--panel:#ffffff;--ink:#101828;--muted:#3d4757;--line:#cfd5de;--acc:#e8590c;--ok:#1f8a4c;--bad:#c2362b;--push:#8a7a1f;--term:#6b3fb5;--soft:#f1f4f8;--acc2:#2b5ea7;--wait:#8a7b5a;--hx1:#2b6cb8;--hx2:#c2552b;
@@ -2212,7 +2213,9 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
 {BB.CSS if a.week >= BB.FROM_WEEK else ""}
 {WB.CSS if a.week >= WB.FROM_WEEK else ""}
 {B3.CSS if B3.on(a.week) else ""}
+{BF.CSS if BF.on(a.week) else ""}
 {BP.CSS if BP.on(a.week) else ""}
+{BF.PHONE_CSS if BF.on(a.week) else ""}
 {logo_css}
 </style>
 <div class="wrap">
@@ -2234,7 +2237,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
     <div><b>발행문 글자</b> — <b style="color:var(--acc2)">파란 굵은 팀</b> = 우리 예측 팀 · <b style="color:var(--acc)">주황 굵은 팀</b> = 상대 · <b>굵은 검정</b> = 선수(처음 나올 때 「팀 · 포지션 · 역할 · 상태」) · <b style="color:var(--muted)">회색 굵은 낱말</b> = 스탯 이름(EPA·CPOE·야드/캐리 …) · 긴 줄은 묶음·문장마다 줄을 바꾸고, 「NE 값 vs CHI 값」 줄은 비교표로 · 선수 표는 왼쪽 원정 / 오른쪽 홈, 색이 진할수록 큰 값(표 아래 풀이). 상자 순서: 결론 → 보완 → 시장 → 팀 상태 → 선수 → 팀 비교 → 심판.</div>
     {gloss_all()}
     {leg_new}
-    {"<div><b>입체 그림</b>(16주차~) — 육각형·최근 10경기 기둥·이길 확률 막대는 입체로 그렸어요. 마우스를 대거나 누르면 살짝 기울어지고, 육각형은 평평하게 펴져요(핸드폰은 누르는 동안만). 숫자·표는 평면 그대로예요. 핸드폰(폭 640px 이하)에서는 경기마다 카드 한 장으로 보여요.</div>" if B3.on(a.week) else ""}
+    {BF.LEGEND if BF.on(a.week) else "<div><b>입체 그림</b>(16주차~) — 육각형·최근 10경기 기둥·이길 확률 막대는 입체로 그렸어요. 마우스를 대거나 누르면 살짝 기울어지고, 육각형은 평평하게 펴져요(핸드폰은 누르는 동안만). 숫자·표는 평면 그대로예요. 핸드폰(폭 640px 이하)에서는 경기마다 카드 한 장으로 보여요.</div>" if B3.on(a.week) else ""}
     <div><b>색 = 누가 더 좋은가</b> — <span class="better">초록 굵은 글씨</span> = 두 팀 중 더 좋은 값(선수·수비 표 열 1등 · 합계 · 육각형 · 팀 전적 · 발행문 비교표) · <span class="worse">빨강 굵게</span> = 주전이 더 많이 빠진 쪽 · <span class="pkw">파랑 굵게</span> = 예측 승자 · 최근 10경기 막대는 위 초록 = 이긴 점수 차, 아래 빨강 = 진 점수 차.</div>
     <div><b>표 줄을 누르면</b> 그 줄 바로 아래에 {"팀 상태 표·" + ("백업·대체 선수 기록·" if a.week >= BB.FROM_WEEK else "") + ("팀 소식·가격·전력 지수 접힘 칸·" if a.week >= WB.FROM_WEEK else "") + "최근 10경기·육각형·예측·관찰 표·발행문" if NEWTBL["on"] else "주전 결장·팀별 기록·예측·각도·발행문"}이 펼쳐지고, 다시 누르면 접혀요. <b>팀별 기록</b> = 올 시즌 그 팀 전적 · 우리가 그 팀을 승자로 예측했을 때 맞힘-틀림 · 상대를 승자로 예측했을 때 맞힘-틀림 · 팀 스프레드 커버 기록(마감 라인) — 추적기 엑셀 「팀별」 시트와 같은 값만, 예측 확률·★ 근거 아님. 표 머리(예측 승자·★·발행 예측 …)를 누르면 그 기준으로 정렬돼요.</div>
   </section>
