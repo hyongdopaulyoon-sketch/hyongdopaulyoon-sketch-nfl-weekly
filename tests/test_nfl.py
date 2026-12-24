@@ -336,3 +336,20 @@ def test_add_pub_retro_flag_counts(tmp_path, monkeypatch):
     PR.add_pub(12, "DEN@PIT", "DEN", 0.68, 21.0, 16.5, flag=PR.RETRO_FLAG, line_home="4.5", total_line="37.5")
     r = PR.N.rd(str(wd / "predictions.csv"))[0]
     assert r["flag"] == PR.RETRO_FLAG and not r["flag"].startswith("킥오프 뒤") and r["line_home"] == "4.5" and r["total_line"] == "37.5" and r["src"] == "발행"
+
+
+def test_no_report_team_is_not_final():
+    """2026-12-24(수집 세션 제보 · 16주차 14:18판 DET·NYG): 이번 주 부상 보고 행이 0개인 팀은 「최종 지정」 이 아니라 「보고 없음」 —
+    같은 시각·이후 킥오프 팀에 지정이 올라와 있을 때만 최종(0명)."""
+    import nfl_pull as N, stat_compare as SC
+    games = [{"away": "HOU", "home": "PHI", "kickoff_utc": "2026-12-25T01:15Z"}, {"away": "NYG", "home": "DET", "kickoff_utc": "2026-12-29T01:15Z"},
+             {"away": "GB", "home": "CHI", "kickoff_utc": "2026-12-25T18:00Z"}]
+    by = {"HOU": [{}], "PHI": [{}]}
+    assert N._no_report_pending("NYG", by, games) == N.NO_REPORT == "보고 없음"
+    assert N._no_report_pending("GB", by, games) == "보고 없음"
+    by["DET"] = [{}]
+    assert N._no_report_pending("GB", by, games) == "" and N._no_report_pending("NYG", by, games) == ""
+    s = SC.starters_out_text("NYG", "DET", {"n_starters_missing": "1", "final_pending": "보고 없음"}, {"n_starters_missing": "0", "final_pending": "보고 없음"}, "")
+    assert s == "★주전 IR·명단 결장(이번 주 부상 보고 전) NYG 1명 / DET 0명 · ⚠️ 이번 주 부상 보고 전 — 웹 확인 필수"
+    s = SC.starters_out_text("NYG", "DET", {"n_starters_missing": "1", "final_pending": "보고 없음"}, {"n_starters_missing": "2", "final_pending": "미발표"}, "")
+    assert s.startswith("★주전 NYG IR·명단 결장(이번 주 부상 보고 전) 1명 / DET 연습 불참(주간 연습 보고 · 최종 지정 전) 2명") and s.endswith("최종 지정 미발표(연습 보고) — 웹 확인 필수")

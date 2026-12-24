@@ -751,7 +751,7 @@ def _balance_table(a, h, g, RS, inj, P26, PRO):
     def icell(t):
         x = inj.get(t) or {}
         n = str(x.get("n_starters_missing") or "0")
-        return f"★주전 {'연습 불참' if x.get('final_pending') else 'Out/Doubtful'} {n}명"
+        return f"★주전 {'IR·명단 결장(이번 주 보고 전)' if x.get('final_pending') == NO_REPORT else '연습 불참' if x.get('final_pending') else 'Out/Doubtful'} {n}명"
     L.append(f"| 주전 결장(스냅 60%+) | {icell(a)} | {icell(h)} | {BAL_EVID['inj']} |")
     rec, done = _prior_and_h2h()
     py = SEASON - 1
@@ -1102,6 +1102,21 @@ def _final_report_out(t, by, prac, games):
     return bool(k) and any(o != t and ko[o] >= k and by.get(o) for o in ko)
 
 
+NO_REPORT = "보고 없음"   # injuries.csv final_pending 값 — 이번 주 부상 보고 행이 0개(첫 연습 보고 전)
+
+
+def _no_report_pending(t, by, games):
+    """이번 주 부상 보고 행(지정·연습)이 하나도 없는 팀의 final_pending. 2026-12-24(수집 세션 제보 · 16주차 14:18판 DET·NYG — 월요일 경기라 행 0개인데
+    빈 값이라 「최종 지정」 으로 세어짐): 같은 시각·이후 킥오프 팀에 지정이 올라와 있으면 이 팀 최종 보고도 나온 것(0명) → "", 아니면 「보고 없음」."""
+    ko = {}
+    for g in games:
+        ko[g["away"]] = ko[g["home"]] = g.get("kickoff_utc") or ""
+    k = ko.get(t)
+    if k and any(o != t and ko[o] >= k and by.get(o) for o in ko):
+        return ""
+    return NO_REPORT
+
+
 def ph_injuries(week, force=False):
     """nflverse 부상 보고(해당 주, 없으면 최신 주) + 뎁스차트 QB1 → data/2026-wNN/injuries.csv (팀별 한 줄)"""
     wd = week_dir(week)
@@ -1201,7 +1216,7 @@ def ph_injuries(week, force=False):
             flag = (flag + " · " if flag else "") + f"QB 보고 {qb_rep}" + (f"({use}주차 보고 — 잠정)" if use and int(use) != int(week) else "")
         # 최종 지정(Out/Q) 전엔 nflverse 가 연습 보고만 올린다 → 「Out 0」이 아니라 「미발표」(2026-10-01 PIT@CLE: 다이제스트 0, 실제 C·G·WR Out)
         _fz = _final_report_out(t, by, prac, games)
-        pending = "" if (by[t] or _fz) else ("미발표" if prac[t] else "")
+        pending = "" if (by[t] or _fz) else ("미발표" if prac[t] else _no_report_pending(t, by, games))
         dnp = [nm(r) for r in prac[t] if r["practice_status"].startswith("Did Not")]
         lim = [nm(r) for r in prac[t] if r["practice_status"].startswith("Limited")]
         starters = n_star([r for r in by[t] if r["report_status"] in ("Out", "Doubtful")]) if (by[t] or _fz) else n_star(
@@ -1879,13 +1894,14 @@ def ph_digest(week, force=False):
         for t, x in ((a, ia), (h, ih)):
             L.append(f'- 부상·QB {t}: 예상 QB {x.get("expected_qb") or "?"}(시즌 주전 {x.get("season_main_qb") or "?"})'
                      + (f' ⚠️ {x["qb_flag"]}' if x.get("qb_flag") else "") + (f' · ⓘ {x["qb_note"]}' if x.get("qb_note") else "")
-                     + (f' · ⚠️ 최종 지정 미발표 — 연습 보고 DNP {x.get("n_dnp", 0)}' + (f'({x["dnp"]})' if x.get("dnp") else "")
+                     + (' · ⚠️ 이번 주 부상 보고 아직 없음(첫 연습 보고 전 — 월요일 경기 등) — 발행 세션 웹 확인 필수' if x.get("final_pending") == NO_REPORT else
+                        f' · ⚠️ 최종 지정 미발표 — 연습 보고 DNP {x.get("n_dnp", 0)}' + (f'({x["dnp"]})' if x.get("dnp") else "")
                         + f' · Limited {x.get("n_limited", 0)}' + (f'({x["limited"]})' if x.get("limited") else "") + ' — 발행 세션 웹 확인 필수'
                         if x.get("final_pending") else
                         f' · Out {x.get("n_out", 0)} / Doubtful {x.get("n_doubtful", 0)} / Questionable {x.get("n_questionable", 0)}')
                      + (f' — Out: {x["out"]}' if x.get("out") else "") + (f' — Doubtful: {_mark_active(wd, f"{a}@{h}", t, x["doubtful"])}' if x.get("doubtful") else "")
                      + (f' — Questionable: {_mark_active(wd, f"{a}@{h}", t, x["questionable"])}' if x.get("questionable") else "")
-                     + (f' · ★주전급(스냅 60%+) {"Out/Doubtful" if not x.get("final_pending") else "연습 불참"} {x["n_starters_missing"]}명'
+                     + (f' · ★주전급(스냅 60%+) {"Out/Doubtful" if not x.get("final_pending") else "IR·명단 결장(이번 주 보고 전)" if x.get("final_pending") == NO_REPORT else "연습 불참"} {x["n_starters_missing"]}명'
                         if str(x.get("n_starters_missing") or "0") not in ("0", "") else "")
                      + ((lambda _eo: f' · ESPN 명단에만 Out {len(_eo)}: {" · ".join(_eo)}(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)' if _eo else "")(_espn_only_out(wd, t, x)))
                      + (f' (보고 {x.get("report_week")}주차)' if x.get("report_week") and str(x.get("report_week")) != str(week) else ""))

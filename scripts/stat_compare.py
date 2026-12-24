@@ -289,10 +289,10 @@ def starters_out_text(a, h, ia, ih, txt):
     """📌 결론 재료의 ★주전 결장 조각. 2026-11-25(발행·보드 제보 · 12주차 21:22판 PHI@DAL 「DAL 1명」 · KC@BUF 「KC 1명」 vs 같은 판 🏥 줄 ★Out DAL 2(Locke·Booker) · KC 2(Moore·Walker)):
     최종 지정 전(연습 보고) 판의 n_starters_missing 은 ★ 연습 불참(DNP) 수인데 라벨이 「Out/Doubtful」 이었고, ESPN 이 이미 Out 으로 내린 ★(연습 Limited 포함)은 🏥 줄에만 있었다 →
     라벨을 「연습 불참」 으로 바로잡고, 공식 비활성 발표 전 판에도 🏥 줄의 ★주전 결장 수(ESPN 명단 Out ∪ 주간 보고 Out)를 그대로 옮긴다(값만 — 모델·각도 입력은 안 바뀜)."""
-    pa, ph = bool(ia.get("final_pending")), bool(ih.get("final_pending"))
+    pa, ph = ia.get("final_pending") or "", ih.get("final_pending") or ""   # "" 최종 지정 · 「미발표」 연습 보고만 · 「보고 없음」 이번 주 행 0개(2026-12-24)
     na, nh = ia.get("n_starters_missing") or 0, ih.get("n_starters_missing") or 0
-    lab = lambda p: "연습 불참(주간 연습 보고 · 최종 지정 전)" if p else "Out/Doubtful"
-    head = (f"★주전 {lab(pa)} {a} {na}명 / {h} {nh}명" if pa == ph else f"★주전 {a} {lab(pa)} {na}명 / {h} {lab(ph)} {nh}명")
+    lab = lambda p: "IR·명단 결장(이번 주 부상 보고 전)" if p == "보고 없음" else ("연습 불참(주간 연습 보고 · 최종 지정 전)" if p else "Out/Doubtful")
+    head = (f"★주전 {lab(pa)} {a} {na}명 / {h} {nh}명" if lab(pa) == lab(ph) else f"★주전 {a} {lab(pa)} {na}명 / {h} {lab(ph)} {nh}명")
     _ina = re.search(r"- 🏥 결장 명단\(ESPN 공식 비활성 · 발표 (\S+) PT[^)]*\): .*?★주전 결장 ([A-Z]{2,3}) (\d+) / ([A-Z]{2,3}) (\d+)", txt)
     # 2026-11-19(보드 제보 · IND@HOU 15:52판): 한 팀만 발표된 「부분 발표」 판에서 「공식 비활성 미발표」 로 남던 것 → 발표된 팀·시각·★주전 결장 수를 그대로
     _tm = re.search(r"팀별 발표 ([A-Z]{2,3} \S+ / [A-Z]{2,3} \S+) PT", txt)   # 2026-11-19(보드 제보 · 16:14판 「15:48 PT 발표」 하나만 — 실제 IND 15:48~16:04 · HOU 15:50): 🏥 줄의 팀별 발표 시각 그대로
@@ -304,7 +304,8 @@ def starters_out_text(a, h, ia, ih, txt):
     if _inp:
         return head + f" · 공식 비활성 부분 발표(ESPN {_inp.group(1)} {_inp.group(2)} PT 발표 · ★주전 결장 {_inp.group(1)} {_inp.group(4)} — 🏥 줄 그대로 · {_inp.group(3)} 미발표 — 들어오면 리프레시)"
     return (head + (f" · ESPN 명단 Out 까지 세면 ★주전 결장 {_pre.group(1)} {_pre.group(2)} / {_pre.group(3)} {_pre.group(4)} — 🏥 줄 그대로(공식 비활성 발표 전)" if _pre else "")
-            + (" · ⚠️ 최종 지정 미발표(연습 보고) — 웹 확인 필수" if pa or ph else " · 공식 비활성 미발표(🏥 줄)"))
+            + (" · ⚠️ 이번 주 부상 보고 전 — 웹 확인 필수" if (pa or ph) and {pa, ph} <= {"", "보고 없음"} else
+               " · ⚠️ 최종 지정 미발표(연습 보고) — 웹 확인 필수" if pa or ph else " · 공식 비활성 미발표(🏥 줄)"))
 
 
 def conclusion_line(a, h, sec, inj, m, g):

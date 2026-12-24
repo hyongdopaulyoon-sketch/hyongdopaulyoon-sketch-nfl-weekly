@@ -232,9 +232,9 @@ def ol_continuity(team, inj_row, week):
             miss.append(s_)
         elif any(s_.lower() == n.lower() or N._same_person(s_, n) for n in res):
             miss.append(s_ + "(IR)")
-    pend = bool((inj_row or {}).get("final_pending"))
+    pend = (inj_row or {}).get("final_pending") or ""
     return (f"주전 5명 중 결장 {len(miss)}명" + (f"({', '.join(miss)})" if miss else "") + f" · 최근 {len(weeks)}경기 기준"
-            + (" · ⚠️ 최종 지정 미발표(연습 보고만)" if pend else ""))
+            + (" · ⚠️ 이번 주 부상 보고 아직 없음" if pend == "보고 없음" else " · ⚠️ 최종 지정 미발표(연습 보고만)" if pend else ""))
 
 
 if __name__ == "__main__":
