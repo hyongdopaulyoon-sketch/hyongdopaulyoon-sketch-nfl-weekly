@@ -3,7 +3,7 @@
 
 - 💱 Kalshi 승패 가격(후보 3): 공개 API 의 그 경기 두 팀 「이긴다」 계약 매수·매도 값(수수료 미반영). DK·Polymarket 옆 세 번째 가격.
 - 🧮 ESPN 전력 지수 FPI(후보 4): 경기 승률(espn_summary predictor) + 팀 FPI·효율 순위(powerindex). 앞으로 값만 — 과거 값은 경기 뒤에 고쳐졌을 수 있어 백테스트에 쓰지 않는다.
-- 📐 스페셜팀·패스 성향(후보 5·8): 이미 받는 pbp 에서 계산. 스페셜팀 EPA/경기 = 스페셜팀 플레이(킥오프·펀트·필드골·추가점)에서 자기 공 플레이 EPA 합 − 상대 공 플레이 EPA 합, 경기 수로 나눔.
+- 📐 스페셜팀·패스 성향(후보 5·8): 이미 받는 pbp 에서 계산. 스페셜팀 EPA/경기 = 스페셜팀 플레이(킥오프·펀트·필드골·추가점 — pbp special 열 · special_teams_play 는 필드골이 빠져 있어 둘 중 하나가 1 이면 센다)에서 자기 공 플레이 EPA 합 − 상대 공 플레이 EPA 합, 경기 수로 나눔.
   기대 대비 패스 비율 = nflverse pass_oe 평균(%p · 상황으로 예상한 것보다 패스를 더 고르는 정도). 누수 차단: 그 주 앞 주만.
 전부 예측 확률·★·판단·스프레드 픽 근거가 아니다. 캐시: data/cache/news/(gitignore).
 """
@@ -148,9 +148,9 @@ def st_pass_rows(season, max_week):
     if os.path.exists(src):
         with gzip.open(src, "rt", encoding="utf-8", newline="") as fh:
             rd = csv.reader(fh); ix = {k: i for i, k in enumerate(next(rd))}
-            need = [ix.get(k) for k in ("season_type", "week", "posteam", "defteam", "epa", "special_teams_play", "pass_oe", "game_id")]
+            need = [ix.get(k) for k in ("season_type", "week", "posteam", "defteam", "epa", "special_teams_play", "pass_oe", "game_id", "special")]
             for r in rd:
-                st, wk, pt, dt_, epa, sp, poe, gid = [(r[i] if i is not None and i < len(r) else "") for i in need]
+                st, wk, pt, dt_, epa, sp, poe, gid, sp2 = [(r[i] if i is not None and i < len(r) else "") for i in need]
                 if (st or "REG") != "REG" or not pt or not dt_:
                     continue
                 try:
@@ -160,7 +160,7 @@ def st_pass_rows(season, max_week):
                     continue
                 pt, dt_ = N.ESPN2NV.get(pt, pt), N.ESPN2NV.get(dt_, dt_)
                 G[pt].add(gid); G[dt_].add(gid)
-                if sp in ("1", "1.0") and epa not in ("", "NA"):
+                if is_st(sp2, sp) and epa not in ("", "NA"):   # 2026-12-24 수집 세션 제보: special_teams_play 는 필드골에 0 (2026 정규 931개) → special 열도 본다
                     try:
                         e = float(epa); ST[pt] += e; ST[dt_] -= e
                     except ValueError:
@@ -172,6 +172,11 @@ def st_pass_rows(season, max_week):
                         pass
     _MEM[key] = st_pass_table({t: len(g) for t, g in G.items()}, ST, PO)
     return _MEM[key]
+
+
+def is_st(special, special_teams_play):
+    """스페셜팀 플레이 여부 — nflverse special(킥오프·펀트·필드골·추가점) 또는 special_teams_play(필드골이 빠져 있다) 어느 한쪽이 1."""
+    return special in ("1", "1.0") or special_teams_play in ("1", "1.0")
 
 
 def st_pass_table(games, st, po):
@@ -194,7 +199,7 @@ def tendency_line(a, h, week):
         return "- 📐 스페셜팀·패스 성향: 값 없음(올해 플레이 기록 없음)"
     v = lambda t, k, fmt, u="": (format(T[t][k], fmt) + u + f"({T[t][k + '_rk']}위)") if T[t].get(k) is not None else "—"
     return (f"- 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 {week}주 전까지 정규시즌 · 순위 = {len(T)}팀 중 큰 값 1위): "
-            f"스페셜팀 EPA/경기 {a} {v(a, 'st', '+.2f')} / {h} {v(h, 'st', '+.2f')} — 킥오프·펀트·필드골에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · "
+            f"스페셜팀 EPA/경기 {a} {v(a, 'st', '+.2f')} / {h} {v(h, 'st', '+.2f')} — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · "
             f"기대 대비 패스 비율 {a} {v(a, 'poe', '+.1f', '%p')} / {h} {v(h, 'poe', '+.1f', '%p')} — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)")
 
 
