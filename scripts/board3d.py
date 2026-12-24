@@ -6,7 +6,7 @@
   ② 최근 10경기 막대: 3D 기둥(앞면·윗면·옆면) — recent_chart.team_svg(d3=True)
   ③ 예측 확률 입체 게이지(원통 막대) — 시장 · 발행 · 우리 모델, 왼쪽 원정 / 오른쪽 홈, 숫자는 막대 밖 글자
   ④ 판(카드)에 층·그림자 — 주차 표 틀 · 펼침 안 표·그림 상자 · 위쪽 숫자 칩 · 제목 글자 두께
-  ⑤ 마우스를 대면 살짝 기울어지는 반응(그림·칩만 · 표는 안 움직임 · 터치·「동작 줄이기」 설정이면 꺼짐)
+  ⑤ 마우스를 대거나 누르면 살짝 기울어지는 반응(그림·칩만 · 표는 안 움직임 · 핸드폰은 누르는 동안만 · 「동작 줄이기」 설정이면 꺼짐)
 지난 주차 보드는 재생성하지 않는다(FROM_WEEK)."""
 import html, re
 
@@ -68,13 +68,17 @@ JS = """
 <script>
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function tilt(el,e){
+    var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,m=parseFloat(el.dataset.tm||'5');
+    el.style.setProperty('--ry',(x*m*1.4).toFixed(2)+'deg');el.style.setProperty('--rx',(-y*m).toFixed(2)+'deg');
+  }
+  function flat(el){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');}
   function bind(el){
-    el.addEventListener('pointermove',function(e){
-      if(e.pointerType!=='mouse')return;
-      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,m=parseFloat(el.dataset.tm||'5');
-      el.style.setProperty('--ry',(x*m*1.4).toFixed(2)+'deg');el.style.setProperty('--rx',(-y*m).toFixed(2)+'deg');
-    });
-    el.addEventListener('pointerleave',function(){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');});
+    el.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')tilt(el,e);});
+    el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')flat(el);});
+    /* 핸드폰(12/24 「핸드폰용」): 누르는 동안 살짝 기울고, 손을 떼거나 화면을 밀면 돌아온다 */
+    el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){clearTimeout(el._t);tilt(el,e);}});
+    ['pointerup','pointercancel'].forEach(function(k){el.addEventListener(k,function(e){if(e.pointerType!=='mouse'){clearTimeout(el._t);el._t=setTimeout(function(){flat(el);},280);}});});
   }
   [].forEach.call(document.querySelectorAll('.tilt,.tilt3'),bind);
 })();
@@ -101,7 +105,7 @@ def hex3d(h):
         h = re.sub(r'(<svg class="hexg"[^>]*>)', lambda x: x.group(1) + fl, h, count=1)
     h = h.replace('<svg class="hexg"', '<svg class="hexg h3"', 1)
     h = h.replace('<div class="hexc">', '<div class="hexc tilt" data-tm="6">', 1)
-    h = h.replace("</svg></div>", '</svg><div class="hcap3">마우스를 대면 평평하게 펴져요 · 값은 옆 표</div></div>', 1)
+    h = h.replace("</svg></div>", '</svg><div class="hcap3">마우스를 대거나 누르면 평평하게 펴져요 · 값은 옆 표</div></div>', 1)
     return h
 
 

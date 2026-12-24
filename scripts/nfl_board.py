@@ -16,6 +16,7 @@ import team_hex as TH   # noqa: E402  11/15 육각형(선수 위주)
 import team_track as TT   # noqa: E402  11/16 팀별 기록(추적기 「팀별」 시트와 같은 값)
 import recent_chart as RC   # noqa: E402  11/19 최근 10경기 점수 차 막대(11주차~)
 import sack_allow_watch as AW   # noqa: E402  11/26 Paul 「보드에도 색 허용률 차 보이게 해줘」(값만)
+import board_phone as BP   # noqa: E402  12/24 Paul 「핸드폰용이랑 맞아」 — 폭 640px 이하 핸드폰 배치(16주차~)
 import board3d as B3   # noqa: E402  12/24 Paul 「보드 3d화해주고 업그레이드시켜줘」 — 입체는 그림·판에만(16주차~)
 import backup_board as BB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 🧾 백업·대체 선수 기록(다이제스트 줄 그대로 · 16주차~ · 값만)
 
@@ -1904,9 +1905,9 @@ def main():
                 orows.append((f'{esc(_k)} ' + (f'<abbr class="term" title="{esc(_pl[1])}">{esc(_pl[0].replace(" 관찰", ""))}</abbr>' if _pl else esc(r["grade"])),
                               f'<b>{esc(r["side"])}</b><span class="sub2">{esc(_why)}</span>',
                               _rec + (f" · 판정 {_tg}픽" if _tg else ""), N.ANGLE_USE.get(_k, "관찰 기록만"), hit(result_of(r, gk))))
-            obs_tbl = (('<div class="bth">관찰 각도 · 스프레드 픽 <span class="muted">— 돈 안 건 기록 · 성적은 올해</span></div><div class="bt"><table><thead><tr>'
+            obs_tbl = (('<div class="bth">관찰 각도 · 스프레드 픽 <span class="muted">— 돈 안 건 기록 · 성적은 올해</span></div><div class="bt obt"><table><thead><tr>'
                         '<th>항목</th><th>이 경기 쪽·라인</th><th>지금 성적</th><th>용도</th><th>결과</th></tr></thead><tbody>'
-                        + "".join(f"<tr><td>{a1}</td><td>{a2}</td><td class=\"num\">{esc(a3)}</td><td>{esc(a4)}</td><td>{a5}</td></tr>" for a1, a2, a3, a4, a5 in orows)
+                        + "".join(f"<tr><td>{a1}</td><td data-l=\"쪽·라인\">{a2}</td><td class=\"num\" data-l=\"지금 성적\">{esc(a3)}</td><td data-l=\"용도\">{esc(a4)}</td><td data-l=\"결과\">{a5}</td></tr>" for a1, a2, a3, a4, a5 in orows)
                         + "</tbody></table></div>") if orows else "") + (f'<div class="none1">해당 없음 — {esc(" · ".join(none_))}</div>' if none_ else "")
             _lv = live.get(gk) or {}
             _fin = (N.fnum(_lv.get("sa")), N.fnum(_lv.get("sh"))) if _lv.get("state") == "STATUS_FINAL" else None
@@ -2122,7 +2123,7 @@ def main():
                        + "".join(f"<li><b>{esc(k)}</b> — {esc(v)}</li>" for k, v in sorted(_gl.items(), key=lambda kv: (kv[0][0], int(re.sub(r'\D', '', kv[0]) or 0))))
                        + "</ul></details>") if _gl else ""))
     page = f'''<!DOCTYPE html>
-<meta charset="utf-8"><title>NFL {a.week}주차 보드</title>
+<meta charset="utf-8">{BP.META if BP.on(a.week) else ""}<title>NFL {a.week}주차 보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -2200,6 +2201,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
 {EXTRA_CSS}
 {BB.CSS if a.week >= BB.FROM_WEEK else ""}
 {B3.CSS if B3.on(a.week) else ""}
+{BP.CSS if BP.on(a.week) else ""}
 {logo_css}
 </style>
 <div class="wrap">
@@ -2221,7 +2223,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
     <div><b>발행문 글자</b> — <b style="color:var(--acc2)">파란 굵은 팀</b> = 우리 예측 팀 · <b style="color:var(--acc)">주황 굵은 팀</b> = 상대 · <b>굵은 검정</b> = 선수(처음 나올 때 「팀 · 포지션 · 역할 · 상태」) · <b style="color:var(--muted)">회색 굵은 낱말</b> = 스탯 이름(EPA·CPOE·야드/캐리 …) · 긴 줄은 묶음·문장마다 줄을 바꾸고, 「NE 값 vs CHI 값」 줄은 비교표로 · 선수 표는 왼쪽 원정 / 오른쪽 홈, 색이 진할수록 큰 값(표 아래 풀이). 상자 순서: 결론 → 보완 → 시장 → 팀 상태 → 선수 → 팀 비교 → 심판.</div>
     {gloss_all()}
     {leg_new}
-    {"<div><b>입체 그림</b>(16주차~) — 육각형·최근 10경기 기둥·이길 확률 막대는 입체로 그렸어요. 마우스를 대면 살짝 기울어지고, 육각형은 평평하게 펴져요(휴대폰은 그대로). 숫자·표는 평면 그대로예요.</div>" if B3.on(a.week) else ""}
+    {"<div><b>입체 그림</b>(16주차~) — 육각형·최근 10경기 기둥·이길 확률 막대는 입체로 그렸어요. 마우스를 대거나 누르면 살짝 기울어지고, 육각형은 평평하게 펴져요(핸드폰은 누르는 동안만). 숫자·표는 평면 그대로예요. 핸드폰(폭 640px 이하)에서는 경기마다 카드 한 장으로 보여요.</div>" if B3.on(a.week) else ""}
     <div><b>색 = 누가 더 좋은가</b> — <span class="better">초록 굵은 글씨</span> = 두 팀 중 더 좋은 값(선수·수비 표 열 1등 · 합계 · 육각형 · 팀 전적 · 발행문 비교표) · <span class="worse">빨강 굵게</span> = 주전이 더 많이 빠진 쪽 · <span class="pkw">파랑 굵게</span> = 예측 승자 · 최근 10경기 막대는 위 초록 = 이긴 점수 차, 아래 빨강 = 진 점수 차.</div>
     <div><b>표 줄을 누르면</b> 그 줄 바로 아래에 {"팀 상태 표·" + ("백업·대체 선수 기록·" if a.week >= BB.FROM_WEEK else "") + "최근 10경기·육각형·예측·관찰 표·발행문" if NEWTBL["on"] else "주전 결장·팀별 기록·예측·각도·발행문"}이 펼쳐지고, 다시 누르면 접혀요. <b>팀별 기록</b> = 올 시즌 그 팀 전적 · 우리가 그 팀을 승자로 예측했을 때 맞힘-틀림 · 상대를 승자로 예측했을 때 맞힘-틀림 · 팀 스프레드 커버 기록(마감 라인) — 추적기 엑셀 「팀별」 시트와 같은 값만, 예측 확률·★ 근거 아님. 표 머리(예측 승자·★·발행 예측 …)를 누르면 그 기준으로 정렬돼요.</div>
   </section>

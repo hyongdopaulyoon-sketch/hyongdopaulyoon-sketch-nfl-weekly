@@ -181,8 +181,8 @@ def _games_table(rows, qb):
         if "raw" in r:
             tb += f'<tr><td colspan="{5 if qb else 4}">{esc(r["raw"])}</td></tr>'
             continue
-        tb += (f'<tr><td class="num">{esc(r["g"])}</td><td class="num">{esc(r["score"])}</td><td>{esc(r["stat"])}</td>'
-               + (f'<td class="num">{esc(r["epa"])}</td>' if qb else "") + f'<td>{esc(r["sp"])}</td></tr>')
+        tb += (f'<tr><td class="num">{esc(r["g"])}</td><td class="num" data-l="점수">{esc(r["score"])}</td><td data-l="{"패스" if qb else "기록"}">{esc(r["stat"])}</td>'
+               + (f'<td class="num" data-l="드롭백당 EPA">{esc(r["epa"])}</td>' if qb else "") + f'<td data-l="팀 스프레드">{esc(r["sp"])}</td></tr>')
     return f'<div class="bt"><table><thead><tr>{hd}</tr></thead><tbody>{tb}</tbody></table></div>'
 
 
@@ -210,13 +210,13 @@ def block(lines, src, A, H, pick=""):
             f = q["f"]
             nmc = f'{_tm(q["team"], pick)} <span class="bkn">{esc(q["name"])}</span><span class="sub2">예상 선발</span>'
             if q.get("none"):
-                tb += f'<tr><td>{nmc}</td><td>{esc(q["info"])}</td><td colspan="4">NFL 에서 주로 던진 경기 없음</td></tr>'
+                tb += f'<tr><td>{nmc}</td><td data-l="표본">{esc(q["info"])}</td><td colspan="4">NFL 에서 주로 던진 경기 없음</td></tr>'
                 continue
-            tb += (f'<tr><td>{nmc}</td><td>{esc(q["info"])}</td>'
-                   f'<td>{esc(f.get("g", "—"))}경기 · 팀 {esc(f.get("wl", "—"))}<span class="sub2">평균 {esc(f.get("pts", "—"))}</span></td>'
-                   f'<td class="num">{esc(f.get("ats", "—"))}</td>'
-                   f'<td>완성 {esc(f.get("cmp", "—"))} · 시도당 {esc(f.get("ypa", "—"))}<span class="sub2">{esc(f.get("tdint", ""))}</span></td>'
-                   f'<td>색 {esc(f.get("sack", "—"))}<span class="sub2">드롭백당 EPA {esc(f.get("epa", "—"))}</span></td></tr>')
+            tb += (f'<tr><td>{nmc}</td><td data-l="표본">{esc(q["info"])}</td>'
+                   f'<td data-l="주로 던진 경기">{esc(f.get("g", "—"))}경기 · 팀 {esc(f.get("wl", "—"))}<span class="sub2">평균 {esc(f.get("pts", "—"))}</span></td>'
+                   f'<td class="num" data-l="스프레드">{esc(f.get("ats", "—"))}</td>'
+                   f'<td data-l="패스">완성 {esc(f.get("cmp", "—"))} · 시도당 {esc(f.get("ypa", "—"))}<span class="sub2">{esc(f.get("tdint", ""))}</span></td>'
+                   f'<td data-l="색 · EPA">색 {esc(f.get("sack", "—"))}<span class="sub2">드롭백당 EPA {esc(f.get("epa", "—"))}</span></td></tr>')
         out.append('<div class="bt"><table><thead><tr><th>QB</th><th>표본(드롭백)</th><th>주로 던진 경기 · 팀 성적</th><th>스프레드</th><th>패스</th><th>색 · EPA</th></tr></thead>'
                    f"<tbody>{tb}</tbody></table></div>")
         for q in qbs:
@@ -224,7 +224,8 @@ def block(lines, src, A, H, pick=""):
             if q["recent"]:
                 parts.append(f'<div class="bkc"><b>최근 주로 던진 경기</b>(최근 → 예전)</div>' + _games_table(q["recent"], True))
             if q["split"]:
-                rows = "".join((f'<tr><td>{esc(s[0])}</td><td class="num">{esc(s[1])}</td><td>{esc(s[2])}</td><td class="num">{esc(s[3])}</td><td class="num">{esc(s[4])}</td><td class="num">{esc(s[5])}%</td></tr>'
+                rows = "".join((f'<tr><td>{esc(s[0])}</td><td class="num" data-l="경기">{esc(s[1])}</td><td data-l="팀">{esc(s[2])}</td><td class="num" data-l="평균 득점">{esc(s[3])}</td>'
+                                 f'<td class="num" data-l="드롭백당 EPA">{esc(s[4])}</td><td class="num" data-l="색">{esc(s[5])}%</td></tr>'
                                 if len(s) == 6 else f'<tr><td colspan="6">{esc(s[0])}</td></tr>') for s in q["split"])
                 parts.append(f'<div class="bkc"><b>{esc(q["team"])} 올해 QB별 팀 성적</b>(그 QB 가 주로 던진 경기)</div>'
                              '<div class="bt"><table><thead><tr><th>QB</th><th>경기</th><th>팀 승패</th><th>평균 득점</th><th>드롭백당 EPA</th><th>색</th></tr></thead>'
@@ -239,8 +240,8 @@ def block(lines, src, A, H, pick=""):
         for s in sks:
             f = s["f"]
             tb += (f'<tr><td>{_tm(s["team"], pick)} {esc(s["pos"])} <span class="bkn">{esc(s["name"])}</span><span class="sub2">{esc(s["depth"])}</span></td>'
-                   f'<td>{esc(s["outs"] or "—")}</td><td class="num">{esc(s["cur"] or "—")}</td>'
-                   f'<td>{esc(f.get("tot", "—"))}<span class="sub2">{esc(f.get("per", ""))}</span></td><td>{esc(f.get("role", "—"))}</td></tr>')
+                   f'<td data-l="같은 자리 결장">{esc(s["outs"] or "—")}</td><td class="num" data-l="올해">{esc(s["cur"] or "—")}</td>'
+                   f'<td data-l="2017~ 통산">{esc(f.get("tot", "—"))}<span class="sub2">{esc(f.get("per", ""))}</span></td><td data-l="역할이 컸던 경기">{esc(f.get("role", "—"))}</td></tr>')
         out.append('<div class="bt"><table><thead><tr><th>대체 선수</th><th>같은 자리 결장</th><th>올해</th><th>2017~ 통산</th><th>역할이 컸던 경기</th></tr></thead>'
                    f"<tbody>{tb}</tbody></table></div>")
         for s in sks:
