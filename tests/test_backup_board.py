@@ -46,3 +46,15 @@ def test_extract_picks_last_pre_kickoff_snapshot(tmp_path):
     lines, src = BB.extract(str(tmp_path), g)
     assert src == "DIGEST-1224-1417.md" and lines == [HEAD, QB]
     assert BB.extract(str(tmp_path), {"away": "GB", "home": "CHI", "kickoff_et": "Fri 12-25 16:30", "kickoff_pt": "13:30"}) == ([], "")
+
+
+def test_extract_stops_before_next_block(tmp_path):
+    """🧾 바로 뒤 「- 📰」 줄 아래에도 ↳ 줄이 있다(be8efc2) — 팀 소식이 백업 표에 섞이면 안 됨."""
+    news = "- 📰 팀 소식 · 공식 선수 이동(…):\n    ↳ HOU 뉴스: 12-24 03:00 …\n    ↳ PHI 공식 이동: 12-23 …\n- 💱 Kalshi 승패 가격(…): …\n"
+    none = "- 🧾 백업·대체 선수 기록: 해당 없음(백업 QB 선발·기록 얇은 대체 러닝백·리시버 없음)"
+    (tmp_path / "DIGEST-1224-1417.md").write_text(
+        f"## HOU@PHI — x\n{HEAD}\n    {QB}\n{news}- 🏥 …\n## GB@CHI — y\n{none}\n{news}- 🏥 …\n", encoding="utf-8")
+    g = {"away": "HOU", "home": "PHI", "kickoff_et": "Thu 12-24 20:15", "kickoff_pt": "17:15"}
+    assert BB.extract(str(tmp_path), g)[0] == [HEAD, QB]
+    g2 = {"away": "GB", "home": "CHI", "kickoff_et": "Fri 12-25 13:00", "kickoff_pt": "10:00"}
+    assert BB.extract(str(tmp_path), g2)[0] == [none]
