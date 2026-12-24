@@ -126,3 +126,38 @@ def gauge(A, H, rows, pick):
         return ""
     return ('<div class="g3 tilt3" data-tm="4">' + "".join(out)
             + f'<div class="g3cap">이길 확률 막대 — 왼쪽 원정 {esc(A)} · 오른쪽 홈 {esc(H)} · 파랑 = 예측 승자 팀 · 주황 = 상대 · 숫자는 위 글과 같은 값</div></div>')
+
+
+# ── 허브(전체 주차 페이지) — 12/24 Paul 「허브도 3D로 해줘」: 주차 칸 = 눌리는 입체 단추 · 맞힌 비율 = 원통 막대(숫자는 그 옆 글자 그대로)
+HUB_CSS = """
+:root{--ok:#1f8a4c;--bad:#c2362b;--hl:rgba(255,255,255,.85);--sh:rgba(16,24,40,.18);--sh2:rgba(16,24,40,.32);--edge:#b9c2cf}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ok:#4cc27a;--bad:#ef6a5f;--hl:rgba(255,255,255,.08);--sh:rgba(0,0,0,.45);--sh2:rgba(0,0,0,.65);--edge:#273243}}
+:root[data-theme="dark"]{--ok:#4cc27a;--bad:#ef6a5f;--hl:rgba(255,255,255,.08);--sh:rgba(0,0,0,.45);--sh2:rgba(0,0,0,.65);--edge:#273243}
+h1{text-shadow:0 1px 0 color-mix(in srgb,var(--ink) 22%,transparent),0 2px 0 color-mix(in srgb,var(--ink) 14%,transparent),0 3px 0 color-mix(in srgb,var(--ink) 9%,transparent),0 8px 14px var(--sh)}
+a.latest{border-radius:14px;box-shadow:inset 0 1px 0 var(--hl),0 5px 0 var(--edge),0 20px 30px -14px var(--sh2)}
+ol.list{border:0;background:none;display:grid;gap:12px}
+ol.list li+li{border-top:0}
+ol.list a{display:grid;grid-template-columns:58px 100px 62px 84px minmax(0,1fr) auto;grid-template-areas:"d sp r r2 bar go";gap:0 10px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--sur);box-shadow:inset 0 1px 0 var(--hl),0 4px 0 var(--edge),0 14px 20px -12px var(--sh2)}
+ol.list .d{grid-area:d}ol.list .sp{grid-area:sp}ol.list .r{grid-area:r;white-space:nowrap}ol.list .r2{grid-area:r2;white-space:nowrap}ol.list .go{grid-area:go;margin:0;white-space:nowrap}
+.hb{grid-area:bar;display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);box-shadow:inset 0 2px 3px var(--sh2),0 1px 0 var(--hl)}
+.hb i{display:block;height:100%;background-image:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.16) 34%,rgba(255,255,255,0) 52%,rgba(0,0,0,.24) 100%)}
+.hb i+i{box-shadow:inset 2px 0 0 var(--sur)}
+.hb .w{background-color:var(--ok)}.hb .l{background-color:var(--bad)}
+/* 누르면 단추처럼 내려간다(translate = 기울기 transform 과 따로) */
+a.latest,ol.list a{transition:translate .12s ease,box-shadow .12s ease,transform .25s ease}
+a.latest:active{translate:0 4px;box-shadow:inset 0 1px 0 var(--hl),0 1px 0 var(--edge),0 6px 10px -6px var(--sh2)}
+ol.list a:active{translate:0 3px;box-shadow:inset 0 1px 0 var(--hl),0 1px 0 var(--edge),0 5px 8px -6px var(--sh2)}
+ol.list a:focus-visible,a.latest:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tilt3{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@media (prefers-reduced-motion: reduce){a.latest,ol.list a{transition:none}}
+"""
+
+
+def hub_bar(w, l):
+    """맞힌 비율 원통 막대(초록 = 맞힘 · 빨강 = 틀림) — 옆 「9-6」 과 같은 값. 결과가 없으면 빈 문자열."""
+    n = (w or 0) + (l or 0)
+    if not n:
+        return ""
+    p = 100 * (w or 0) / n
+    seg = "".join(f'<i class="{c}" style="width:{v:.1f}%"></i>' for c, v in (("w", p), ("l", 100 - p)) if v > 0)
+    return f'<span class="hb" role="img" aria-label="맞힌 비율 {p:.0f}%" title="맞힌 비율 {p:.0f}%({w}-{l})">{seg}</span>'

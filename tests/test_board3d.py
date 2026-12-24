@@ -38,3 +38,10 @@ def test_recent_chart_d3_only_when_asked():
     assert "rcsh" not in flat and 'class="rcs"' in flat
     assert 'class="rcs d3"' in d3 and d3.count('class="rcsh"') == 2 and 'class="rcw-t"' in d3 and 'class="rcl-s"' in d3 and 'class="rcfl"' in d3
     assert ">+23<" in d3 and ">-6<" in d3   # 숫자 그대로
+
+
+def test_hub_bar():
+    h = B3.hub_bar(9, 6)
+    assert 'class="w" style="width:60.0%"' in h and 'class="l" style="width:40.0%"' in h and "맞힌 비율 60%(9-6)" in h
+    assert B3.hub_bar(0, 0) == "" and B3.hub_bar(None, None) == ""
+    assert 'class="l"' not in B3.hub_bar(3, 0)

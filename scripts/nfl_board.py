@@ -1235,7 +1235,7 @@ def hub_html(live=None):
         t = f'<span class="r">{m["w"]}-{m["l"]}</span>'
         if b.get("w", 0) + b.get("l", 0):
             t += f'<span class="r2">발행 {b["w"]}-{b["l"]}</span>'
-        return t
+        return t + B3.hub_bar(m.get("w", 0), m.get("l", 0))
     w0, u0 = links[-1]
     items = "".join(f'<li><a href="{esc(u)}"><span class="d">{w}주차</span><span class="sp">{esc(span(w))}</span>{wl(w)}'
                     f'<span class="go">열기 →</span></a></li>' for w, u in reversed(links))
@@ -1270,14 +1270,14 @@ ol.list a:hover, ol.list a:focus-visible {{ background:var(--accT); outline:none
 .r2 {{ color:var(--ink2); font-size:.82rem; }}
 .r.none {{ color:var(--ink2); font-weight:400; font-family:inherit; font-size:.84rem; }}
 ol.list .go {{ margin-left:auto; color:var(--acc); font-size:.84rem; }}
-{BP.HUB_CSS}</style>
+{B3.HUB_CSS}{BP.HUB_CSS}</style>
 <div class="wrap">
 <h1>🏈 NFL 주간 보드</h1>
-<p class="meta">주차별 보드는 그 주 결과가 찍힌 채로 남아요. 새 주차 보드가 생기면 맨 위 링크가 바뀝니다. 숫자 = 승자 예측(시장 ML 승자) 맞힘-틀림.</p>
-<a class="latest" href="{esc(u0)}"><small>최신 주차</small><b>{w0}주차</b><span class="go">열기 →</span></a>
+<p class="meta">주차별 보드는 그 주 결과가 찍힌 채로 남아요. 새 주차 보드가 생기면 맨 위 링크가 바뀝니다. 숫자 = 승자 예측(시장 ML 승자) 맞힘-틀림 · 막대 = 맞힌 비율(초록 맞힘 · 빨강 틀림).</p>
+<a class="latest tilt3" data-tm="3" href="{esc(u0)}"><small>최신 주차</small><b>{w0}주차</b><span class="go">열기 →</span></a>
 <h2>전체 주차<small>주차 · 날짜 · 승자 예측 맞힘-틀림</small></h2>
 <ol class="list">{items}</ol>
-</div>"""
+</div>{B3.JS}"""
 
 
 # ── 주전 결장(11/15 Paul 「비활성·활성 이렇게 말고 주전 중 빠진 게 몇 명인지 확실히 나오게」)
