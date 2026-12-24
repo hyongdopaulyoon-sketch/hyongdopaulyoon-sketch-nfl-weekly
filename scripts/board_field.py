@@ -180,3 +180,49 @@ table.cmp>tbody>tr.xrow>td{border-color:var(--line);border-radius:0 0 3px 3px}
 LEGEND = ('<div><b>경기장 그림</b>(16주차~) — 이길 확률 막대는 100야드 경기장이에요: 파랑·주황 땅 넓이 = 두 팀 확률, 공 = 경계, 가운데 굵은 줄 = 50%. '
           '육각형은 누운 전술판이라 마우스를 대거나 누르면 바로 서고(핸드폰은 누르는 동안만), 최근 10경기의 노란 줄은 0점 차예요. 숫자·표는 그대로예요. '
           '핸드폰(폭 640px 이하)에서는 경기마다 카드 한 장으로 보여요.</div>')
+
+
+# ── 허브(전체 주차 페이지) — 12/24 Paul 「허브도 새 스타일로 맞춰줘」: 보드와 같은 경기장 스타일(겉모습만 · 되돌리기 = HUB False 또는 커밋 revert → board3d.HUB_CSS 입체)
+HUB = True
+HUB_CSS = """
+/* 12/24 Paul 「허브도 새 스타일로 맞춰줘」 */
+:root{%%LIGHT%%;--sur:#ffffff;--ink2:#474c48;--accT:#f5f6f4;--cut:repeating-linear-gradient(90deg,var(--hash) 0 1.5px,transparent 1.5px 12px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){%%DARK%%;--sur:#191b1a;--ink2:#b9beb9;--accT:#1f2220}}
+:root[data-theme="dark"]{%%DARK%%;--sur:#191b1a;--ink2:#b9beb9;--accT:#1f2220}
+.top{padding:20px 20px 132px;border-radius:4px;color:#fff;background:linear-gradient(180deg,#090c0b 0 calc(100% - 232px),transparent calc(100% - 150px)),#0d1210 %%FIELD%% 50% 100%/auto 232px no-repeat}
+h1{font-family:"Black Han Sans","IBM Plex Sans KR","Malgun Gothic",sans-serif;font-weight:400;font-size:2.7rem;letter-spacing:0;line-height:1.1;text-shadow:none}
+.top .meta{color:#e8ece8;margin:8px 0 0}
+a.latest,a.latest:active{margin-top:18px;border:0;border-radius:4px;background:var(--sb);color:var(--sbi);box-shadow:none;align-items:center;padding:14px 20px}
+:root[data-theme="dark"] a.latest{box-shadow:inset 0 0 0 1px var(--line)}
+a.latest small{color:var(--sbm);letter-spacing:0;font-size:.86rem;font-weight:400}
+a.latest b{font-family:"Black Han Sans","IBM Plex Sans KR","Malgun Gothic",sans-serif;font-weight:400;font-size:2rem;line-height:1.1}
+a.latest .go{color:#ffd640}
+h2{font-family:"Black Han Sans","IBM Plex Sans KR","Malgun Gothic",sans-serif;font-weight:400;font-size:1.45rem;letter-spacing:0;line-height:1.2;color:var(--ink);margin:28px 0 12px;padding-bottom:12px;background:var(--cut) left bottom/100% 6px no-repeat}
+h2 small{font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif;font-size:.86rem}
+ol.list{gap:0;border-top:3px solid var(--rule);border-bottom:3px solid var(--rule)}
+ol.list a,ol.list a:active{grid-template-columns:64px 100px 58px 84px minmax(0,1fr) auto;border:0;border-radius:0;background:none;box-shadow:none;padding:12px 4px}
+ol.list li+li{border-top:1px solid var(--line)}
+ol.list a:hover,ol.list a:focus-visible{background:var(--accT)}
+.d{min-width:0;font-size:1.05rem;white-space:nowrap}
+.sp,.r{font-family:"Saira Semi Condensed","IBM Plex Sans KR","Arial Narrow",sans-serif}
+.sp{min-width:0;font-size:.95rem;white-space:nowrap}.r{font-size:1.2rem;font-weight:700}.r.none{font-size:.86rem}
+.r2{font-size:.86rem}
+ol.list .go{color:var(--ink);font-weight:600}
+/* 맞힌 비율 = 경기장(초록 맞힘 · 빨강 틀림 · 공 = 경계) */
+.hb{position:relative;height:20px;border-radius:2px;overflow:visible;background:none;box-shadow:none}
+.hb i{position:relative;background-image:none;box-shadow:inset 0 1.5px 0 var(--sur),inset 0 -1.5px 0 var(--sur)}
+.hb i+i{box-shadow:inset 0 1.5px 0 var(--sur),inset 0 -1.5px 0 var(--sur)}
+.hb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 1px),#fff calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.45) calc(10% - 1px) 10%)}
+.hb i+i::before{content:"";position:absolute;z-index:2;left:0;top:50%;width:28px;height:18px;transform:translate(-50%,-50%);background:%%BALL%% center/contain no-repeat}
+.tilt3{transform:none}
+@media (max-width:640px){
+.wrap{padding-top:0}
+.top{margin-inline:-12px;border-radius:0;padding:18px 14px 104px;background-size:auto,auto 190px;background-image:linear-gradient(180deg,#090c0b 0 calc(100% - 190px),transparent calc(100% - 122px)),%%FIELD%%}
+h1{font-size:2.1rem}.top .meta{margin:8px 0 0;font-size:.84rem}
+a.latest{padding:12px 16px}h2{font-size:1.3rem}
+ol.list a,ol.list a:active{grid-template-columns:minmax(0,1fr) auto auto;padding:11px 2px}
+.hb{height:18px;margin-top:7px}
+}
+"""
+HUB_CSS = HUB_CSS.replace("%%LIGHT%%", _LIGHT).replace("%%DARK%%", _DARK).replace("%%BALL%%", _uri(_BALL)).replace("%%FIELD%%", "var(--field)")
+HUB_CSS = HUB_CSS.replace(":root{--bg", ":root{--field:" + _uri(field_svg()) + ";--bg", 1)   # 그림은 한 번만 싣는다
