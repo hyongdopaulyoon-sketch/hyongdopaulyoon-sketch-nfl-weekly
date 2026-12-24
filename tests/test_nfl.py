@@ -353,3 +353,15 @@ def test_no_report_team_is_not_final():
     assert s == "★주전 IR·명단 결장(이번 주 부상 보고 전) NYG 1명 / DET 0명 · ⚠️ 이번 주 부상 보고 전 — 웹 확인 필수"
     s = SC.starters_out_text("NYG", "DET", {"n_starters_missing": "1", "final_pending": "보고 없음"}, {"n_starters_missing": "2", "final_pending": "미발표"}, "")
     assert s.startswith("★주전 NYG IR·명단 결장(이번 주 부상 보고 전) 1명 / DET 연습 불참(주간 연습 보고 · 최종 지정 전) 2명") and s.endswith("최종 지정 미발표(연습 보고) — 웹 확인 필수")
+
+
+def test_rank_ties_share_rank_and_ignore_dict_order():
+    """2026-12-24(수집 세션 제보): 동률 순위가 dict 순서에 따라 판마다 바뀌던 것 → 같은 순위(자기보다 좋은 값 개수 + 1)."""
+    import nfl_pull as N
+    a = {"HOU": 0.8, "KC": 0.8, "BUF": 0.7, "PHI": 1.1, "DAL": 1.1, "SF": 1.1}
+    b = dict(reversed(list(a.items())))
+    for vals in (a, b):
+        assert N._rank(vals, "BUF", False) == 1 and N._rank(vals, "HOU", False) == 2 and N._rank(vals, "KC", False) == 2
+        assert N._rank(vals, "PHI", False) == 4 and N._rank(vals, "SF", False) == 4
+        assert N._rank(vals, "PHI", True) == 1 and N._rank(vals, "HOU", True) == 4 and N._rank(vals, "BUF", True) == 6
+    assert N._rank(a, "XXX") is None

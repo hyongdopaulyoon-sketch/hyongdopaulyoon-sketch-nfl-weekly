@@ -617,8 +617,12 @@ def _press_by_team(season):
 
 
 def _rank(vals, t, high_first=True):
-    order = sorted(vals, key=lambda k: vals[k], reverse=high_first)
-    return order.index(t) + 1 if t in order else None
+    """동률은 같은 순위(자기보다 좋은 값 개수 + 1) — stat_compare._rank 와 같은 셈법. 2026-12-24(수집 세션 제보 · 16주차 포지션 매치업 표 「턴오버/경기」
+    HOU 4위 → 2위 · PHI 14 ↔ 16위가 판마다 바뀜): 전에는 동률을 dict 순서대로 세웠는데 그 dict 가 set 순서(실행마다 다름)로 만들어져 같은 데이터에서 순위가 흔들렸다."""
+    v = vals.get(t)
+    if v is None:
+        return None
+    return 1 + sum(1 for x in vals.values() if x is not None and (x > v if high_first else x < v))
 
 
 def _ngs_qb(team, qb):
