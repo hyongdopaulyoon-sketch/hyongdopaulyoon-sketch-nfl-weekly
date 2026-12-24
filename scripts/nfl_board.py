@@ -18,6 +18,7 @@ import recent_chart as RC   # noqa: E402  11/19 최근 10경기 점수 차 막�
 import sack_allow_watch as AW   # noqa: E402  11/26 Paul 「보드에도 색 허용률 차 보이게 해줘」(값만)
 import board_phone as BP   # noqa: E402  12/24 Paul 「핸드폰용이랑 맞아」 — 폭 640px 이하 핸드폰 배치(16주차~)
 import board3d as B3   # noqa: E402  12/24 Paul 「보드 3d화해주고 업그레이드시켜줘」 — 입체는 그림·판에만(16주차~)
+import wide_board as WB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 팀 소식·Kalshi·FPI·스페셜팀·패스 성향 접힘 칸(다이제스트 줄 그대로 · 16주차~ · 값만)
 import backup_board as BB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 🧾 백업·대체 선수 기록(다이제스트 줄 그대로 · 16주차~ · 값만)
 
 KR = N.TEAM_KR
@@ -1816,6 +1817,11 @@ def main():
                 bk_html = BB.block(*BB.extract(wd, g), A, H, pick_t)
             except Exception as e_:
                 print("백업·대체 선수 기록 생략:", gk, e_, file=sys.stderr)
+        if a.week >= WB.FROM_WEEK:   # 12/24 Paul 「보드에도 넣어줘」 — 📰💱🧮📐 줄 접힘 칸(백업 표 바로 아래)
+            try:
+                bk_html += WB.block(*WB.extract(wd, g), A, H, pick_t)
+            except Exception as e_:
+                print("팀 소식·Kalshi·FPI·성향 칸 생략:", gk, e_, file=sys.stderr)
         if so is not None:
             so_n = {t: len(so[t]) for t in (A, H)}
             so_mx = max(so_n.values())
@@ -2119,6 +2125,10 @@ def main():
                    + ('<div><b>백업·대체 선수 기록</b>(16주차~ · 팀 상태 표 바로 아래) = 다이제스트 「백업·대체 선수 기록」 줄 그대로(킥오프 전 마지막 판 · 보드가 다시 계산하지 않음) — '
                       '백업 QB 가 「주로 던진 경기」(팀 드롭백의 절반 이상)의 팀 성적·패스 기록, 최근 경기·올해 팀 QB별 성적·대학 기록(눌러서 펼치기), '
                       '올해 기록이 얇은 대체 러닝백·리시버의 통산·역할이 컸던 경기 · 값만(예측 확률·★·판단·스프레드 픽 근거 아님) · 표본이 작아요.</div>' if a.week >= BB.FROM_WEEK else '')
+                   + ('<div><b>팀 소식 · Kalshi 가격 · ESPN 전력 지수 · 스페셜팀·패스 성향</b>(16주차~ · 백업 표 아래 접힘 칸) = 다이제스트 줄 그대로(킥오프 전 마지막 판). '
+                      '팀 소식 = ESPN 뉴스 제목(영어 원문)과 공식 선수 이동 · Kalshi = 승패 계약을 지금 사는 값(센트 · 수수료 미반영) · ESPN 전력 지수(FPI) = ESPN 자체 모델의 팀 전력 점수 · '
+                      '스페셜팀 EPA = 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수 · 기대 대비 패스 비율 = 상황으로 예상한 것보다 패스를 더 고르는 정도(좋고 나쁨이 아니라 성향) · '
+                      '값만(예측 확률·★·판단·스프레드 픽 근거 아님).</div>' if a.week >= WB.FROM_WEEK else '')
                    + (('<details class="more"><summary>규칙 코드 풀이 — 발행문 괄호 속 코드(점선 밑줄)의 뜻</summary><ul>'
                        + "".join(f"<li><b>{esc(k)}</b> — {esc(v)}</li>" for k, v in sorted(_gl.items(), key=lambda kv: (kv[0][0], int(re.sub(r'\D', '', kv[0]) or 0))))
                        + "</ul></details>") if _gl else ""))
@@ -2200,6 +2210,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
 @media (max-width:420px){{h1{{font-size:2rem}}.grid{{grid-template-columns:1fr}}}}
 {EXTRA_CSS}
 {BB.CSS if a.week >= BB.FROM_WEEK else ""}
+{WB.CSS if a.week >= WB.FROM_WEEK else ""}
 {B3.CSS if B3.on(a.week) else ""}
 {BP.CSS if BP.on(a.week) else ""}
 {logo_css}
@@ -2225,7 +2236,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
     {leg_new}
     {"<div><b>입체 그림</b>(16주차~) — 육각형·최근 10경기 기둥·이길 확률 막대는 입체로 그렸어요. 마우스를 대거나 누르면 살짝 기울어지고, 육각형은 평평하게 펴져요(핸드폰은 누르는 동안만). 숫자·표는 평면 그대로예요. 핸드폰(폭 640px 이하)에서는 경기마다 카드 한 장으로 보여요.</div>" if B3.on(a.week) else ""}
     <div><b>색 = 누가 더 좋은가</b> — <span class="better">초록 굵은 글씨</span> = 두 팀 중 더 좋은 값(선수·수비 표 열 1등 · 합계 · 육각형 · 팀 전적 · 발행문 비교표) · <span class="worse">빨강 굵게</span> = 주전이 더 많이 빠진 쪽 · <span class="pkw">파랑 굵게</span> = 예측 승자 · 최근 10경기 막대는 위 초록 = 이긴 점수 차, 아래 빨강 = 진 점수 차.</div>
-    <div><b>표 줄을 누르면</b> 그 줄 바로 아래에 {"팀 상태 표·" + ("백업·대체 선수 기록·" if a.week >= BB.FROM_WEEK else "") + "최근 10경기·육각형·예측·관찰 표·발행문" if NEWTBL["on"] else "주전 결장·팀별 기록·예측·각도·발행문"}이 펼쳐지고, 다시 누르면 접혀요. <b>팀별 기록</b> = 올 시즌 그 팀 전적 · 우리가 그 팀을 승자로 예측했을 때 맞힘-틀림 · 상대를 승자로 예측했을 때 맞힘-틀림 · 팀 스프레드 커버 기록(마감 라인) — 추적기 엑셀 「팀별」 시트와 같은 값만, 예측 확률·★ 근거 아님. 표 머리(예측 승자·★·발행 예측 …)를 누르면 그 기준으로 정렬돼요.</div>
+    <div><b>표 줄을 누르면</b> 그 줄 바로 아래에 {"팀 상태 표·" + ("백업·대체 선수 기록·" if a.week >= BB.FROM_WEEK else "") + ("팀 소식·가격·전력 지수 접힘 칸·" if a.week >= WB.FROM_WEEK else "") + "최근 10경기·육각형·예측·관찰 표·발행문" if NEWTBL["on"] else "주전 결장·팀별 기록·예측·각도·발행문"}이 펼쳐지고, 다시 누르면 접혀요. <b>팀별 기록</b> = 올 시즌 그 팀 전적 · 우리가 그 팀을 승자로 예측했을 때 맞힘-틀림 · 상대를 승자로 예측했을 때 맞힘-틀림 · 팀 스프레드 커버 기록(마감 라인) — 추적기 엑셀 「팀별」 시트와 같은 값만, 예측 확률·★ 근거 아님. 표 머리(예측 승자·★·발행 예측 …)를 누르면 그 기준으로 정렬돼요.</div>
   </section>
   {f'<section class="publist">{"".join(pub_secs)}</section>' if pub_secs else ""}
   <h2>별점별 승자 적중 — 시즌(시장 예측)</h2>
