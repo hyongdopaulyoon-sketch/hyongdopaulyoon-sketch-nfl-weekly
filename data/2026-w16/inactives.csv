@@ -1,54 +1,4 @@
 ﻿game,team,player,pos,status,reason,detail,announced_utc,official,star,snap_pct
-HOU@PHI,HOU,Woody Marks,RB,Active,,,2026-12-25T03:20,1,0,53
-HOU@PHI,HOU,Kayshon Boutte,WR,Active,,,2026-12-24T23:54,1,0,
-HOU@PHI,HOU,Tank Dell,WR,Out,Abdomen,Not Specified,2026-12-24T23:52,1,0,43
-HOU@PHI,HOU,Wyatt Teller,G,Out,Coach's Decision,Not Specified,2026-12-24T23:50,1,0,
-HOU@PHI,HOU,Jaden Crumedy,DT,Out,Coach's Decision,Not Specified,2026-12-24T23:50,1,0,
-HOU@PHI,HOU,Josh Pitsenberger,RB,Active,,,2026-12-24T20:25,1,0,
-HOU@PHI,HOU,Logan Hall,DE,Active,,,2026-12-24T01:06,1,0,28
-HOU@PHI,HOU,Ed Ingram,G,Out,Ankle,Not Specified,2026-12-24T01:03,1,1,84
-HOU@PHI,HOU,Tommy Togiai,DT,Out,Hip,Not Specified,2026-12-24T00:21,1,1,73
-HOU@PHI,HOU,Henry To'oTo'o,LB,Out,Hand,Not Specified,2026-12-24T00:14,1,1,92
-HOU@PHI,HOU,Marlin Klein,TE,Out,Concussion,Concussion,2026-12-24T00:11,1,0,44
-HOU@PHI,HOU,Emari Demercado,RB,Active,,,2026-12-23T01:52,1,0,2
-HOU@PHI,HOU,Xavier Hutchinson,WR,Active,,,2026-12-23T00:39,1,1,76
-HOU@PHI,HOU,Derek Stingley Jr.,CB,Active,,,2026-12-23T00:12,1,1,99
-HOU@PHI,HOU,Jadeveon Clowney,DE,Active,,,2026-12-23T00:12,1,0,47
-HOU@PHI,HOU,Will Anderson Jr.,DE,Active,,,2026-12-23T00:11,1,1,87
-HOU@PHI,HOU,Reed Blankenship,S,Active,,,2026-12-23T00:11,1,1,83
-HOU@PHI,HOU,Dylan Horton,DE,Out,IR · Achilles,Surgery,2026-12-22T20:26,1,0,
-HOU@PHI,HOU,Ka'imi Fairbairn,PK,Active,,,2026-12-22T02:37,1,0,
-HOU@PHI,HOU,Jake Hansen,LB,Active,,,2026-12-22T01:08,1,0,
-HOU@PHI,HOU,Dominique Robinson,DE,Out,IR · Knee,Not Specified,2026-12-22T00:59,1,0,6
-HOU@PHI,HOU,Dalton Schultz,TE,Active,,,2026-12-21T05:42,1,1,61
-HOU@PHI,HOU,Marvin Harrison Jr.,WR,Active,,,2026-12-21T02:13,1,1,60
-HOU@PHI,HOU,C.J. Stroud,QB,Active,,,2026-12-21T02:04,1,1,100
-HOU@PHI,HOU,Nico Collins,WR,Active,,,2026-12-21T01:57,1,1,85
-HOU@PHI,PHI,Jeremiah Trotter Jr.,LB,Questionable,Knee,Not Specified,2026-12-25T02:09,1,1,66
-HOU@PHI,PHI,Moro Ojomo,DT,Active,,,2026-12-25T01:47,1,1,74
-HOU@PHI,PHI,Kelee Ringo,CB,Active,,,2026-12-24T23:53,1,0,
-HOU@PHI,PHI,Jonathan Jones,CB,Out,Ankle,Not Specified,2026-12-24T23:48,1,1,88
-HOU@PHI,PHI,Jalen Carter,DT,Active,,,2026-12-24T23:50,1,0,56
-HOU@PHI,PHI,Riq Woolen,CB,Out,Quadriceps,Not Specified,2026-12-24T23:48,1,1,91
-HOU@PHI,PHI,Will Shipley,RB,Out,Oblique,Not Specified,2026-12-24T23:48,1,0,41
-HOU@PHI,PHI,Grant Calcaterra,TE,Out,Coach's Decision,Not Specified,2026-12-24T23:48,1,0,24
-HOU@PHI,PHI,Darius Cooper,WR,Out,Knee,Not Specified,2026-12-24T23:48,1,1,66
-HOU@PHI,PHI,Ajani Cornelius,OT,Out,Coach's Decision,Not Specified,2026-12-24T23:48,1,0,
-HOU@PHI,PHI,Erik Ezukanma,WR,Active,,,2026-12-24T21:13,1,0,10
-HOU@PHI,PHI,Carson Steele,RB,Active,,,2026-12-24T21:10,1,0,
-HOU@PHI,PHI,Tanner McKee,QB,Active,,,2026-12-24T00:23,1,0,18
-HOU@PHI,PHI,Nolan Smith Jr.,LB,Active,,,2026-12-23T22:58,1,0,47
-HOU@PHI,PHI,Jihaad Campbell,LB,Active,,,2026-12-23T22:48,1,1,95
-HOU@PHI,PHI,Byron Young,DT,Out,IR · Pectoral,Not Specified,2026-12-23T22:39,1,0,52
-HOU@PHI,PHI,AJ Dillon,RB,Active,,,2026-12-23T22:32,1,0,15
-HOU@PHI,PHI,Eli Stowers,TE,Active,,,2026-12-23T21:51,1,0,47
-HOU@PHI,PHI,Joe Milton III,QB,Out,IR · Ankle,Sprain,2026-12-23T21:47,1,1,88
-HOU@PHI,PHI,Tank Bigsby,RB,Active,,,2026-12-23T21:17,1,0,24
-HOU@PHI,PHI,Drew Kendall,C,Active,,,2026-12-23T21:17,1,1,88
-HOU@PHI,PHI,Landon Dickerson,G,Active,,,2026-12-23T21:17,1,1,92
-HOU@PHI,PHI,Saquon Barkley,RB,Out,IR · Neck,Stinger,2026-12-23T21:08,1,0,43
-HOU@PHI,PHI,Cole Payton,QB,Active,,,2026-12-23T15:18,1,0,
-HOU@PHI,PHI,Zach Ertz,TE,Active,,,2026-12-23T01:57,1,0,19
 GB@CHI,GB,Warren Brinson,DT,Questionable,Groin,Not Specified,2026-12-24T20:40,0,0,
 GB@CHI,GB,Collin Oliver,DE,Out,IR · Calf,Not Specified,2026-12-24T20:38,0,0,
 GB@CHI,GB,Kamal Hadden,CB,Out,Hamstring,Not Specified,2026-12-24T20:36,0,0,7
@@ -200,6 +150,56 @@ LA@SEA,SEA,Jaxon Smith-Njigba,WR,Active,,,2026-12-20T02:20,0,1,73
 LA@SEA,SEA,Jarran Reed,DT,Active,,,2026-12-19T20:47,0,0,39
 LA@SEA,SEA,Abraham Lucas,OT,Active,,,2026-12-17T02:03,0,1,100
 LA@SEA,SEA,Jalen Milroe,QB,Active,,,2026-12-16T15:05,0,0,20
+HOU@PHI,HOU,Emari Demercado,RB,Active,,,2026-12-25T06:02,1,0,49
+HOU@PHI,HOU,Marvin Harrison Jr.,WR,Active,,,2026-12-25T05:46,1,1,67
+HOU@PHI,HOU,C.J. Stroud,QB,Active,,,2026-12-25T05:26,1,1,100
+HOU@PHI,HOU,Nico Collins,WR,Active,,,2026-12-25T04:57,1,1,89
+HOU@PHI,HOU,Woody Marks,RB,Active,,,2026-12-25T03:20,1,0,53
+HOU@PHI,HOU,Kayshon Boutte,WR,Active,,,2026-12-24T23:54,1,0,31
+HOU@PHI,HOU,Tank Dell,WR,Out,Abdomen,Not Specified,2026-12-24T23:52,1,0,45
+HOU@PHI,HOU,Wyatt Teller,G,Out,Coach's Decision,Not Specified,2026-12-24T23:50,1,0,
+HOU@PHI,HOU,Jaden Crumedy,DT,Out,Coach's Decision,Not Specified,2026-12-24T23:50,1,0,
+HOU@PHI,HOU,Josh Pitsenberger,RB,Active,,,2026-12-24T20:25,1,0,
+HOU@PHI,HOU,Logan Hall,DE,Active,,,2026-12-24T01:06,1,0,20
+HOU@PHI,HOU,Ed Ingram,G,Out,Ankle,Not Specified,2026-12-24T01:03,1,1,68
+HOU@PHI,HOU,Tommy Togiai,DT,Out,Hip,Not Specified,2026-12-24T00:21,1,1,78
+HOU@PHI,HOU,Henry To'oTo'o,LB,Out,Hand,Not Specified,2026-12-24T00:14,1,1,88
+HOU@PHI,HOU,Marlin Klein,TE,Out,Concussion,Concussion,2026-12-24T00:11,1,0,39
+HOU@PHI,HOU,Xavier Hutchinson,WR,Active,,,2026-12-23T00:39,1,1,70
+HOU@PHI,HOU,Derek Stingley Jr.,CB,Active,,,2026-12-23T00:12,1,1,98
+HOU@PHI,HOU,Jadeveon Clowney,DE,Active,,,2026-12-23T00:12,1,0,36
+HOU@PHI,HOU,Will Anderson Jr.,DE,Active,,,2026-12-23T00:11,1,1,86
+HOU@PHI,HOU,Reed Blankenship,S,Active,,,2026-12-23T00:11,1,1,86
+HOU@PHI,HOU,Dylan Horton,DE,Out,IR · Achilles,Surgery,2026-12-22T20:26,1,0,
+HOU@PHI,HOU,Ka'imi Fairbairn,PK,Active,,,2026-12-22T02:37,1,0,
+HOU@PHI,HOU,Jake Hansen,LB,Active,,,2026-12-22T01:08,1,1,100
+HOU@PHI,HOU,Dominique Robinson,DE,Out,IR · Knee,Not Specified,2026-12-22T00:59,1,0,4
+HOU@PHI,HOU,Dalton Schultz,TE,Active,,,2026-12-21T05:42,1,1,63
+HOU@PHI,PHI,Dallas Goedert,TE,Active,,,2026-12-25T06:12,1,1,85
+HOU@PHI,PHI,AJ Dillon,RB,Active,,,2026-12-25T06:07,1,1,63
+HOU@PHI,PHI,Tanner McKee,QB,Active,,,2026-12-25T05:55,1,0,46
+HOU@PHI,PHI,Tank Bigsby,RB,Active,,,2026-12-25T05:39,1,0,27
+HOU@PHI,PHI,DeVonta Smith,WR,Active,,,2026-12-25T05:11,1,1,89
+HOU@PHI,PHI,Jeremiah Trotter Jr.,LB,Questionable,Knee,Not Specified,2026-12-25T02:09,1,1,63
+HOU@PHI,PHI,Moro Ojomo,DT,Active,,,2026-12-25T01:47,1,1,68
+HOU@PHI,PHI,Kelee Ringo,CB,Active,,,2026-12-24T23:53,1,0,
+HOU@PHI,PHI,Jonathan Jones,CB,Out,Ankle,Not Specified,2026-12-24T23:48,1,1,88
+HOU@PHI,PHI,Jalen Carter,DT,Active,,,2026-12-24T23:50,1,0,56
+HOU@PHI,PHI,Riq Woolen,CB,Out,Quadriceps,Not Specified,2026-12-24T23:48,1,0,
+HOU@PHI,PHI,Will Shipley,RB,Out,Oblique,Not Specified,2026-12-24T23:48,1,0,37
+HOU@PHI,PHI,Grant Calcaterra,TE,Out,Coach's Decision,Not Specified,2026-12-24T23:48,1,0,16
+HOU@PHI,PHI,Darius Cooper,WR,Out,Knee,Not Specified,2026-12-24T23:48,1,0,59
+HOU@PHI,PHI,Ajani Cornelius,OT,Out,Coach's Decision,Not Specified,2026-12-24T23:48,1,0,
+HOU@PHI,PHI,Erik Ezukanma,WR,Active,,,2026-12-24T21:13,1,0,12
+HOU@PHI,PHI,Carson Steele,RB,Active,,,2026-12-24T21:10,1,0,
+HOU@PHI,PHI,Nolan Smith Jr.,LB,Active,,,2026-12-23T22:58,1,0,45
+HOU@PHI,PHI,Jihaad Campbell,LB,Active,,,2026-12-23T22:48,1,1,95
+HOU@PHI,PHI,Byron Young,DT,Out,IR · Pectoral,Not Specified,2026-12-23T22:39,1,0,54
+HOU@PHI,PHI,Eli Stowers,TE,Active,,,2026-12-23T21:51,1,0,55
+HOU@PHI,PHI,Joe Milton III,QB,Out,IR · Ankle,Sprain,2026-12-23T21:47,1,1,82
+HOU@PHI,PHI,Drew Kendall,C,Active,,,2026-12-23T21:17,1,1,88
+HOU@PHI,PHI,Landon Dickerson,G,Active,,,2026-12-23T21:17,1,1,92
+HOU@PHI,PHI,Saquon Barkley,RB,Out,IR · Neck,Stinger,2026-12-23T21:08,1,0,45
 CIN@IND,CIN,Colbie Young,WR,Questionable,Ribs,Not Specified,2026-12-24T20:31,0,0,39
 CIN@IND,CIN,Boye Mafe,DE,Active,,,2026-12-24T20:28,0,1,77
 CIN@IND,CIN,Joe Burrow,QB,Active,,,2026-12-24T20:22,0,1,94
@@ -777,6 +777,7 @@ NYG@DET,NYG,Deonte Banks,CB,Questionable,Concussion,Concussion,2026-12-20T18:50,
 NYG@DET,NYG,Theo Johnson,TE,Active,,,2026-12-20T16:52,0,0,8
 NYG@DET,NYG,Xavier Gipson,WR,Active,,,2026-12-19T01:27,0,0,14
 NYG@DET,NYG,Jermaine Eluemunor,OT,Active,,,2026-12-18T21:54,0,1,100
+NYG@DET,DET,Devin Cochran,OT,Questionable,Knee - Meniscus,Surgery,2026-12-25T13:16,0,1,92
 NYG@DET,DET,Ennis Rakestraw Jr.,CB,Active,,,2026-12-24T22:38,0,0,
 NYG@DET,DET,Isiah Pacheco,RB,Questionable,Ankle,Sprain,2026-12-24T22:00,0,0,42
 NYG@DET,DET,Amon-Ra St. Brown,WR,Questionable,Ribs,Fracture,2026-12-24T21:43,0,1,71
@@ -788,7 +789,6 @@ NYG@DET,DET,Jacob Saylors,RB,Active,,,2026-12-22T02:54,0,0,11
 NYG@DET,DET,Jake Bates,PK,Active,,,2026-12-22T02:24,0,0,
 NYG@DET,DET,Chuck Clark,S,Active,,,2026-12-22T01:30,0,0,48
 NYG@DET,DET,Blake Miller,OT,Out,Knee,Not Specified,2026-12-22T01:03,0,0,54
-NYG@DET,DET,Devin Cochran,OT,Out,Knee - Meniscus,Surgery,2026-12-21T17:15,0,1,92
 NYG@DET,DET,Sam LaPorta,TE,Active,,,2026-12-21T04:45,0,1,90
 NYG@DET,DET,Jared Goff,QB,Active,,,2026-12-21T04:44,0,1,100
 NYG@DET,DET,Jameson Williams,WR,Active,,,2026-12-21T04:43,0,1,80

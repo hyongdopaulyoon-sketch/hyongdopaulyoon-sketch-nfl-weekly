@@ -15,9 +15,9 @@
 }
 },
 "CIN@IND": {
-"spread_home": "7.5",
+"spread_home": "8.5",
 "total": "53.5",
-"ml": "-396/+313",
+"ml": "-399/+315",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -26,9 +26,11 @@
 "CIN": [
 "Cedric Johnson",
 "Kyle Dugger",
+"Oren Burks",
 "Swayze Bozeman"
 ],
 "IND": [
+"Akeem Davis-Gaither",
 "CJ Allen",
 "Grover Stewart",
 "Justin Walley",
@@ -58,7 +60,7 @@
 "JAX@DAL": {
 "spread_home": "3.5",
 "total": "54.5",
-"ml": "-204/+170",
+"ml": "-204/+171",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -92,6 +94,7 @@
 "MIN": [
 "Andrew Van Ginkel",
 "Gavin Bartholomew",
+"Josh Oliver",
 "Kyle Van Noy"
 ]
 }
@@ -99,7 +102,7 @@
 "BUF@DEN": {
 "spread_home": "3.0",
 "total": "52.5",
-"ml": "-177/+149",
+"ml": "-181/+152",
 "qb": {
 "BUF": "Josh Allen",
 "DEN": "Bo Nix"
@@ -107,8 +110,10 @@
 "out": {
 "BUF": [
 "Dee Alford",
+"Greg Gaines",
 "Keleki Latu",
-"Landon Jackson"
+"Landon Jackson",
+"Zane Durant"
 ],
 "DEN": [
 "Alex Singleton",
@@ -151,6 +156,35 @@
 ]
 }
 },
+"GB@CHI": {
+"spread_home": "-3.5",
+"total": "47.5",
+"ml": "+151/-180",
+"qb": {
+"GB": "Jordan Love",
+"CHI": "Caleb Williams"
+},
+"out": {
+"GB": [
+"Brandon Cisse",
+"Collin Oliver",
+"Kamal Hadden",
+"Karl Brooks",
+"Tucker Kraft"
+],
+"CHI": [
+"Buddy Johnson",
+"Clark Phillips III",
+"Coby Bryant",
+"Devin Bush",
+"Elijah Hicks",
+"Kyler Gordon",
+"Ozzy Trapilo",
+"Stephen Carlson",
+"Zavier Scott"
+]
+}
+},
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
@@ -167,51 +201,28 @@
 "LA@SEA": {
 "spread_home": "-3.5",
 "total": "38.5",
-"ml": "+173/-207",
+"ml": "+169/-202",
 "qb": {
 "LA": "Matthew Stafford",
 "SEA": "Sam Darnold"
 },
 "out": {
 "LA": [
+"Davante Adams",
 "Omar Speights",
 "Warren McClendon Jr."
 ],
 "SEA": [
 "Josh Jobe",
+"Julian Neal",
 "Zach Charbonnet"
-]
-}
-},
-"GB@CHI": {
-"spread_home": "-3.0",
-"total": "47.5",
-"ml": "+143/-170",
-"qb": {
-"GB": "Jordan Love",
-"CHI": "Caleb Williams"
-},
-"out": {
-"GB": [
-"Brandon Cisse",
-"Kamal Hadden",
-"Karl Brooks",
-"Tucker Kraft"
-],
-"CHI": [
-"Buddy Johnson",
-"Clark Phillips III",
-"Devin Bush",
-"Kyler Gordon",
-"Ozzy Trapilo",
-"Stephen Carlson"
 ]
 }
 },
 "NYG@DET": {
 "spread_home": "-6.0",
 "total": "50.5",
-"ml": "+224/-274",
+"ml": "+224/-273",
 "qb": {
 "NYG": "J.J. McCarthy",
 "DET": "Jared Goff"
@@ -228,7 +239,7 @@
 "LAC@MIA": {
 "spread_home": "4.5",
 "total": "42.5",
-"ml": "-209/+175",
+"ml": "-209/+174",
 "qb": {
 "LAC": "Justin Herbert",
 "MIA": "Malik Willis"
@@ -255,7 +266,6 @@
 "out": {
 "HOU": [
 "Blake Fisher",
-"David Montgomery",
 "Dominique Robinson",
 "Ed Ingram",
 "Henry To'oTo'o",
@@ -299,7 +309,7 @@
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-149/+126",
+"ml": "-150/+126",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
@@ -313,5 +323,5 @@
 ]
 }
 },
-"_stamp": "12-24 21:07"
+"_stamp": "12-25 07:04"
 }
