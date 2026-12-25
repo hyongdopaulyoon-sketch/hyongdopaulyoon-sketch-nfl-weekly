@@ -23,10 +23,15 @@
 "IND": "Anthony Richardson"
 },
 "out": {
-"CIN": [],
+"CIN": [
+"Cedric Johnson",
+"Kyle Dugger",
+"Swayze Bozeman"
+],
 "IND": [
 "CJ Allen",
 "Grover Stewart",
+"Justin Walley",
 "Sauce Gardner"
 ]
 }
@@ -79,11 +84,15 @@
 },
 "out": {
 "WAS": [
-"Dyami Brown"
+"Charles Omenihu",
+"Dyami Brown",
+"Quan Martin",
+"Treylon Burks"
 ],
 "MIN": [
 "Andrew Van Ginkel",
-"Gavin Bartholomew"
+"Gavin Bartholomew",
+"Kyle Van Noy"
 ]
 }
 },
@@ -97,9 +106,14 @@
 },
 "out": {
 "BUF": [
-"Dee Alford"
+"Dee Alford",
+"Keleki Latu",
+"Landon Jackson"
 ],
-"DEN": []
+"DEN": [
+"Alex Singleton",
+"Jonathon Cooper"
+]
 }
 },
 "SF@KC": {
@@ -160,26 +174,35 @@
 },
 "out": {
 "LA": [
+"Omar Speights",
 "Warren McClendon Jr."
 ],
-"SEA": []
+"SEA": [
+"Josh Jobe",
+"Zach Charbonnet"
+]
 }
 },
 "GB@CHI": {
 "spread_home": "-3.0",
 "total": "48.5",
-"ml": "+146/-173",
+"ml": "+145/-173",
 "qb": {
 "GB": "Jordan Love",
 "CHI": "Caleb Williams"
 },
 "out": {
 "GB": [
+"Brandon Cisse",
+"Kamal Hadden",
 "Karl Brooks",
 "Tucker Kraft"
 ],
 "CHI": [
+"Buddy Johnson",
+"Clark Phillips III",
 "Devin Bush",
+"Kyler Gordon",
 "Ozzy Trapilo",
 "Stephen Carlson"
 ]
@@ -224,7 +247,7 @@
 "HOU@PHI": {
 "spread_home": "6.5",
 "total": "35.5",
-"ml": "-285/+233",
+"ml": "-287/+235",
 "qb": {
 "HOU": "C.J. Stroud",
 "PHI": "Tanner McKee"
@@ -256,7 +279,7 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "44.5",
-"ml": "+233/-285",
+"ml": "+233/-284",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -290,5 +313,5 @@
 ]
 }
 },
-"_stamp": "12-24 16:32"
+"_stamp": "12-24 16:45"
 }
