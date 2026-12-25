@@ -1,24 +1,8 @@
 {
-"NE@NYJ": {
-"spread_home": "-3.0",
-"total": "41.5",
-"ml": "+126/-149",
-"qb": {
-"NE": "Tommy DeVito",
-"NYJ": "Geno Smith"
-},
-"out": {
-"NE": [
-"Caleb Lomu",
-"Drake Maye"
-],
-"NYJ": []
-}
-},
 "CIN@IND": {
 "spread_home": "8.5",
 "total": "53.5",
-"ml": "-407/+321",
+"ml": "-405/+320",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -39,10 +23,26 @@
 ]
 }
 },
+"NE@NYJ": {
+"spread_home": "-3.0",
+"total": "41.5",
+"ml": "+128/-152",
+"qb": {
+"NE": "Tommy DeVito",
+"NYJ": "Geno Smith"
+},
+"out": {
+"NE": [
+"Caleb Lomu",
+"Drake Maye"
+],
+"NYJ": []
+}
+},
 "CLE@BAL": {
 "spread_home": "-3.0",
 "total": "41.5",
-"ml": "+136/-162",
+"ml": "+137/-162",
 "qb": {
 "CLE": "Shedeur Sanders",
 "BAL": "Jacoby Brissett"
@@ -160,7 +160,7 @@
 "GB@CHI": {
 "spread_home": "-3.5",
 "total": "47.5",
-"ml": "?/?",
+"ml": "+154/-183",
 "qb": {
 "GB": "Jordan Love",
 "CHI": "Caleb Williams"
@@ -201,8 +201,8 @@
 },
 "LA@SEA": {
 "spread_home": "-3.5",
-"total": "38.5",
-"ml": "+165/-197",
+"total": "37.5",
+"ml": "+164/-196",
 "qb": {
 "LA": "Matthew Stafford",
 "SEA": "Sam Darnold"
@@ -259,7 +259,7 @@
 "HOU@PHI": {
 "spread_home": "6.5",
 "total": "35.5",
-"ml": "?/?",
+"ml": "-300/+244",
 "qb": {
 "HOU": "C.J. Stroud",
 "PHI": "Tanner McKee"
@@ -290,7 +290,7 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "44.5",
-"ml": "+233/-285",
+"ml": "+234/-286",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -299,6 +299,8 @@
 "ARI": [
 "Hjalte Froholdt",
 "Jayden Williams",
+"Karson Sharar",
+"Kedon Slovis",
 "L.J. Collier",
 "Teagan Quitoriano"
 ],
@@ -310,7 +312,7 @@
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-150/+126",
+"ml": "-150/+127",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
@@ -324,5 +326,5 @@
 ]
 }
 },
-"_stamp": "12-25 10:34"
+"_stamp": "12-25 11:35"
 }
