@@ -1,39 +1,40 @@
 ﻿game,team,player,pos,status,reason,detail,announced_utc,official,star,snap_pct
-GB@CHI,GB,Warren Brinson,DT,Questionable,Groin,Not Specified,2026-12-24T20:40,0,0,
-GB@CHI,GB,Collin Oliver,DE,Out,IR · Calf,Not Specified,2026-12-24T20:38,0,0,
-GB@CHI,GB,Kamal Hadden,CB,Out,Hamstring,Not Specified,2026-12-24T20:36,0,0,7
-GB@CHI,GB,Brandon Cisse,CB,Out,Ankle,Sprain,2026-12-24T19:53,0,0,51
-GB@CHI,GB,Lukas Van Ness,DE,Active,,,2026-12-24T19:13,0,0,56
-GB@CHI,GB,Josh Jacobs,RB,Active,,,2026-12-24T19:05,0,1,61
-GB@CHI,GB,Christian Watson,WR,Active,,,2026-12-24T19:00,0,1,82
-GB@CHI,GB,Kaleb Johnson,RB,Active,,,2026-12-23T02:05,0,0,8
-GB@CHI,GB,Aaron Banks,G,Active,,,2026-12-23T01:23,0,0,52
-GB@CHI,GB,Trey Smack,PK,Active,,,2026-12-22T20:49,0,0,
-GB@CHI,GB,Jonnu Smith,TE,Active,,,2026-12-22T02:56,0,0,43
-GB@CHI,GB,Donovan Jennings,G,Active,,,2026-12-21T17:16,0,0,
-GB@CHI,GB,Tanner Arkin,TE,Active,,,2026-12-21T17:16,0,0,
-GB@CHI,GB,Jager Burton,C,Active,,,2026-12-21T17:16,0,0,
-GB@CHI,GB,Savion Williams,WR,Active,,,2026-12-21T02:50,0,1,62
-GB@CHI,GB,Chris Brooks,RB,Active,,,2026-12-21T02:28,0,0,36
-GB@CHI,GB,Matthew Golden,WR,Active,,,2026-12-20T23:38,0,1,79
-GB@CHI,GB,Jordan Love,QB,Active,,,2026-12-20T22:13,0,1,97
-GB@CHI,GB,MarShawn Lloyd,RB,Active,,,2026-12-20T17:30,0,0,
-GB@CHI,GB,Skyy Moore,WR,Active,,,2026-12-20T17:01,0,0,8
-GB@CHI,GB,Karl Brooks,DT,Out,IR · Knee,Not Specified,2026-12-20T00:50,0,0,41
-GB@CHI,GB,Micah Parsons,DE,Active,,,2026-12-19T01:32,0,0,55
-GB@CHI,GB,Tucker Kraft,TE,Out,IR · Knee - MCL,Surgery,2026-12-17T16:58,0,1,60
-GB@CHI,GB,Josh Whyle,TE,Out,IR · Concussion,Concussion,2026-12-14T21:52,0,0,
-GB@CHI,GB,Mark Redman,TE,Active,,,2026-12-14T16:43,0,0,39
-GB@CHI,CHI,Jordan van den Berg,DT,Out,Coach's Decision,,2026-12-25T16:35,1,0,4
+GB@CHI,GB,Warren Brinson,DT,Active,,,2026-12-25T16:42,1,0,
+GB@CHI,GB,MarShawn Lloyd,RB,Active,,,2026-12-25T16:38,1,0,
+GB@CHI,GB,Kaleb Johnson,RB,Out,Coach's Decision,,2026-12-25T16:35,1,0,8
+GB@CHI,GB,Travis Glover,OT,Out,Coach's Decision,,2026-12-25T16:32,1,0,28
+GB@CHI,GB,Donovan Jennings,G,Out,Coach's Decision,,2026-12-25T16:32,1,0,
+GB@CHI,GB,Jager Burton,C,Out,Coach's Decision,,2026-12-25T16:32,1,0,
+GB@CHI,GB,Collin Oliver,DE,Out,IR · Calf,Not Specified,2026-12-24T20:38,1,0,
+GB@CHI,GB,Kamal Hadden,CB,Out,Hamstring,Not Specified,2026-12-24T20:36,1,0,7
+GB@CHI,GB,Brandon Cisse,CB,Out,Ankle,Sprain,2026-12-24T19:53,1,0,51
+GB@CHI,GB,Lukas Van Ness,DE,Active,,,2026-12-24T19:13,1,0,56
+GB@CHI,GB,Josh Jacobs,RB,Active,,,2026-12-24T19:05,1,1,61
+GB@CHI,GB,Christian Watson,WR,Active,,,2026-12-24T19:00,1,1,82
+GB@CHI,GB,Aaron Banks,G,Active,,,2026-12-23T01:23,1,0,52
+GB@CHI,GB,Trey Smack,PK,Active,,,2026-12-22T20:49,1,0,
+GB@CHI,GB,Jonnu Smith,TE,Active,,,2026-12-22T02:56,1,0,43
+GB@CHI,GB,Tanner Arkin,TE,Active,,,2026-12-21T17:16,1,0,
+GB@CHI,GB,Savion Williams,WR,Active,,,2026-12-21T02:50,1,1,62
+GB@CHI,GB,Chris Brooks,RB,Active,,,2026-12-21T02:28,1,0,36
+GB@CHI,GB,Matthew Golden,WR,Active,,,2026-12-20T23:38,1,1,79
+GB@CHI,GB,Jordan Love,QB,Active,,,2026-12-20T22:13,1,1,97
+GB@CHI,GB,Skyy Moore,WR,Active,,,2026-12-20T17:01,1,0,8
+GB@CHI,GB,Karl Brooks,DT,Out,IR · Knee,Not Specified,2026-12-20T00:50,1,0,41
+GB@CHI,GB,Micah Parsons,DE,Active,,,2026-12-19T01:32,1,0,55
+GB@CHI,GB,Tucker Kraft,TE,Out,IR · Knee - MCL,Surgery,2026-12-17T16:58,1,1,60
+GB@CHI,GB,Josh Whyle,TE,Out,IR · Concussion,Concussion,2026-12-14T21:52,1,0,
+GB@CHI,CHI,Salvon Ahmed,RB,Out,Coach's Decision,,2026-12-25T16:46,1,0,14
 GB@CHI,CHI,Case Keenum,QB,Out,Coach's Decision,,2026-12-25T16:35,1,0,
-GB@CHI,CHI,Clark Phillips III,CB,Out,Knee,Not Specified,2026-12-25T16:35,1,0,56
-GB@CHI,CHI,Kyler Gordon,CB,Out,Hamstring,Strain,2026-12-25T16:35,1,0,33
-GB@CHI,CHI,Buddy Johnson,LB,Out,Hamstring,Not Specified,2026-12-25T16:35,1,0,
+GB@CHI,CHI,Jordan van den Berg,DT,Out,Coach's Decision,,2026-12-25T16:35,1,0,4
 GB@CHI,CHI,Dillon Thieneman,S,Active,,,2026-12-24T23:05,1,1,79
 GB@CHI,CHI,Zavier Scott,RB,Out,IR · Thumb,Not Specified,2026-12-24T21:43,1,0,
 GB@CHI,CHI,C.J. Gardner-Johnson,S,Active,,,2026-12-24T21:38,1,0,
 GB@CHI,CHI,Elijah Hicks,S,Out,IR · Toe,Not Specified,2026-12-24T21:35,1,0,54
 GB@CHI,CHI,Coby Bryant,S,Out,IR · Knee,Surgery,2026-12-24T21:33,1,0,
+GB@CHI,CHI,Buddy Johnson,LB,Out,Hamstring,Not Specified,2026-12-24T20:03,1,0,
+GB@CHI,CHI,Clark Phillips III,CB,Out,Knee,Not Specified,2026-12-24T19:59,1,0,56
+GB@CHI,CHI,Kyler Gordon,CB,Out,Hamstring,Strain,2026-12-24T19:44,1,0,33
 GB@CHI,CHI,Colston Loveland,TE,Active,,,2026-12-24T18:45,1,0,
 GB@CHI,CHI,Cam Lewis,CB,Active,,,2026-12-23T21:39,1,0,
 GB@CHI,CHI,Austin Booker,DE,Active,,,2026-12-23T21:30,1,1,67
@@ -41,7 +42,6 @@ GB@CHI,CHI,Jonah Jackson,G,Active,,,2026-12-23T20:29,1,1,100
 GB@CHI,CHI,Zavion Thomas,WR,Active,,,2026-12-23T02:20,1,0,38
 GB@CHI,CHI,Jahdae Walker,WR,Active,,,2026-12-23T02:13,1,0,13
 GB@CHI,CHI,Hayden Large,TE,Active,,,2026-12-23T02:03,1,0,7
-GB@CHI,CHI,Salvon Ahmed,RB,Active,,,2026-12-21T17:10,1,0,14
 GB@CHI,CHI,Sam Roush,TE,Active,,,2026-12-20T17:43,1,1,85
 GB@CHI,CHI,Kalif Raymond,WR,Active,,,2026-12-20T16:27,1,0,52
 GB@CHI,CHI,Cairo Santos,PK,Active,,,2026-12-20T16:22,1,0,5

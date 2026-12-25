@@ -41,7 +41,7 @@
 "CLE@BAL": {
 "spread_home": "-3.0",
 "total": "41.5",
-"ml": "+135/-161",
+"ml": "+136/-162",
 "qb": {
 "CLE": "Shedeur Sanders",
 "BAL": "Jacoby Brissett"
@@ -59,8 +59,8 @@
 },
 "JAX@DAL": {
 "spread_home": "3.5",
-"total": "54.5",
-"ml": "-204/+171",
+"total": "55.5",
+"ml": "-206/+172",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -101,8 +101,8 @@
 },
 "BUF@DEN": {
 "spread_home": "3.0",
-"total": "52.5",
-"ml": "-177/+149",
+"total": "53.5",
+"ml": "-167/+140",
 "qb": {
 "BUF": "Josh Allen",
 "DEN": "Bo Nix"
@@ -201,7 +201,7 @@
 "LA@SEA": {
 "spread_home": "-3.5",
 "total": "38.5",
-"ml": "+166/-199",
+"ml": "+167/-200",
 "qb": {
 "LA": "Matthew Stafford",
 "SEA": "Sam Darnold"
@@ -323,5 +323,5 @@
 ]
 }
 },
-"_stamp": "12-25 08:38"
+"_stamp": "12-25 09:04"
 }
