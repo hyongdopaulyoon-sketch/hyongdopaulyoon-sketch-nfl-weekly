@@ -1543,6 +1543,39 @@ def _espn_final_fill(wd, inj, rows):
     return n
 
 
+def _main_qb_out_flag(inj, rows):
+    """2026-12-25(수집·보드 제보 · 16주차 NE): 「QB 교체 정착 — 시즌 드롭백 최다 D.Maye(결장 아님) … 감점 없음」 이 Maye Out(Lower Leg) 과 한 줄에 같이 나옴.
+    N4 개정(11/22)은 「시즌 주전이 결장이 아닐 때만」 교체 정착으로 본다 — ph_injuries 는 IR·nflverse 주간 보고만 봐서, ESPN 이 부상으로 Out/Doubtful 내린 주전
+    (nflverse 갱신 전의 최종 지정 · 주간 보고 밖 장기 결장)을 놓친다. 시즌 주전 QB 가 ESPN Out/Doubtful(부상 사유 — 감독 결정(건강 제외)은 결장 아님)이거나
+    out·doubtful 열에 있으면 교체 정착 문구를 지우고 백업 QB 선발(qb_flag · 모델 −4.5)로 되돌린다 — nflverse 최종 보고가 왔을 때 ph_injuries 가 내는 판정과 같다(13주차 NE).
+    inj = injuries.csv dict 행들(제자리 수정) · rows = inactives.csv dict 행들. 바꾼 팀 수를 돌려준다."""
+    bad = defaultdict(dict)
+    for r in rows:
+        why = str(r.get("reason") or "")
+        if r.get("pos") == "QB" and r.get("status") in ("Out", "Doubtful") and why and not why.startswith("Coach"):
+            bad[r.get("team")][r.get("player") or ""] = "IR" if why.startswith("IR") else f'ESPN {r["status"]}'
+    n = 0
+    for x in inj:
+        note, main, exp = str(x.get("qb_note") or ""), x.get("season_main_qb") or "", x.get("expected_qb") or ""
+        if "QB 교체 정착" not in note or not main or (exp and _same_person(main, exp)):
+            continue
+        st = next((v for k, v in bad.get(x.get("team"), {}).items() if _same_person(main, k)), "")
+        if not st:
+            for col, lab in (("out", "보고 Out"), ("doubtful", "보고 Doubtful")):
+                if any("(QB" in y and _same_person(main, y.split("(")[0].strip()) for y in re.split(r"(?<=\))\s*·\s*", str(x.get(col) or ""))):
+                    st = lab; break
+        if not st:
+            continue
+        x["qb_note"] = re.sub(r"QB 교체 정착 — .*? · 새 주전으로 봄 · 감점 없음(?: · )?", "", note).strip(" ·")
+        flag = f"백업 QB 선발 — 시즌 주전 {main} {st} 대신 예상 선발 {exp}(연속 선발 중이어도 주전이 결장이면 감점 유지)"
+        rep = str(x.get("qb_report") or "")
+        if ("Out" in rep or "Doubtful" in rep) and "QB 보고" not in str(x.get("qb_flag") or ""):
+            flag += f" · QB 보고 {rep}"
+        x["qb_flag"] = ((x.get("qb_flag") or "") + " · " if x.get("qb_flag") else "") + flag
+        n += 1
+    return n
+
+
 def _overlay_official_out(wd):
     """2026-11-15(NFL 보드 제보 · KC Walker 주간 Questionable → 08:21 PT 공식 비활성 Out 인데 부상·QB 줄·선수 표는 Q): 주간 보고 Questionable/Doubtful
     선수가 ESPN 공식 비활성(official=1 · Out)이면 injuries.csv 의 그 열에서 out 열로 옮긴다(「당일 비활성」 꼬리) — 부상·QB 줄·선수 표 상태·🆕 Out 추가·
@@ -1599,6 +1632,12 @@ def _overlay_official_out(wd):
         _requalify_expected_qb(wd, inj, offs, _irn, _espn)
     except Exception as e:
         print(f"  예상 QB 재지정 실패({type(e).__name__}: {e})")
+    try:
+        _nq = _main_qb_out_flag(inj, rd(os.path.join(wd, "inactives.csv")))
+        if _nq:
+            print(f"  injuries: 시즌 주전 QB 결장(ESPN) {_nq}팀 — 교체 정착 문구를 백업 QB 선발(감점)로 되돌림")
+    except Exception as e:
+        print(f"  주전 QB 결장 재판정 실패({type(e).__name__}: {e})")
     # ESPN 명단에만 Out(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장): 표시 전용 열(선수 표 상태 칸·부상·QB 줄 꼬리) — 결장 수·모델·각도 입력은 안 바꾼다
     eo = defaultdict(list)
     for r in rd(os.path.join(wd, "inactives.csv")):

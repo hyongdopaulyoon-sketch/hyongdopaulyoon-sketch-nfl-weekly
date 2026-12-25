@@ -513,3 +513,23 @@ def test_props_digest_lines_after_kickoff_show_recorded_rows(monkeypatch):
     assert L[0].startswith(PF.HEAD) and "픽 팀 CHI(킥오프 때 기록된 줄 그대로" in L[0]
     assert L[1].startswith("    ↳ 확실: Caleb Williams(QB) 패스 시도 17 이상(최근 12경기 12/12 · 최저 23") and "Kalshi" not in L[1]
     assert PF.digest_lines("HOU", "PHI", {}, {}, dict(g, away="HOU", home="PHI"), 16) == ["- 🧱 바닥선 선수 프롭: 해당 없음(킥오프 뒤 판 — 킥오프 전에 기록된 줄 없음)"]
+
+
+def test_main_qb_out_turns_settled_note_back_into_backup_flag():
+    """시즌 주전 QB 가 ESPN Out(부상)이면 「QB 교체 정착(결장 아님) · 감점 없음」 을 백업 QB 선발(감점)로 되돌린다 · 건강 제외(감독 결정)·주전 출전 가능은 그대로(2026-12-25 · 16주차 NE)."""
+    import nfl_pull as NP
+    settled = "QB 교체 정착 — 시즌 드롭백 최다 {m}(결장 아님) 대신 {e} 가 최근 5경기 연속 선발 · 새 주전으로 봄 · 감점 없음"
+    inj = [dict(team="NE", season_main_qb="D.Maye", expected_qb="Tommy DeVito", qb_report="Drake Maye Out", qb_flag="",
+                qb_note=settled.format(m="D.Maye", e="Tommy DeVito") + " · 최종 지정 = ESPN 기준(Out 2 · Doubtful 1 · Questionable 3)", out="Drake Maye(QB)", doubtful=""),
+           dict(team="NYG", season_main_qb="J.Winston", expected_qb="J.J. McCarthy", qb_report="", qb_flag="", qb_note=settled.format(m="J.Winston", e="J.J. McCarthy"), out="", doubtful=""),
+           dict(team="CHI", season_main_qb="C.Keenum", expected_qb="Caleb Williams", qb_report="", qb_flag="", qb_note=settled.format(m="C.Keenum", e="Caleb Williams"), out="", doubtful="")]
+    rows = [dict(team="NE", player="Drake Maye", pos="QB", status="Out", reason="Lower Leg"),
+            dict(team="NE", player="Tommy DeVito", pos="QB", status="Questionable", reason="Chest"),
+            dict(team="CHI", player="Case Keenum", pos="QB", status="Out", reason="Coach's Decision")]
+    assert NP._main_qb_out_flag(inj, rows) == 1
+    ne, nyg, chi = inj
+    assert ne["qb_flag"] == "백업 QB 선발 — 시즌 주전 D.Maye ESPN Out 대신 예상 선발 Tommy DeVito(연속 선발 중이어도 주전이 결장이면 감점 유지) · QB 보고 Drake Maye Out"
+    assert ne["qb_note"] == "최종 지정 = ESPN 기준(Out 2 · Doubtful 1 · Questionable 3)" and "결장 아님" not in ne["qb_note"]
+    assert nyg["qb_flag"] == "" and "QB 교체 정착" in nyg["qb_note"]        # 주전이 건강한 교체 = 그대로 감점 없음
+    assert chi["qb_flag"] == "" and "QB 교체 정착" in chi["qb_note"]        # 건강 제외(감독 결정)는 결장 아님
+    assert NP._main_qb_out_flag(inj, rows) == 0                              # 두 번 돌려도 그대로
