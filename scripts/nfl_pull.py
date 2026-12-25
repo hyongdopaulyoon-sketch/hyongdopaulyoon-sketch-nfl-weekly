@@ -1479,6 +1479,19 @@ def _final_report_start(g):
     return datetime(day.year, day.month, day.day, ESPN_FINAL_HOUR_ET) + off
 
 
+def _week_window_start(st, ko_utc, rest):
+    """이번 주 지정으로 볼 ESPN 행의 시작 시각 — 그 팀 직전 경기 다음 날 06:00 UTC(직전 경기 날 = 킥오프 날(ET) − 휴식 일수) · 최종 보고 5일 전보다 앞서지는 않는다(바이 주) ·
+    휴식 일수를 모르면 종전대로 최종 보고 3일 전. 2026-12-25(수집 제보 · 16주차 CLE Tytus Howard: 월요일 저녁 Questionable 행이 「3일 전부터」 창 밖이라 Q 목록에서 빠짐)."""
+    try:
+        r = int(float(rest))
+        if r <= 0:
+            raise ValueError
+        d = (datetime.strptime(ko_utc, "%Y-%m-%dT%H:%MZ") - timedelta(hours=5) - timedelta(days=r)).date() + timedelta(days=1)
+        return max(datetime(d.year, d.month, d.day, 6), st - timedelta(days=5))
+    except Exception:
+        return st - timedelta(days=3)
+
+
 def _espn_final_fill(wd, inj, rows):
     """2026-12-24(수집 세션 제보 · 16주차 16:32판 금요일 6팀): nflverse 부상 보고 파일은 하루 두 번만 갱신돼, ESPN 에는 최종 지정(Out/Doubtful/Questionable)이
     올라와 있는데도 부상·QB 줄이 「최종 지정 미발표 — 연습 보고만」 으로 남는다. final_pending == 「미발표」 인 팀에 최종 보고 날 11:00 ET 뒤의 ESPN 지정이
@@ -1489,7 +1502,8 @@ def _espn_final_fill(wd, inj, rows):
     for g in rd(os.path.join(wd, "games.csv")):
         st = _final_report_start(g)
         if st:
-            start[g["away"]] = start[g["home"]] = (st, g.get("kickoff_utc") or "")
+            for t_, rest_ in ((g["away"], g.get("away_rest")), (g["home"], g.get("home_rest"))):
+                start[t_] = (st, g.get("kickoff_utc") or "", _week_window_start(st, g.get("kickoff_utc") or "", rest_))
 
     def _split(s_):
         return [y.strip() for y in re.split(r"(?<=\))\s*·\s*", str(s_ or "")) if y.strip()]
@@ -1502,7 +1516,7 @@ def _espn_final_fill(wd, inj, rows):
         t = x["team"]
         if x.get("final_pending") != "미발표" or t not in start:
             continue
-        st, ko = start[t]
+        st, ko, wk0 = start[t]
         mine = []
         for r in rows:
             if r.get("team") != t or r.get("status") not in ("Out", "Doubtful", "Questionable") or str(r.get("reason") or "").startswith(("IR", "Coach")):
@@ -1523,9 +1537,9 @@ def _espn_final_fill(wd, inj, rows):
         for when, r in mine:
             if r["status"] == "Out" and (when >= st or r.get("snap_pct")) and _norm_name(r["player"]) not in have:
                 out.append(_nm(r)); have.add(_norm_name(r["player"]))
-        # Doubtful·Questionable: 최종 보고가 온 팀은 ESPN 이 지정 없는 선수를 Active 로 바꾼다 — 이번 주(최종 보고 날 사흘 전부터) 행이 아직 Q/D 면 그 지정이 살아 있는 것
+        # Doubtful·Questionable: 최종 보고가 온 팀은 ESPN 이 지정 없는 선수를 Active 로 바꾼다 — 이번 주(직전 경기 다음 날부터 · _week_window_start) 행이 아직 Q/D 면 그 지정이 살아 있는 것
         # (16주차 DEN McGlinchey: 12-22 에 Questionable 로 오른 행이 최종 보고 뒤에도 날짜 그대로 Questionable)
-        wk = [r for when, r in mine if when >= st - timedelta(days=3)]
+        wk = [r for when, r in mine if when >= wk0]
         dbt = [_nm(r) for r in wk if r["status"] == "Doubtful" and _norm_name(r["player"]) not in have]
         q = [_nm(r) for r in wk if r["status"] == "Questionable" and _norm_name(r["player"]) not in have]
         x["out"], x["doubtful"], x["questionable"] = " · ".join(out), " · ".join(dbt), " · ".join(q)

@@ -533,3 +533,26 @@ def test_main_qb_out_turns_settled_note_back_into_backup_flag():
     assert nyg["qb_flag"] == "" and "QB 교체 정착" in nyg["qb_note"]        # 주전이 건강한 교체 = 그대로 감점 없음
     assert chi["qb_flag"] == "" and "QB 교체 정착" in chi["qb_note"]        # 건강 제외(감독 결정)는 결장 아님
     assert NP._main_qb_out_flag(inj, rows) == 0                              # 두 번 돌려도 그대로
+
+
+def test_espn_final_fill_week_window_starts_after_previous_game(tmp_path):
+    """이번 주 Q/D 행 창 = 직전 경기 다음 날부터(휴식 일수 기준) — 월요일 저녁에 오른 Questionable 행도 잡는다 · 직전 경기 날 행은 제외(2026-12-25 · CLE Tytus Howard)."""
+    import nfl_pull as N
+    from datetime import datetime
+    wd = str(tmp_path)
+    N.wcsv(os.path.join(wd, "games.csv"), ["kickoff_utc", "kickoff_et", "away", "home", "away_rest", "home_rest"], [["2026-12-27T18:00Z", "Sun 12-27 13:00", "CLE", "BAL", "7", "14"]])
+    st = N._final_report_start({"kickoff_utc": "2026-12-27T18:00Z", "kickoff_et": "Sun 12-27 13:00"})
+    assert N._week_window_start(st, "2026-12-27T18:00Z", "7") == datetime(2026, 12, 21, 6)
+    assert N._week_window_start(st, "2026-12-27T18:00Z", "14") == datetime(2026, 12, 20, 16)      # 바이 주 = 최종 보고 5일 전까지만
+    assert N._week_window_start(st, "2026-12-27T18:00Z", "") == datetime(2026, 12, 22, 16)        # 휴식 일수 모름 = 종전 3일
+
+    def inj(t):
+        return {"team": t, "final_pending": "미발표", "out": "", "doubtful": "", "questionable": "", "n_out": "0", "n_doubtful": "0", "n_questionable": "0",
+                "n_starters_missing": "0", "qb_report": "", "qb_flag": "", "qb_note": ""}
+
+    def row(pl, st_, when):
+        return {"team": "CLE", "player": pl, "pos": "OT", "status": st_, "reason": "Knee", "announced_utc": when, "star": "1", "snap_pct": "84"}
+    xs = [inj("CLE")]
+    assert N._espn_final_fill(wd, xs, [row("Final Q", "Questionable", "2026-12-25T19:44"), row("Monday Q", "Questionable", "2026-12-22T01:30"),
+                                       row("In Game Q", "Questionable", "2026-12-20T20:35")]) == 1
+    assert xs[0]["questionable"] == "Final Q(OT · ★스냅 84%) · Monday Q(OT · ★스냅 84%)"
