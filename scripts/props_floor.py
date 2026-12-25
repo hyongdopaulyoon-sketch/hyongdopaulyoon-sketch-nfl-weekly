@@ -435,7 +435,9 @@ def record(g, week, t, rows_new):
 
 
 def grade(week):
-    """nflverse 공식 기록으로 채점 — 그 주 기록 행이 없는 선수는 hit = 무효(출전 안 함)."""
+    """nflverse 공식 기록으로 채점 — 그 주 기록 행이 없는 선수는 hit = 무효(출전 안 함).
+    2026-12-25: 그 주에 **아직 기록이 없는 경기**(두 팀 모두 그 주 기록 행 0 — 안 한 경기)는 건드리지 않는다.
+    목요일 경기 기록만 올라온 채로 채점하면 금~월 경기 줄이 전부 「무효」로 찍히던 것을 막는다."""
     _MEM.pop(N.SEASON, None)
     try:
         N.fetch(URL.format(y=N.SEASON), path(N.SEASON), force=True)
@@ -444,9 +446,15 @@ def grade(week):
     got = load(N.SEASON)
     if not any(x["week"] == week for v in got.values() for x in v):
         print(f"props_floor: {week}주차 공식 기록이 아직 없음 — 채점 미룸"); return
-    rows = _csv_rows(); n = 0
+    played = {x["team"] for v in got.values() for x in v if x["week"] == week}
+    played |= {x["opp"] for v in got.values() for x in v if x["week"] == week and x.get("opp")}
+    rows = _csv_rows(); n = wait = 0
     for r in rows:
         if r["season"] != str(N.SEASON) or r["week"] != str(week):
+            continue
+        teams = set((r.get("game") or "").split("@")) | {r.get("team", "")}
+        if not ({N.ESPN2NV.get(t, t) for t in teams} | teams) & played:
+            wait += 1
             continue
         x = next((y for y in got.get(r["pid"], []) if y["week"] == week), None)
         if x is None:
@@ -456,7 +464,7 @@ def grade(week):
             r["actual"], r["hit"] = int(v), ("1" if v >= float(r["line"]) else "0")
         n += 1
     _csv_write(rows)
-    print(f"props_floor: {week}주차 {n}줄 채점"); stats()
+    print(f"props_floor: {week}주차 {n}줄 채점" + (f" · 아직 안 한 경기 {wait}줄 대기" if wait else "")); stats()
 
 
 def stats():

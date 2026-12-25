@@ -461,3 +461,23 @@ def test_ml_show_finished_game_uses_closing(tmp_path):
     assert NP.ml_show({"away": "HOU", "home": "PHI", "ml_away": "", "ml_home": ""}, wd) == ("-300", "+244", "(마감)")
     assert NP.ml_show({"away": "HOU", "home": "PHI", "ml_away": "-287", "ml_home": "+235"}, wd) == ("-287", "+235", "")
     assert NP.ml_show({"away": "GB", "home": "CHI", "ml_away": "", "ml_home": ""}, wd) == ("?", "?", "")
+
+
+def test_props_grade_skips_games_not_played_yet(monkeypatch):
+    """목요일 기록만 올라온 주: 한 경기 줄만 채점하고 안 한 경기 줄은 빈 칸 그대로(「무효」 아님) · 한 경기에서 기록 없는 선수만 무효."""
+    import props_floor as PF
+    got = {"p1": [{"week": 16, "team": "HOU", "opp": "PHI", "attempts": 30.0, "completions": 18.0}]}
+    rows = [{"season": str(N.SEASON), "week": "16", "game": "HOU@PHI", "team": "HOU", "pid": "p1", "item": "pass_att", "line": "20", "actual": "", "hit": ""},
+            {"season": str(N.SEASON), "week": "16", "game": "HOU@PHI", "team": "HOU", "pid": "p9", "item": "rush_att", "line": "3", "actual": "", "hit": ""},
+            {"season": str(N.SEASON), "week": "16", "game": "GB@CHI", "team": "CHI", "pid": "p2", "item": "pass_att", "line": "20", "actual": "", "hit": ""}]
+    out = []
+    monkeypatch.setattr(PF.N, "fetch", lambda *a, **k: None)
+    monkeypatch.setattr(PF, "load", lambda *a, **k: got)
+    monkeypatch.setattr(PF, "_csv_rows", lambda: rows)
+    monkeypatch.setattr(PF, "_csv_write", lambda r: out.append([dict(x) for x in r]))
+    monkeypatch.setattr(PF, "stats", lambda: None)
+    PF.grade(16)
+    r = out[-1]
+    assert (r[0]["actual"], r[0]["hit"]) == (30, "1")
+    assert r[1]["hit"] == "무효"
+    assert (r[2]["actual"], r[2]["hit"]) == ("", "")
