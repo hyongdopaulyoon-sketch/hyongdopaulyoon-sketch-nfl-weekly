@@ -391,3 +391,32 @@ def test_status_official_active_overrides_questionable():
     assert N._status_of("J.Carter", row) == "Active(주중 Q)"
     assert N._status_of("K.Ringo", row) == "Q"                 # 명단에 없는 선수는 그대로
     assert N._status_of("Q.Mitchell", row) == "Out"            # Out 은 건드리지 않는다
+
+
+def test_espn_final_fill_pending_team(tmp_path):
+    """2026-12-24(수집 세션 제보): nflverse 갱신 전이라 「미발표」 인 팀에 ESPN 최종 지정이 있으면 그 값으로 채운다 — 최종 보고 날 11:00 ET 뒤 행이 하나도 없으면 그대로."""
+    import nfl_pull as N
+    wd = str(tmp_path)
+    N.wcsv(os.path.join(wd, "games.csv"), ["kickoff_utc", "kickoff_et", "away", "home"],
+           [["2026-12-25T21:30Z", "Fri 12-25 16:30", "BUF", "DEN"], ["2026-12-27T18:00Z", "Sun 12-27 13:00", "ARI", "NO"]])
+
+    def inj(t):
+        return {"team": t, "final_pending": "미발표", "out": "Old Guy(DB · ★스냅 70% · IR)", "doubtful": "", "questionable": "", "n_out": "1", "n_doubtful": "0",
+                "n_questionable": "0", "n_starters_missing": "3", "qb_report": "", "qb_flag": "", "qb_note": "QB 연습 X Limited(최종 지정 미발표 — 잠정)", "dnp": "Rest Vet(DE · ★스냅 70%)"}
+
+    def row(t, pl, pos, st, when, reason="Knee", star="0", snap=""):
+        return {"team": t, "player": pl, "pos": pos, "status": st, "reason": reason, "announced_utc": when, "star": star, "snap_pct": snap}
+    rows = [row("DEN", "Final Out", "LB", "Out", "2026-12-24T21:00", star="1", snap="71"),      # 최종 보고 날 16:00 ET → 창 안
+            row("DEN", "Early Q", "OT", "Questionable", "2026-12-23T01:28", star="1", snap="72"),   # 이번 주 Q 행이 그대로 남음 → 지정 유지
+            row("DEN", "Old Q", "WR", "Questionable", "2026-12-15T01:00"),                           # 지난주 행 → 제외
+            row("DEN", "Ir Guy", "DT", "Out", "2026-12-24T22:00", reason="IR · Ankle", snap="20"),   # IR 은 로스터 목록 몫 → 제외
+            row("DEN", "Rest Vet", "DE", "Active", "2026-12-24T21:41", star="1", snap="70"),
+            row("BUF", "Wed Q", "LB", "Questionable", "2026-12-24T01:00"),                           # 창 전 행뿐 → 팀은 미발표 그대로
+            row("ARI", "Thu Q", "RB", "Questionable", "2026-12-24T20:30")]                           # 일요일 경기 최종 보고 = 금요일 → 그대로
+    xs = [inj("DEN"), inj("BUF"), inj("ARI")]
+    assert N._espn_final_fill(wd, xs, rows) == 1
+    d, b, a = xs
+    assert d["final_pending"] == "" and (d["n_out"], d["n_doubtful"], d["n_questionable"]) == (2, 0, 1)
+    assert "Final Out(LB · ★스냅 71%)" in d["out"] and "Ir Guy" not in d["out"] and d["questionable"] == "Early Q(OT · ★스냅 72%)"
+    assert d["n_starters_missing"] == 2 and "최종 지정 미발표" not in d["qb_note"] and "ESPN 기준" in d["qb_note"]
+    assert b["final_pending"] == "미발표" and b["n_starters_missing"] == "3" and a["final_pending"] == "미발표"

@@ -1431,6 +1431,89 @@ def _requalify_expected_qb(wd, inj, offs, irn, espn, depth=None):
     return n
 
 
+ESPN_FINAL_HOUR_ET = 11   # 최종 보고 날 이 시각(ET) 뒤의 ESPN 지정만 「최종 지정」 으로 본다(그 전 행은 주중 연습 기준 표시일 수 있다)
+
+
+def _final_report_start(g):
+    """그 경기의 최종 부상 보고가 나오는 날 11:00 ET 를 UTC 로. 목·금 경기 = 하루 전 · 그 밖(토·일·월) = 이틀 전. 못 읽으면 None."""
+    try:
+        ko = datetime.strptime(g["kickoff_utc"], "%Y-%m-%dT%H:%MZ")
+        et = datetime.strptime(f'{ko.year} {g["kickoff_et"].split(" ", 1)[1]}', "%Y %m-%d %H:%M")
+        if (et - ko).days > 180:
+            et = et.replace(year=ko.year - 1)
+        elif (ko - et).days > 180:
+            et = et.replace(year=ko.year + 1)
+    except Exception:
+        return None
+    off = ko - et   # UTC − ET(4 또는 5시간)
+    day = et.date() - timedelta(days=1 if et.weekday() in (1, 2, 3, 4) else 2)
+    return datetime(day.year, day.month, day.day, ESPN_FINAL_HOUR_ET) + off
+
+
+def _espn_final_fill(wd, inj, rows):
+    """2026-12-24(수집 세션 제보 · 16주차 16:32판 금요일 6팀): nflverse 부상 보고 파일은 하루 두 번만 갱신돼, ESPN 에는 최종 지정(Out/Doubtful/Questionable)이
+    올라와 있는데도 부상·QB 줄이 「최종 지정 미발표 — 연습 보고만」 으로 남는다. final_pending == 「미발표」 인 팀에 최종 보고 날 11:00 ET 뒤의 ESPN 지정이
+    하나라도 있으면 그 값으로 out·doubtful·questionable 을 채우고 미발표 표시를 지운다(★주전 결장 수 = Out·Doubtful 의 ★ — 최종 지정이 왔을 때와 같은 셈).
+    주중 연습만 있고 ESPN 지정이 없는 선수 = 지정 없음(출전). nflverse 가 갱신되면 ph_injuries 가 그 값을 쓴다(이 함수는 미발표 팀만 손댄다).
+    inj = injuries.csv dict 행들(제자리 수정) · rows = inactives.csv dict 행들. 채운 팀 수를 돌려준다."""
+    start = {}
+    for g in rd(os.path.join(wd, "games.csv")):
+        st = _final_report_start(g)
+        if st:
+            start[g["away"]] = start[g["home"]] = (st, g.get("kickoff_utc") or "")
+
+    def _split(s_):
+        return [y.strip() for y in re.split(r"(?<=\))\s*·\s*", str(s_ or "")) if y.strip()]
+
+    def _nm(r):
+        v = r.get("snap_pct") or ""
+        return f'{r["player"]}({r["pos"]}' + (f' · {"★" if r.get("star") == "1" else ""}스냅 {v}%' if v else "") + ")"
+    n = 0
+    for x in inj:
+        t = x["team"]
+        if x.get("final_pending") != "미발표" or t not in start:
+            continue
+        st, ko = start[t]
+        mine = []
+        for r in rows:
+            if r.get("team") != t or r.get("status") not in ("Out", "Doubtful", "Questionable") or str(r.get("reason") or "").startswith(("IR", "Coach")):
+                continue
+            try:
+                when = datetime.strptime(r.get("announced_utc") or "", "%Y-%m-%dT%H:%M")
+            except Exception:
+                continue
+            if when.strftime("%Y-%m-%dT%H:%MZ") > ko:
+                continue
+            mine.append((when, r))
+        fin = [r for when, r in mine if when >= st]
+        if not fin:
+            continue
+        out = _split(x.get("out"))
+        have = {_norm_name(y.split("(")[0]) for y in out}
+        # Out: 최종 보고 창 안의 것 + 그 전에 이미 Out 으로 내려진 올해 스냅 있는 선수(주중에 결장이 확정된 선수 — 최종 보고에도 Out 으로 실린다)
+        for when, r in mine:
+            if r["status"] == "Out" and (when >= st or r.get("snap_pct")) and _norm_name(r["player"]) not in have:
+                out.append(_nm(r)); have.add(_norm_name(r["player"]))
+        # Doubtful·Questionable: 최종 보고가 온 팀은 ESPN 이 지정 없는 선수를 Active 로 바꾼다 — 이번 주(최종 보고 날 사흘 전부터) 행이 아직 Q/D 면 그 지정이 살아 있는 것
+        # (16주차 DEN McGlinchey: 12-22 에 Questionable 로 오른 행이 최종 보고 뒤에도 날짜 그대로 Questionable)
+        wk = [r for when, r in mine if when >= st - timedelta(days=3)]
+        dbt = [_nm(r) for r in wk if r["status"] == "Doubtful" and _norm_name(r["player"]) not in have]
+        q = [_nm(r) for r in wk if r["status"] == "Questionable" and _norm_name(r["player"]) not in have]
+        x["out"], x["doubtful"], x["questionable"] = " · ".join(out), " · ".join(dbt), " · ".join(q)
+        x["n_out"], x["n_doubtful"], x["n_questionable"] = len(out), len(dbt), len(q)
+        x["n_starters_missing"] = sum(1 for y in out + dbt if "★" in y)
+        x["final_pending"] = ""
+        qb = next((r for r in wk if r.get("pos") == "QB"), None)
+        if qb:
+            x["qb_report"] = f'{qb["player"]} {qb["status"]}'
+            if qb["status"] == "Doubtful":
+                x["qb_flag"] = ((x.get("qb_flag") or "") + " · " if x.get("qb_flag") else "") + f'QB 보고 {qb["player"]} Doubtful'
+        keep = [s_ for s_ in str(x.get("qb_note") or "").split(" · ") if s_ and "최종 지정 미발표" not in s_]
+        x["qb_note"] = " · ".join(keep + [f"최종 지정 = ESPN 기준(Out {len(out)} · Doubtful {len(dbt)} · Questionable {len(q)} · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전)"])
+        n += 1
+    return n
+
+
 def _overlay_official_out(wd):
     """2026-11-15(NFL 보드 제보 · KC Walker 주간 Questionable → 08:21 PT 공식 비활성 Out 인데 부상·QB 줄·선수 표는 Q): 주간 보고 Questionable/Doubtful
     선수가 ESPN 공식 비활성(official=1 · Out)이면 injuries.csv 의 그 열에서 out 열로 옮긴다(「당일 비활성」 꼬리) — 부상·QB 줄·선수 표 상태·🆕 Out 추가·
@@ -1440,6 +1523,12 @@ def _overlay_official_out(wd):
     if not inj:
         return 0
     hdr = list(inj[0].keys())
+    try:
+        _nf = _espn_final_fill(wd, inj, rd(os.path.join(wd, "inactives.csv")))
+        if _nf:
+            print(f"  injuries: 최종 지정 미발표 {_nf}팀을 ESPN 지정으로 채움(nflverse 갱신 전)")
+    except Exception as e:
+        print(f"  ESPN 최종 지정 채우기 실패({type(e).__name__}: {e})")
     offs = defaultdict(set); _irn = set(); _espn = set()
     for r in rd(os.path.join(wd, "inactives.csv")):
         _ir = str(r.get("reason") or "").startswith("IR")
