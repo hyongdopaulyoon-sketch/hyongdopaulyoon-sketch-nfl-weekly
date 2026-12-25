@@ -295,6 +295,7 @@ POLYUS_TYPE = {"pass_yds": "football_player_passing_yards", "pass_cmp": "footbal
 POLYUS_AB = {"LA": "lar"}      # 우리 팀 코드와 다른 것만(그 밖은 소문자 그대로)
 POLYUS_AGE_MIN = 10
 POLYUS_NEAR = 2                # 선수·항목당 우리 바닥선에 가장 가까운 라인 몇 개
+# 보드(props_board.py · 64fb5f2)는 시장 라인 줄을 마지막 「): 」 에서 머리와 칸으로 자른다 — 이 문구 끝이나 칸 글 안에 「): 」 모양을 만들지 말 것
 MARKET_HIST = "과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김"
 
 
