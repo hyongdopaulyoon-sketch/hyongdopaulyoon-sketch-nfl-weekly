@@ -420,3 +420,23 @@ def test_espn_final_fill_pending_team(tmp_path):
     assert "Final Out(LB · ★스냅 71%)" in d["out"] and "Ir Guy" not in d["out"] and d["questionable"] == "Early Q(OT · ★스냅 72%)"
     assert d["n_starters_missing"] == 2 and "최종 지정 미발표" not in d["qb_note"] and "ESPN 기준" in d["qb_note"]
     assert b["final_pending"] == "미발표" and b["n_starters_missing"] == "3" and a["final_pending"] == "미발표"
+
+
+def test_props_market_line_polyus_and_kalshi(monkeypatch):
+    """2026-12-24 Paul 「이대로」: 🧱 줄 아래 시장 라인 — Polymarket US 는 바닥선에 가까운 라인 2개, Kalshi 는 최저 라인, 괄호 = 최근 12경기 넘긴 횟수 · 킥오프 뒤엔 안 싣는다."""
+    import props_floor as PF
+    g = {"away": "HOU", "home": "LA", "kickoff_utc": "2099-01-03T01:15Z", "kickoff_et": "Fri 01-02 20:15"}
+    assert PF.polyus_slug(g) == "nfl-hou-lar-2099-01-02"
+    assert PF.polyus_slug({"away": "GB", "home": "CHI", "kickoff_utc": "2027-01-01T01:00Z", "kickoff_et": "Thu 12-31 20:00"}) == "nfl-gb-chi-2026-12-31"
+    PF._MEM.clear()
+    PF._MEM[("polyus", "nfl-hou-lar-2099-01-02")] = [("pass_att", "C.J. Stroud", 40, 0.20, 0.22), ("pass_att", "C.J. Stroud", 32, 0.57, 0.58), ("pass_att", "C.J. Stroud", 36, 0.37, 0.38),
+                                                     ("pass_att", "Other Guy", 20, 0.9, 0.95), ("pass_cmp", "C.J. Stroud", 20, 0.5, 0.6)]
+    PF._MEM[("kalshi", "pass_att")] = [("C.J. Stroud", 33, 0.5, 0.6), ("C.J. Stroud", 29, 0.67, 0.72)]
+    x = {"name": "C.J. Stroud", "item": "pass_att", "line": 20, "vals": [27, 31, 34, 34, 28, 35, 38, 27, 42, 39, 50, 45]}
+    assert PF.market_cell(g, x) == "C.J. Stroud 패스 시도 — Polymarket US 32 이상 예 57~58센트(8/12) · 36 이상 예 37~38센트(5/12) / Kalshi 29 이상 예 67~72센트(9/12)"
+    line = PF.market_line(g, [x])
+    assert line.startswith("    ↳ 시장 라인(값만 · 추천 아님") and "82.8%" in line
+    PF._MEM[("kalshi", "rec")] = []
+    assert PF.market_cell(g, {"name": "No Market", "item": "rec", "line": 2, "vals": [3] * 12}) == ""
+    assert PF.market_line(dict(g, kickoff_utc="2020-01-01T00:00Z"), [x]) == ""
+    PF._MEM.clear()

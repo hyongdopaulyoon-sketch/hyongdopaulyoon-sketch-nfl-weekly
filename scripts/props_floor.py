@@ -289,6 +289,111 @@ def game_props(g, ia, ih, week):
     return t, sure[:PER_GAME], band[:PER_GAME]
 
 
+POLYUS = "https://web.polymarket.us/gateway.events.v1.EventsService/GetEventBySlug"
+POLYUS_TYPE = {"pass_yds": "football_player_passing_yards", "pass_cmp": "football_player_passing_completions", "pass_att": "football_player_passing_attempts",
+               "rush_att": "football_player_rushing_attempts", "rec": "football_player_receptions"}
+POLYUS_AB = {"LA": "lar"}      # 우리 팀 코드와 다른 것만(그 밖은 소문자 그대로)
+POLYUS_AGE_MIN = 10
+POLYUS_NEAR = 2                # 선수·항목당 우리 바닥선에 가장 가까운 라인 몇 개
+MARKET_HIST = "과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김"
+
+
+def polyus_slug(g):
+    """nfl-<원정>-<홈>-<ET 경기 날짜> — polymarket.us 경기 주소 꼬리. 못 만들면 ""."""
+    try:
+        ko = time.strptime(g["kickoff_utc"], "%Y-%m-%dT%H:%MZ")
+        mm, dd = g["kickoff_et"].split(" ")[1].split("-")
+        y = ko.tm_year - 1 if (ko.tm_mon == 1 and mm == "12") else ko.tm_year
+        ab = lambda t: POLYUS_AB.get(t, t.lower())
+        return f'nfl-{ab(g["away"])}-{ab(g["home"])}-{y}-{mm}-{dd}'
+    except Exception:
+        return ""
+
+
+def polyus_markets(g):
+    """Polymarket US 그 경기 선수 프롭 [(항목, 선수 이름, 라인(N 이상), 사자 호가, 팔자 호가)] — 실패·시장 없음이면 []. 10분 캐시(data/cache/polyus_props_<slug>.json)."""
+    slug = polyus_slug(g)
+    if not slug:
+        return []
+    key = ("polyus", slug)
+    if key in _MEM:
+        return _MEM[key]
+    pk = os.path.join(N.CACHE, f"polyus_props_{slug}.json")
+    ms = None
+    if os.path.exists(pk) and time.time() - os.path.getmtime(pk) < POLYUS_AGE_MIN * 60:
+        try:
+            ms = json.load(io.open(pk, encoding="utf-8"))
+        except Exception:
+            ms = None
+    if ms is None:
+        try:
+            req = urllib.request.Request(POLYUS, data=json.dumps({"slug": slug}).encode(), headers={
+                "Content-Type": "application/json", "connect-protocol-version": "1", "Origin": "https://polymarket.us", "User-Agent": "Mozilla/5.0 data-fetch/1.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                j = json.loads(r.read().decode("utf-8"))
+            ms = [{"type": m.get("sportsMarketType"), "line": m.get("line"), "player": (m.get("metadata") or {}).get("playerName"),
+                   "bid": (m.get("bestBidQuote") or {}).get("value"), "ask": (m.get("bestAskQuote") or {}).get("value"), "status": m.get("status"), "hidden": m.get("hidden")}
+                  for m in (j.get("event") or {}).get("markets") or [] if m.get("sportsMarketType") in POLYUS_TYPE.values()]
+            with io.open(pk + ".tmp", "w", encoding="utf-8") as fh:
+                json.dump(ms, fh, ensure_ascii=False)
+            os.replace(pk + ".tmp", pk)
+            time.sleep(0.3)
+        except Exception:
+            try:
+                ms = json.load(io.open(pk, encoding="utf-8")) if os.path.exists(pk) else []
+            except Exception:
+                ms = []
+    inv = {v: k for k, v in POLYUS_TYPE.items()}
+    out = []
+    for m in ms:
+        ln = _f(m.get("line"))
+        if m.get("type") in inv and m.get("player") and ln is not None and not m.get("hidden") and str(m.get("status") or "").endswith("OPEN"):
+            out.append((inv[m["type"]], m["player"], int(ln), _f(m.get("bid")), _f(m.get("ask"))))
+    _MEM[key] = out
+    return out
+
+
+def _px(b, a):
+    return f"{b * 100:.0f}~{a * 100:.0f}센트" if b and a else f"{a * 100:.0f}센트" if a else "호가 없음"
+
+
+def _same(a, b):
+    return a == b or N._same_person(a, b) or N._same_person(b, a)
+
+
+def market_cell(g, x):
+    """한 줄(선수·항목)의 시장 라인 글 — 「C.J. Stroud 패스 시도 — Polymarket US 32 이상 예 55~58센트(8/12) · 36 이상 예 36~38센트(5/12) / Kalshi 29 이상 예 68~73센트(9/12)」. 둘 다 없으면 ""."""
+    vals, n = x["vals"], len(x["vals"])
+    cnt = lambda ln: f"{sum(1 for v in vals if v >= ln)}/{n}"
+    parts = []
+    try:
+        pm = sorted({(ln, b, a) for it, nm, ln, b, a in polyus_markets(g) if it == x["item"] and _same(nm, x["name"])})
+    except Exception:
+        pm = []
+    if pm:
+        near = sorted(sorted(pm, key=lambda r: (abs(r[0] - x["line"]), r[0]))[:POLYUS_NEAR])
+        parts.append("Polymarket US " + " · ".join(f"{ln} 이상 예 {_px(b, a)}({cnt(ln)})" for ln, b, a in near))
+    try:
+        km = sorted((ln, b, a) for nm, ln, b, a in kalshi_markets(x["item"]) if _same(nm, x["name"]))
+    except Exception:
+        km = []
+    if km:
+        ln, b, a = km[0]
+        parts.append(f"Kalshi {ln} 이상 예 {_px(b, a)}({cnt(ln)})")
+    return f'{x["name"]} {ITEMS[x["item"]][0]} — ' + " / ".join(parts) if parts else ""
+
+
+def market_line(g, rows):
+    """🧱 줄 아래 「↳ 시장 라인」 한 줄 — 값만(추천 아님). 킥오프 뒤·시장 없음이면 ""."""
+    if _kicked(g):
+        return ""
+    cells = [c for c in (market_cell(g, x) for x in rows) if c]
+    if not cells:
+        return ""
+    return (f"    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 {WINDOW}경기에서 넘긴 횟수 · "
+            f"{MARKET_HIST}): " + " | ".join(cells))
+
+
 CSV = os.path.join(os.path.dirname(HERE), "data", "props_floor.csv")
 CSV_HDR = ["season", "week", "game", "team", "pid", "name", "pos", "item", "tier", "line", "recorded_at", "actual", "hit"]
 
@@ -383,6 +488,12 @@ def digest_lines(a, h, ia, ih, g, week):
         L.append("    ↳ 확실: " + " | ".join(_txt(x["name"], x["pos"], x["item"], x["line"], x["vals"], "sure") for x in sure))
     if band:
         L.append("    ↳ 구간(11/12 · 확실 아님): " + " | ".join(_txt(x["name"], x["pos"], x["item"], x["line"], x["vals"], "band") for x in band))
+    try:   # 2026-12-24 Paul 「폴리마켓에 없어 · 있는 것도 있는데 조금 다른데」 → 「이대로」: 가장 가까운 시장 라인·가격·넘긴 횟수(값만)
+        _ml = market_line(g, sure + band)
+        if _ml:
+            L.append(_ml)
+    except Exception:
+        pass
     return L
 
 
