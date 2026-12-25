@@ -2,7 +2,7 @@
 "CIN@IND": {
 "spread_home": "8.5",
 "total": "53.5",
-"ml": "-428/+335",
+"ml": "-426/+334",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -11,11 +11,9 @@
 "CIN": [
 "Cedric Johnson",
 "Kyle Dugger",
-"Oren Burks",
 "Swayze Bozeman"
 ],
 "IND": [
-"Akeem Davis-Gaither",
 "CJ Allen",
 "Grover Stewart",
 "Justin Walley",
@@ -84,7 +82,7 @@
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "42.5",
-"ml": "+265/-328",
+"ml": "+268/-332",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -101,27 +99,6 @@
 "Gavin Bartholomew",
 "Josh Oliver",
 "Kyle Van Noy"
-]
-}
-},
-"LA@SEA": {
-"spread_home": "-4.5",
-"total": "38.5",
-"ml": "+176/-211",
-"qb": {
-"LA": "Matthew Stafford",
-"SEA": "Sam Darnold"
-},
-"out": {
-"LA": [
-"Davante Adams",
-"Omar Speights",
-"Warren McClendon Jr."
-],
-"SEA": [
-"Josh Jobe",
-"Julian Neal",
-"Zach Charbonnet"
 ]
 }
 },
@@ -173,7 +150,7 @@
 "TB@ATL": {
 "spread_home": "3.0",
 "total": "41.5",
-"ml": "-170/+143",
+"ml": "-171/+144",
 "qb": {
 "TB": "Baker Mayfield",
 "ATL": "Daniel Jones"
@@ -238,6 +215,27 @@
 "Truman Jones"
 ],
 "LV": []
+}
+},
+"LA@SEA": {
+"spread_home": "-3.5",
+"total": "38.5",
+"ml": "+169/-202",
+"qb": {
+"LA": "Matthew Stafford",
+"SEA": "Sam Darnold"
+},
+"out": {
+"LA": [
+"Davante Adams",
+"Omar Speights",
+"Warren McClendon Jr."
+],
+"SEA": [
+"Josh Jobe",
+"Julian Neal",
+"Zach Charbonnet"
+]
 }
 },
 "NYG@DET": {
@@ -330,7 +328,9 @@
 "Teagan Quitoriano"
 ],
 "NO": [
-"CJ Donaldson"
+"Anfernee Jennings",
+"CJ Donaldson",
+"Martin Emerson Jr."
 ]
 }
 },
@@ -354,5 +354,5 @@
 ]
 }
 },
-"_stamp": "12-25 14:18"
+"_stamp": "12-25 15:18"
 }
