@@ -17,7 +17,7 @@
 "CIN@IND": {
 "spread_home": "7.5",
 "total": "53.5",
-"ml": "-398/+315",
+"ml": "-397/+314",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -90,7 +90,7 @@
 "BUF@DEN": {
 "spread_home": "3.0",
 "total": "52.5",
-"ml": "-176/+148",
+"ml": "-177/+148",
 "qb": {
 "BUF": "Josh Allen",
 "DEN": "Bo Nix"
@@ -137,26 +137,6 @@
 ]
 }
 },
-"GB@CHI": {
-"spread_home": "-3.5",
-"total": "48.5",
-"ml": "+146/-173",
-"qb": {
-"GB": "Jordan Love",
-"CHI": "Caleb Williams"
-},
-"out": {
-"GB": [
-"Karl Brooks",
-"Tucker Kraft"
-],
-"CHI": [
-"Devin Bush",
-"Ozzy Trapilo",
-"Stephen Carlson"
-]
-}
-},
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
@@ -183,6 +163,26 @@
 "Warren McClendon Jr."
 ],
 "SEA": []
+}
+},
+"GB@CHI": {
+"spread_home": "-3.0",
+"total": "48.5",
+"ml": "+146/-173",
+"qb": {
+"GB": "Jordan Love",
+"CHI": "Caleb Williams"
+},
+"out": {
+"GB": [
+"Karl Brooks",
+"Tucker Kraft"
+],
+"CHI": [
+"Devin Bush",
+"Ozzy Trapilo",
+"Stephen Carlson"
+]
 }
 },
 "NYG@DET": {
@@ -224,7 +224,7 @@
 "HOU@PHI": {
 "spread_home": "6.0",
 "total": "35.5",
-"ml": "-291/+237",
+"ml": "-280/+230",
 "qb": {
 "HOU": "C.J. Stroud",
 "PHI": "Tanner McKee"
@@ -237,6 +237,7 @@
 "Ed Ingram",
 "Henry To'oTo'o",
 "Marlin Klein",
+"Tank Dell",
 "Tommy Togiai"
 ],
 "PHI": [
@@ -289,5 +290,5 @@
 ]
 }
 },
-"_stamp": "12-24 15:53"
+"_stamp": "12-24 16:16"
 }
