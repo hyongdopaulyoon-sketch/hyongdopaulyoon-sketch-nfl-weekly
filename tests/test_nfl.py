@@ -365,3 +365,19 @@ def test_rank_ties_share_rank_and_ignore_dict_order():
         assert N._rank(vals, "PHI", False) == 4 and N._rank(vals, "SF", False) == 4
         assert N._rank(vals, "PHI", True) == 1 and N._rank(vals, "HOU", True) == 4 and N._rank(vals, "BUF", True) == 6
     assert N._rank(a, "XXX") is None
+
+
+def test_props_floor_lines():
+    """🧱 바닥선 선수 프롭(2026-12-24 사전 등록): 확실 = 12경기 최저 × 0.75 내림 · 역할·평균 20% 조건 · 구간 = 둘째로 낮은 값(최저와 같으면 없음) · 구간 단은 싣지 않는다."""
+    import props_floor as P
+    vals = [27, 30, 31, 33, 35, 36, 38, 39, 40, 41, 42, 44]
+    assert P.lines(vals, 36, 20) == (20, 30)
+    assert P.lines(vals, 19, 20) == (None, None)            # 역할 조건 미달
+    assert P.lines(vals[:11], 36, 20) == (None, None)       # 12경기 미만
+    low = [1, 30, 31, 33, 35, 36, 38, 39, 40, 41, 42, 44]
+    assert P.lines(low, 36, 20)[0] is None                  # 바닥선 0 → 내지 않음
+    tie = [27, 27, 31, 33, 35, 36, 38, 39, 40, 41, 42, 44]
+    assert P.lines(tie, 36, 20) == (20, None)               # 최저와 둘째가 같으면 구간 없음
+    assert P.ALLOW["band"] == () and set(P.ALLOW["sure"]) == {"pass_yds", "pass_cmp", "pass_att", "rush_att", "rec"}
+    assert P.pick_team({"home": "PHI", "away": "HOU", "ml_home": "237", "ml_away": "-291"}) == "HOU"
+    assert P.pick_team({"home": "PHI", "away": "HOU", "ml_home": "", "ml_away": ""}) is None

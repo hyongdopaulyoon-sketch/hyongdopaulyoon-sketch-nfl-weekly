@@ -1924,6 +1924,11 @@ def ph_digest(week, force=False):
             L += _WV.digest_lines(a, h, wd, g, week)
         except Exception as _e:
             L.append(f"- 💱 Kalshi · 🧮 FPI · 📐 스페셜팀·패스 성향: 계산 실패({type(_e).__name__})")
+        try:   # 🧱 바닥선 선수 프롭 — 2026-12-24 Paul 「nfl도 선수프롭더해줘」 → 계획 → 「이대로」(값만 · 사전 등록 2f37268 · scripts/props_floor.py)
+            import props_floor as _PF
+            L += _PF.digest_lines(a, h, ia, ih, g, week)
+        except Exception as _e:
+            L.append(f"- 🧱 바닥선 선수 프롭: 계산 실패({type(_e).__name__})")
         L.append(_inactives_line(wd, g, a, h))    # 🏥 ESPN 공식 비활성 명단 — 2026-10-15 Paul 「여기서 수집」
         L.append(_angles_line(week, g))             # 🔎 관찰 각도(페이퍼) — 2026-10-17 Paul 「발행 시 반영되도록」
         try:

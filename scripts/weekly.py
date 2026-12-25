@@ -30,6 +30,10 @@ def main():
         run("predictions.py", ["grade", "--week", str(a.grade)])
         run("predictions.py", ["report", "--week", str(a.grade)])   # 보고 순서(2026-10-05): ① 예측 적중(별점별) ② 실베팅 ③ 페이퍼
         run("picks.py", ["stats"])
+        try:   # 🧱 바닥선 선수 프롭 채점(2026-12-24 · 값만 — 실패해도 채점 전체를 막지 않는다)
+            subprocess.run([sys.executable, os.path.join(HERE, "props_floor.py"), "grade", "--week", str(a.grade)], cwd=HERE)
+        except Exception:
+            pass
         run("tracker_xlsx.py", [])          # 보기용 추적기 xlsx 재생성(정본은 picks.csv)
         run("nfl_board.py", ["--week", str(a.grade)])   # 채점 결과 반영한 보드(2026-10-04)
         return

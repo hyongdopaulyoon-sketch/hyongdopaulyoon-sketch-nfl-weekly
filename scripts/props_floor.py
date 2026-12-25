@@ -1,0 +1,417 @@
+# -*- coding: utf-8 -*-
+"""props_floor.py — 🧱 NFL 바닥선 선수 프롭(2026-12-24 Paul 「nfl도 선수프롭더해줘」 → 계획 10항 → 「이대로」 · 사전 등록 = pending_rules 2f37268).
+
+값만 — 예측 확률·★·판단·스프레드 픽 근거가 아니다. NBA 장부 #49(「틀리지 않는 쪽」)와 같은 생각.
+  자료   nflverse 공식 선수 주간 기록(stats_player_week_<시즌>.csv · 정규시즌)
+  항목   패싱 야드·패스 성공·패스 시도(QB) / 러싱 야드·러시 시도(RB) / 리시빙 야드·리셉션(WR·TE·RB) — 터치다운 제외
+  창     그 선수가 그 항목 기록을 남긴 직전 12경기(올해 + 작년 안) · 역할 조건 = 12경기 평균 패스 시도 20+ / 캐리 10+ / 타깃 4+
+  확실   12경기 최저값 × 0.75 를 내림한 값 「X 이상」(1 미만 · 12경기 평균의 20% 미만이면 내지 않음)
+  구간   12경기 중 둘째로 낮은 값(최저와 같으면 내지 않음 = 11/12)
+  싣는 문턱(백테스트 2018~2025 · 항목별 표본 300+): 확실 95% 이상 · 구간 88% 이상 — 못 넘는 항목은 싣지 않는다(ALLOW).
+누수 차단: 진행 중 시즌은 그 주 앞 주만(week 인자). 창·0.75·문턱은 결과를 보고 바꾸지 않는다.
+
+  python scripts/props_floor.py --backtest            # data/props_floor_backtest_2026-12-24.md
+  python scripts/props_floor.py --week 16 [--game HOU@PHI]   # 줄만 보기(기록 안 함)
+  python scripts/props_floor.py grade --week 16       # data/props_floor.csv 채점(nflverse 공식 기록 · 기록 없는 선수 = 무효)
+  python scripts/props_floor.py stats                 # 전향 성적(50개 중간 · 150개 판정)
+기록: 다이제스트를 만들 때 킥오프 전 경기의 줄을 data/props_floor.csv 에 덮어쓴다(킥오프 뒤엔 동결).
+"""
+import csv, io, json, math, os, re, sys, time, urllib.request
+from collections import defaultdict
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import nfl_pull as N
+
+HIST = os.path.join(N.CACHE, "hist")
+URL = N.NFLVERSE + "stats_player/stats_player_week_{y}.csv"
+WINDOW = 12
+CUT = 0.75
+MIN_SHARE = 0.20           # 바닥선이 12경기 평균의 20% 미만이면 내지 않는다(가격이 안 나오는 줄)
+BT_FIRST, BT_LAST = 2018, 2025
+SURE_MIN, BAND_MIN, N_MIN = 0.95, 0.88, 300
+PER_PLAYER, PER_GAME = 2, 5
+# key: (라벨, 값 열, 역할 열, 12경기 평균 역할 하한, 포지션)
+ITEMS = {
+    "pass_yds": ("패싱 야드", "passing_yards", "attempts", 20, ("QB",)),
+    "pass_cmp": ("패스 성공", "completions", "attempts", 20, ("QB",)),
+    "pass_att": ("패스 시도", "attempts", "attempts", 20, ("QB",)),
+    "rush_yds": ("러싱 야드", "rushing_yards", "carries", 10, ("RB",)),
+    "rush_att": ("러시 시도", "carries", "carries", 10, ("RB",)),
+    "rec_yds": ("리시빙 야드", "receiving_yards", "targets", 4, ("WR", "TE", "RB")),
+    "rec": ("리셉션", "receptions", "targets", 4, ("WR", "TE", "RB")),
+}
+COLS = sorted({v[1] for v in ITEMS.values()} | {v[2] for v in ITEMS.values()})
+# 백테스트(2018~2025) 결과로 싣는 항목 — data/props_floor_backtest_2026-12-24.md. 문턱을 못 넘은 항목은 여기 없다.
+# 2026-12-24 결과: 확실 = 패싱 야드 95.6%(2,671) · 패스 성공 96.8%(2,667) · 패스 시도 96.8%(2,740) · 러시 시도 96.4%(2,779) · 리셉션 95.4%(2,543) 통과 /
+#   러싱 야드 91.5% · 리시빙 야드 87.4% 미달 · 구간 단은 7항목 전부 80.8~85.7% 로 미달(88%) → 구간 단은 싣지 않는다.
+ALLOW = {"sure": ("pass_yds", "pass_cmp", "pass_att", "rush_att", "rec"), "band": ()}
+_MEM = {}
+
+
+def _f(x):
+    try:
+        return float(x)
+    except Exception:
+        return 0.0
+
+
+def path(season):
+    return os.path.join(N.CACHE if season == N.SEASON else HIST, f"stats_player_week_{season}.csv")
+
+
+def load(season, fetch=False):
+    """{pid: [행]} — 정규시즌 · QB/RB/WR/TE 만. 진행 중 시즌 파일은 fetch=True 면 6시간에 한 번 새로 받는다."""
+    if season in _MEM:
+        return _MEM[season]
+    p = path(season)
+    if fetch and season == N.SEASON:
+        try:
+            N.fetch(URL.format(y=season), p, max_age_h=6)
+        except Exception:
+            pass
+    out = defaultdict(list)
+    if os.path.exists(p):
+        with io.open(p, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                if (r.get("season_type") or "REG") != "REG" or r.get("position") not in ("QB", "RB", "WR", "TE"):
+                    continue
+                x = {"season": int(r["season"]), "week": int(r["week"]), "pid": r["player_id"], "name": r.get("player_display_name") or r.get("player_name") or "",
+                     "pos": r["position"], "team": N.ESPN2NV.get(r["team"], r["team"]), "opp": N.ESPN2NV.get(r.get("opponent_team", ""), r.get("opponent_team", ""))}
+                for c in COLS:
+                    x[c] = _f(r.get(c))
+                out[x["pid"]].append(x)
+    for v in out.values():
+        v.sort(key=lambda x: x["week"])
+    _MEM[season] = out
+    return out
+
+
+def window(pid, item, season, week, fetch=False):
+    """그 선수가 그 항목 기록을 남긴(역할 열 > 0) 직전 12경기 — (season, week) 앞 · 올해 + 작년 안. 부족하면 []."""
+    role = ITEMS[item][2]
+    rows = [x for x in load(season - 1).get(pid, []) if x[role] > 0] + [x for x in load(season, fetch).get(pid, []) if x["week"] < week and x[role] > 0]
+    return rows[-WINDOW:] if len(rows) >= WINDOW else []
+
+
+def lines(vals, avg_role, role_min):
+    """12경기 값 → (확실 라인, 구간 라인) — 조건을 못 채우면 None."""
+    if len(vals) < WINDOW or avg_role < role_min:
+        return None, None
+    s = sorted(vals); avg = sum(vals) / len(vals)
+    sure = math.floor(s[0] * CUT)
+    sure = sure if sure >= 1 and sure >= avg * MIN_SHARE else None
+    band = s[1] if s[1] > s[0] and s[1] >= 1 else None
+    return sure, (int(band) if band is not None else None)
+
+
+def player_lines(pid, pos, season, week, fetch=False):
+    """[(item, tier, line, 12경기 값들)] — 포지션에 맞는 항목만."""
+    out = []
+    for item, (lab, col, role, rmin, poss) in ITEMS.items():
+        if pos not in poss:
+            continue
+        w = window(pid, item, season, week, fetch)
+        if not w:
+            continue
+        vals = [x[col] for x in w]
+        sure, band = lines(vals, sum(x[role] for x in w) / len(w), rmin)
+        if sure is not None:
+            out.append((item, "sure", sure, vals))
+        if band is not None:
+            out.append((item, "band", band, vals))
+    return out
+
+
+# ── 백테스트 ──
+def backtest():
+    res = defaultdict(lambda: [0, 0]); by_year = defaultdict(lambda: [0, 0])
+    for y in range(BT_FIRST, BT_LAST + 1):
+        for pid, rows in load(y).items():
+            for g in rows:                                    # 그 경기에 기록이 있는 선수만
+                for item, tier, line, _ in player_lines(pid, g["pos"], y, g["week"]):
+                    hit = g[ITEMS[item][1]] >= line
+                    res[(item, tier)][0] += hit; res[(item, tier)][1] += 1
+                    by_year[(tier, y)][0] += hit; by_year[(tier, y)][1] += 1
+    return res, by_year
+
+
+def backtest_md(res, by_year):
+    L = ["# NFL 바닥선 선수 프롭 백테스트(2026-12-24 · 사전 등록 pending_rules 2f37268)", "",
+         f"- 대상: {BT_FIRST}~{BT_LAST} 정규시즌 · 그 경기에 기록이 있는 QB·RB·WR·TE · 직전 {WINDOW}경기(올해 + 작년) · 역할 조건(평균 패스 시도 20+ / 캐리 10+ / 타깃 4+)",
+         f"- 확실 = 최저값 × {CUT} 내림 · 구간 = 둘째로 낮은 값(11/12) · 싣는 문턱: 확실 {SURE_MIN:.0%} · 구간 {BAND_MIN:.0%} · 표본 {N_MIN}+",
+         "- 한계: 출전했는데 기록이 하나도 없는 경기는 자료에 행이 없어 빠진다(적중률이 조금 높게 나올 수 있음)", "",
+         "| 항목 | 확실 적중 | 확실 표본 | 싣나 | 구간 적중 | 구간 표본 | 싣나 |", "|---|---|---|---|---|---|---|"]
+    ok = {"sure": [], "band": []}
+    for item, v in ITEMS.items():
+        cells = []
+        for tier, mn in (("sure", SURE_MIN), ("band", BAND_MIN)):
+            h, n = res.get((item, tier), [0, 0])
+            good = n >= N_MIN and h / n >= mn
+            if good:
+                ok[tier].append(item)
+            cells += [f"{h / n:.1%}" if n else "—", str(n), "예" if good else "아니오"]
+        L.append(f"| {v[0]} | " + " | ".join(cells) + " |")
+    L += ["", "| 시즌 | 확실 적중(표본) | 구간 적중(표본) |", "|---|---|---|"]
+    for y in range(BT_FIRST, BT_LAST + 1):
+        a, b = by_year.get(("sure", y), [0, 0]), by_year.get(("band", y), [0, 0])
+        L.append(f"| {y} | " + (f"{a[0] / a[1]:.1%}({a[1]})" if a[1] else "—") + " | " + (f"{b[0] / b[1]:.1%}({b[1]})" if b[1] else "—") + " |")
+    L += ["", f"- 싣는 항목 → 확실: {', '.join(ITEMS[i][0] for i in ok['sure']) or '없음'} / 구간: {', '.join(ITEMS[i][0] for i in ok['band']) or '없음'}", ""]
+    return "\n".join(L), ok
+
+
+# ── 다이제스트 줄 ──
+def pick_team(g):
+    """이길 팀으로 본 팀 = 시장 ML 페이버릿(발행 예측의 기준). 가격이 없으면 None."""
+    mh, ma = N.fnum(g.get("ml_home")), N.fnum(g.get("ml_away"))
+    if mh is None or ma is None or mh == ma:
+        return None
+    return g["home"] if mh < ma else g["away"]
+
+
+def _bad(full, inj_row):
+    import backup_log as BL
+    for key in ("out", "espn_only_out", "doubtful", "questionable"):
+        for nm, _ in BL._names_in((inj_row or {}).get(key)):
+            if nm and (nm == full or N._same_person(nm, full) or N._same_person(full, nm)):
+                return True
+    return False
+
+
+def candidates(team, inj_row):
+    """[(gsis_id, 이름, 포지션, 뎁스 순번)] — 예상 선발 QB(백업 선발 표시면 제외) · RB 1~2 · WR 1~3 · TE 1 · Out/Doubtful/Questionable 제외."""
+    import backup_log as BL
+    out = []
+    want = {"RB": 2, "WR": 3, "TE": 1}; seen = defaultdict(int)
+    qb = (inj_row or {}).get("expected_qb") or ""
+    if qb and not (inj_row or {}).get("qb_flag"):
+        pid, _, full = BL.find_player(team, qb, "QB")
+        if pid and not _bad(full, inj_row):
+            out.append((pid, full, "QB", 1))
+    for r in BL.depth_latest().get(team, []):
+        pos = r["pos_abb"]
+        if pos not in want or seen[pos] >= want[pos]:
+            continue
+        seen[pos] += 1
+        if r.get("gsis_id") and not _bad(r["player_name"], inj_row):
+            out.append((r["gsis_id"], r["player_name"], pos, seen[pos]))
+    return out
+
+
+# ── Kalshi 선수 프롭 시장(값만 — 최저 라인 실제 가격 · 2026-12-24 확인: 통과 5항목 전부 시장 있음) ──
+KALSHI = "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker={s}&status=open&limit=1000"
+KALSHI_SERIES = {"pass_yds": "KXNFLPASSYDS", "pass_cmp": "KXNFLPASSCOMP", "pass_att": "KXNFLPASSATT", "rush_att": "KXNFLRSHATT", "rec": "KXNFLREC"}
+KALSHI_AGE_H = 0.5
+
+
+def kalshi_markets(item):
+    """[(선수 이름, 라인(N 이상), 예 매수 호가, 예 매도 호가)] — 실패하면 []. 30분 캐시."""
+    ser = KALSHI_SERIES.get(item)
+    if not ser:
+        return []
+    key = ("kalshi", item)
+    if key in _MEM:
+        return _MEM[key]
+    pk = os.path.join(N.CACHE, f"kalshi_props_{ser}.json")
+    ms = None
+    if os.path.exists(pk) and time.time() - os.path.getmtime(pk) < KALSHI_AGE_H * 3600:
+        try:
+            ms = json.load(io.open(pk, encoding="utf-8"))
+        except Exception:
+            ms = None
+    if ms is None:
+        ms = []; cur = ""
+        try:
+            for _ in range(6):
+                req = urllib.request.Request(KALSHI.format(s=ser) + (f"&cursor={cur}" if cur else ""), headers={"User-Agent": "data-fetch/1.0"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+                ms += [{k: m.get(k) for k in ("ticker", "title", "floor_strike", "yes_bid_dollars", "yes_ask_dollars")} for m in j.get("markets") or []]
+                cur = j.get("cursor") or ""
+                if not cur or not j.get("markets"):
+                    break
+            with io.open(pk + ".tmp", "w", encoding="utf-8") as fh:
+                json.dump(ms, fh, ensure_ascii=False)
+            os.replace(pk + ".tmp", pk)
+        except Exception:
+            try:
+                ms = json.load(io.open(pk, encoding="utf-8")) if os.path.exists(pk) else []
+            except Exception:
+                ms = []
+    out = []
+    for m in ms:
+        t = re.match(r"^(.+?):\s*(\d+)\+", str(m.get("title") or ""))
+        if t:
+            out.append((t.group(1).strip(), int(t.group(2)), _f(m.get("yes_bid_dollars")), _f(m.get("yes_ask_dollars"))))
+    _MEM[key] = out
+    return out
+
+
+def kalshi_tail(name, item, line):
+    """「Kalshi 최저 라인 29 이상 예 68~73센트」 — 우리 바닥선 이하 라인이 있으면 그 가격도. 시장이 없으면 ""."""
+    try:
+        mine = sorted((ln, b, a) for nm, ln, b, a in kalshi_markets(item) if nm == name or N._same_person(nm, name) or N._same_person(name, nm))
+    except Exception:
+        return ""
+    if not mine:
+        return ""
+    ln, b, a = mine[0]
+    px = lambda b, a: (f"{b * 100:.0f}~{a * 100:.0f}센트" if b and a else f"{a * 100:.0f}센트" if a else "호가 없음")
+    return f" · Kalshi 최저 라인 {ln} 이상 예 {px(b, a)}" + ("(우리 바닥선보다 높은 라인)" if ln > line else "")
+
+
+def _txt(name, pos, item, line, vals, tier, kalshi=True):
+    lab = ITEMS[item][0]; n = sum(1 for v in vals if v >= line)
+    return (f"{name}({pos}) {lab} {int(line)} 이상(최근 {WINDOW}경기 {n}/{WINDOW} · 최저 {int(min(vals))} · 평균 {sum(vals) / len(vals):.0f}"
+            + (kalshi_tail(name, item, line) if kalshi else "") + ")")
+
+
+HEAD = ("- 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · "
+        f"바닥선 = 최근 {WINDOW}경기 최저값의 {int(CUT * 100)}% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · "
+        "러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정)")
+EXPLAIN = ("🧱 바닥선 선수 프롭 풀이: 이길 팀으로 본 팀의 예상 선발 QB(백업 선발이면 제외)·뎁스 RB 1~2·WR 1~3·TE 1 중 결장·출전 불투명이 아닌 선수. "
+           f"그 선수가 그 항목 기록을 남긴 직전 {WINDOW}경기(올해 + 작년)의 최저값에 {CUT} 를 곱해 내림한 값 「X 이상」(경기 중 이탈·역할 감소 대비). "
+           "역할 조건 = 12경기 평균 패스 시도 20+ / 캐리 10+ / 타깃 4+. 2018~2025 백테스트에서 95% 이상 맞은 항목만 싣는다. 11/12 구간 단은 81~86% 로 문턱(88%) 미달이라 없다.")
+
+
+def game_props(g, ia, ih, week):
+    """(픽 팀, [확실 줄 dict], [구간 줄 dict]) — dict: pid·name·pos·item·tier·line·vals."""
+    t = pick_team(g)
+    if not t:
+        return None, [], []
+    inj = ih if t == g["home"] else ia
+    sure, band = [], []
+    for pid, name, pos, rank in candidates(t, inj):
+        got = [x for x in player_lines(pid, pos, N.SEASON, week, fetch=True) if x[0] in ALLOW[x[1]]]
+        for tier, bucket in (("sure", sure), ("band", band)):
+            mine = [x for x in got if x[1] == tier]
+            mine.sort(key=lambda x: -(x[2] / (sum(x[3]) / len(x[3]) or 1)))   # 평균에 가까운(값어치 있는) 줄 먼저
+            for item, _, line, vals in mine[:PER_PLAYER]:
+                bucket.append({"pid": pid, "name": name, "pos": pos, "item": item, "tier": tier, "line": line, "vals": vals})
+    return t, sure[:PER_GAME], band[:PER_GAME]
+
+
+CSV = os.path.join(os.path.dirname(HERE), "data", "props_floor.csv")
+CSV_HDR = ["season", "week", "game", "team", "pid", "name", "pos", "item", "tier", "line", "recorded_at", "actual", "hit"]
+
+
+def _csv_rows():
+    if not os.path.exists(CSV):
+        return []
+    with io.open(CSV, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _csv_write(rows):
+    with io.open(CSV + ".tmp", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=CSV_HDR); w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in CSV_HDR})
+    os.replace(CSV + ".tmp", CSV)
+
+
+def _kicked(g):
+    k = str(g.get("kickoff_utc") or "")
+    return bool(k) and k[:16] <= time.strftime("%Y-%m-%dT%H:%M", time.gmtime())
+
+
+def record(g, week, t, rows_new):
+    """킥오프 전 경기만 — 그 경기 행을 통째로 바꿔 쓴다(마지막 킥오프 전 판이 기록). 킥오프 뒤엔 건드리지 않는다."""
+    if _kicked(g) or os.environ.get("NFL_PROPS_NO_RECORD"):
+        return
+    game = f'{g["away"]}@{g["home"]}'
+    keep = [r for r in _csv_rows() if not (r["season"] == str(N.SEASON) and r["week"] == str(week) and r["game"] == game)]
+    now = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
+    for x in rows_new:
+        keep.append({"season": N.SEASON, "week": week, "game": game, "team": t, "pid": x["pid"], "name": x["name"], "pos": x["pos"],
+                     "item": x["item"], "tier": x["tier"], "line": int(x["line"]), "recorded_at": now, "actual": "", "hit": ""})
+    _csv_write(keep)
+
+
+def grade(week):
+    """nflverse 공식 기록으로 채점 — 그 주 기록 행이 없는 선수는 hit = 무효(출전 안 함)."""
+    _MEM.pop(N.SEASON, None)
+    try:
+        N.fetch(URL.format(y=N.SEASON), path(N.SEASON), force=True)
+    except Exception:
+        pass
+    got = load(N.SEASON)
+    if not any(x["week"] == week for v in got.values() for x in v):
+        print(f"props_floor: {week}주차 공식 기록이 아직 없음 — 채점 미룸"); return
+    rows = _csv_rows(); n = 0
+    for r in rows:
+        if r["season"] != str(N.SEASON) or r["week"] != str(week):
+            continue
+        x = next((y for y in got.get(r["pid"], []) if y["week"] == week), None)
+        if x is None:
+            r["actual"], r["hit"] = "", "무효"
+        else:
+            v = x[ITEMS[r["item"]][1]]
+            r["actual"], r["hit"] = int(v), ("1" if v >= float(r["line"]) else "0")
+        n += 1
+    _csv_write(rows)
+    print(f"props_floor: {week}주차 {n}줄 채점"); stats()
+
+
+def stats():
+    rows = [r for r in _csv_rows() if r["hit"] in ("0", "1")]
+    void = sum(1 for r in _csv_rows() if r["hit"] == "무효")
+    h = sum(r["hit"] == "1" for r in rows); n = len(rows)
+    print(f"🧱 바닥선 선수 프롭 전향 성적: {h}/{n}" + (f"({h / n:.1%})" if n else "") + f" · 무효(출전 안 함) {void} · 중간 보고 50 · 판정 150(95% 미만이면 값만으로 내림)")
+    for item, v in ITEMS.items():
+        m = [r for r in rows if r["item"] == item]
+        if m:
+            print(f"  {v[0]}: {sum(r['hit'] == '1' for r in m)}/{len(m)}")
+    for r in rows:
+        if r["hit"] == "0":
+            print(f"  빗나감: {r['week']}주 {r['game']} {r['name']} {ITEMS[r['item']][0]} {r['line']} 이상 → 실제 {r['actual']}")
+
+
+def digest_lines(a, h, ia, ih, g, week):
+    t, sure, band = game_props(g, ia or {}, ih or {}, week)
+    try:
+        if t:
+            record(g, week, t, sure + band)
+    except Exception:
+        pass
+    if not t:
+        return ["- 🧱 바닥선 선수 프롭: 해당 없음(ML 가격 없음 — 이길 팀을 못 정함)"]
+    if not ALLOW["sure"] and not ALLOW["band"]:
+        return ["- 🧱 바닥선 선수 프롭: 싣는 항목 없음(백테스트 문턱 미달)"]
+    if not sure and not band:
+        return [f"- 🧱 바닥선 선수 프롭: 해당 없음(픽 팀 {t} — 조건을 채운 줄 없음)"]
+    L = [HEAD + f" · 픽 팀 {t}:"]
+    if sure:
+        L.append("    ↳ 확실: " + " | ".join(_txt(x["name"], x["pos"], x["item"], x["line"], x["vals"], "sure") for x in sure))
+    if band:
+        L.append("    ↳ 구간(11/12 · 확실 아님): " + " | ".join(_txt(x["name"], x["pos"], x["item"], x["line"], x["vals"], "band") for x in band))
+    return L
+
+
+if __name__ == "__main__":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", nargs="?"); ap.add_argument("--backtest", action="store_true"); ap.add_argument("--week", type=int); ap.add_argument("--game")
+    A = ap.parse_args()
+    if A.cmd == "grade":
+        grade(A.week)
+    elif A.cmd == "stats":
+        stats()
+    elif A.backtest:
+        res, by_year = backtest()
+        md, ok = backtest_md(res, by_year)
+        out = os.path.join(os.path.dirname(HERE), "data", "props_floor_backtest_2026-12-24.md")
+        with io.open(out + ".tmp", "w", encoding="utf-8", newline="") as fh:
+            fh.write(md)
+        os.replace(out + ".tmp", out)
+        print(md); print("ALLOW =", ok)
+    elif A.week:
+        os.environ["NFL_PROPS_NO_RECORD"] = "1"      # 보기만 — 기록은 다이제스트가 만든다
+        wd = N.week_dir(A.week)
+        inj = {r["team"]: r for r in N.rd(os.path.join(wd, "injuries.csv"))}
+        for g in N.rd(os.path.join(wd, "games.csv")):
+            if A.game and A.game != f'{g["away"]}@{g["home"]}':
+                continue
+            print(f'## {g["away"]}@{g["home"]}')
+            print("\n".join(digest_lines(g["away"], g["home"], inj.get(g["away"]), inj.get(g["home"]), g, A.week)))
