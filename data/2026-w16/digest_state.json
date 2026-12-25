@@ -2,7 +2,7 @@
 "CIN@IND": {
 "spread_home": "8.5",
 "total": "53.5",
-"ml": "-405/+320",
+"ml": "-404/+319",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -42,17 +42,20 @@
 "CLE@BAL": {
 "spread_home": "-3.0",
 "total": "41.5",
-"ml": "+137/-162",
+"ml": "+136/-162",
 "qb": {
 "CLE": "Shedeur Sanders",
 "BAL": "Jacoby Brissett"
 },
 "out": {
 "CLE": [
-"Carson Schwesinger"
+"Carson Schwesinger",
+"Mike Hall Jr.",
+"Tyson Campbell"
 ],
 "BAL": [
 "Devontez Walker",
+"Mike Green",
 "Rashod Bateman",
 "Trey Hendrickson"
 ]
@@ -189,7 +192,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
-"ml": "+129/-153",
+"ml": "+130/-154",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -201,7 +204,7 @@
 },
 "LA@SEA": {
 "spread_home": "-3.5",
-"total": "37.5",
+"total": "38.5",
 "ml": "+164/-196",
 "qb": {
 "LA": "Matthew Stafford",
@@ -290,7 +293,7 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "44.5",
-"ml": "+234/-286",
+"ml": "+222/-271",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -326,5 +329,5 @@
 ]
 }
 },
-"_stamp": "12-25 11:35"
+"_stamp": "12-25 12:08"
 }
