@@ -440,3 +440,13 @@ def test_props_market_line_polyus_and_kalshi(monkeypatch):
     assert PF.market_cell(g, {"name": "No Market", "item": "rec", "line": 2, "vals": [3] * 12}) == ""
     assert PF.market_line(dict(g, kickoff_utc="2020-01-01T00:00Z"), [x]) == ""
     PF._MEM.clear()
+
+
+def test_props_bad_practice_dnp_only_while_final_pending():
+    """2026-12-24: 연습 DNP 선수는 최종 지정 미발표인 동안만 프롭 후보에서 뺀다(지정이 나온 뒤 지정 없는 선수는 출전)."""
+    import props_floor as PF
+    row = {"dnp": "Bucky Irving(RB · ★스냅 77%) · Alex Anzalone(LB · ★스냅 99%)", "final_pending": "미발표"}
+    assert PF._bad("Bucky Irving", row) is True
+    assert PF._bad("Baker Mayfield", row) is False
+    assert PF._bad("Bucky Irving", dict(row, final_pending="")) is False
+    assert PF._bad("Bucky Irving", dict(row, final_pending="", questionable="Bucky Irving(RB · ★스냅 77%)")) is True

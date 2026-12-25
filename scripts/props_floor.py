@@ -169,7 +169,9 @@ def pick_team(g):
 
 def _bad(full, inj_row):
     import backup_log as BL
-    for key in ("out", "espn_only_out", "doubtful", "questionable"):
+    # 2026-12-24(보드 세션 관찰 · TB Bucky Irving·CAR Chuba Hubbard): 최종 지정이 아직 안 나온 팀의 연습 DNP 선수도 뺀다 — 최종 지정이 나오면(final_pending 빈 값) 지정 없는 선수는 출전이라 다시 들어온다
+    keys = ("out", "espn_only_out", "doubtful", "questionable") + (("dnp",) if (inj_row or {}).get("final_pending") else ())
+    for key in keys:
         for nm, _ in BL._names_in((inj_row or {}).get(key)):
             if nm and (nm == full or N._same_person(nm, full) or N._same_person(full, nm)):
                 return True
