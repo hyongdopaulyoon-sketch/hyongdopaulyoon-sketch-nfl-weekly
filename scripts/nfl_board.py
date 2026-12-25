@@ -21,6 +21,7 @@ import board_card as BC   # noqa: E402  12/24 Paul 「카드형식으로 바꿔�
 import board_field as BF   # noqa: E402  12/24 Paul 「nfl조금더 다른스타일로」 — 경기장 스타일(겉모습만 · 16주차~ · board3d 위에 덮는다)
 import board3d as B3   # noqa: E402  12/24 Paul 「보드 3d화해주고 업그레이드시켜줘」 — 입체는 그림·판에만(16주차~)
 import pub_fill as PF   # noqa: E402  12/24 간결판 발행문 — 빠진 선수 표·수비 표·색 맥락·팀 비교 줄을 킥오프 전 마지막 다이제스트에서 채움(16주차~)
+import props_board as PB   # noqa: E402  12/24 Paul 「nfl도 선수프롭더해줘」 → 「이대로」 — 🧱 바닥선 선수 프롭 접힘 칸(다이제스트 줄 그대로 · 16주차~ · 값만)
 import wide_board as WB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 팀 소식·Kalshi·FPI·스페셜팀·패스 성향 접힘 칸(다이제스트 줄 그대로 · 16주차~ · 값만)
 import backup_board as BB   # noqa: E402  12/24 Paul 「보드에도 넣어줘」 — 🧾 백업·대체 선수 기록(다이제스트 줄 그대로 · 16주차~ · 값만)
 
@@ -634,7 +635,8 @@ _PT_HEAD = re.compile(r"([A-Z]{2,3})\s+(선수|수비)")
 # 숫자 = 색 없음(11/15 Paul 「색깔 없애버려 눈만 부시고」) · 두 팀 같은 포지션 열 1등만 굵게(INT·SK%·수비 Y/TGT·MISS 는 낮을수록 1등) ·
 # 다이제스트 「※ 얇음」(드롭백 150·캐리 40·타깃 30 미만)은 「표본 적음」 — 회색 기울임, 1등 비교 제외 · 포지션·경기·상태는 이름 칸 둘째 줄.
 STATUS_KR = {"Out": "결장", "IR": "결장(IR)", "Injured Reserve": "결장(IR)", "Doubtful": "결장 유력", "D": "결장 유력",
-             "Questionable": "출전 불투명", "Q": "출전 불투명", "Probable": "출전 유력", "Day-To-Day": "당일 결정"}
+             "Questionable": "출전 불투명", "Q": "출전 불투명", "Probable": "출전 유력", "Day-To-Day": "당일 결정",
+             "Active(주중 Q)": "출전(주중 출전 불투명)", "Active(주중 Doubtful)": "출전(주중 결장 유력)"}   # 12/24 f16a6f7 — 공식 비활성 발표 뒤 출전 확정
 _GRP_OF = {"QB": "QB", "러셔": "RB", "리시버": "WR", "키커": "K", "패스러시": "PR", "커버리지": "CV", "합계": "TEAM"}
 _GRP_LABEL = {"QB": "QB", "RB": "RB", "WR": "WR·TE", "K": "K", "PR": "패스러시", "CV": "커버리지"}
 _BL, _GR, _PU, _OR, _TE, _IN, _RD, _GY = (59, 130, 246), (34, 197, 94), (168, 85, 247), (249, 115, 22), (20, 184, 166), (99, 102, 241), (239, 68, 68), (150, 150, 150)
@@ -804,7 +806,7 @@ POS_GLOSS = [("QB", "Quarterback", "쿼터백 — 공격 지휘, 패스를 던�
              ("DB", "Defensive Back", "수비 뒷선(CB + S)"), ("K", "Kicker", "키커 — 필드골·추가점"), ("P", "Punter", "펀터 — 공격을 포기할 때 멀리 차는 선수"),
              ("LS", "Long Snapper", "킥 때 공을 뒤로 넘겨 주는 선수")]
 STATUS_GLOSS = [("Out", "결장 확정"), ("IR", "Injured Reserve — 부상자 명단(최소 몇 주 결장)"), ("D", "Doubtful — 결장 유력"),
-                ("Q", "Questionable — 출전 불투명(반반)"), ("연습 DNP", "Did Not Practice — 그날 연습 불참"), ("Limited", "연습 일부만 함"),
+                ("Q", "Questionable — 출전 불투명(반반)"), ("출전(주중 출전 불투명)", "주중 보고는 Q 였지만 공식 비활성 명단 발표에서 출전으로 확정"), ("연습 DNP", "Did Not Practice — 그날 연습 불참"), ("Limited", "연습 일부만 함"),
                 ("건강 제외", "healthy scratch — 다치지 않았지만 감독 결정으로 명단에서 뺌"),
                 ("비활성 명단", "inactives — 킥오프 90분 전 각 팀이 발표하는 그날 안 뛰는 선수 명단(정본)")]
 TERM_GLOSS = [("ML", "Moneyline — 점수 차 상관없이 그냥 이길 팀"), ("스프레드", "점수 차 핸디(−3 = 4점 차 이상 이겨야 맞음)"),
@@ -1825,6 +1827,11 @@ def main():
                 bk_html += WB.block(*WB.extract(wd, g), A, H, pick_t)
             except Exception as e_:
                 print("팀 소식·Kalshi·FPI·성향 칸 생략:", gk, e_, file=sys.stderr)
+        if a.week >= PB.FROM_WEEK:   # 12/24 Paul 「nfl도 선수프롭더해줘」 → 「이대로」(계획 7항 보드 접힌 칸) — 🧱 바닥선 줄 접힘 칸(팀 소식 칸 아래 · 값만 · 채점 뒤 결과)
+            try:
+                bk_html += PB.block(*PB.extract(wd, g), A, H, pick_t, PB.results(a.week, gk, N.SEASON))
+            except Exception as e_:
+                print("선수 프롭 칸 생략:", gk, e_, file=sys.stderr)
         if so is not None:
             so_n = {t: len(so[t]) for t in (A, H)}
             so_mx = max(so_n.values())
@@ -2137,6 +2144,7 @@ def main():
                       '팀 소식 = ESPN 뉴스 제목(영어 원문)과 공식 선수 이동 · Kalshi = 승패 계약을 지금 사는 값(센트 · 수수료 미반영) · ESPN 전력 지수(FPI) = ESPN 자체 모델의 팀 전력 점수 · '
                       '스페셜팀 EPA = 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수 · 기대 대비 패스 비율 = 상황으로 예상한 것보다 패스를 더 고르는 정도(좋고 나쁨이 아니라 성향) · '
                       '값만(예측 확률·★·판단·스프레드 픽 근거 아님).</div>' if a.week >= WB.FROM_WEEK else '')
+                   + (PB.LEGEND if a.week >= PB.FROM_WEEK else '')
                    + (('<details class="more"><summary>규칙 코드 풀이 — 발행문 괄호 속 코드(점선 밑줄)의 뜻</summary><ul>'
                        + "".join(f"<li><b>{esc(k)}</b> — {esc(v)}</li>" for k, v in sorted(_gl.items(), key=lambda kv: (kv[0][0], int(re.sub(r'\D', '', kv[0]) or 0))))
                        + "</ul></details>") if _gl else ""))
