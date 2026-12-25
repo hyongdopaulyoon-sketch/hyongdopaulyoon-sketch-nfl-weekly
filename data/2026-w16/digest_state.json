@@ -77,7 +77,7 @@
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "42.5",
-"ml": "+265/-328",
+"ml": "+265/-329",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -99,7 +99,7 @@
 "BUF@DEN": {
 "spread_home": "3.0",
 "total": "52.5",
-"ml": "-182/+153",
+"ml": "-177/+149",
 "qb": {
 "BUF": "Josh Allen",
 "DEN": "Bo Nix"
@@ -167,7 +167,7 @@
 "LA@SEA": {
 "spread_home": "-3.5",
 "total": "38.5",
-"ml": "+174/-209",
+"ml": "+173/-207",
 "qb": {
 "LA": "Matthew Stafford",
 "SEA": "Sam Darnold"
@@ -186,7 +186,7 @@
 "GB@CHI": {
 "spread_home": "-3.0",
 "total": "48.5",
-"ml": "+145/-173",
+"ml": "+146/-173",
 "qb": {
 "GB": "Jordan Love",
 "CHI": "Caleb Williams"
@@ -313,5 +313,5 @@
 ]
 }
 },
-"_stamp": "12-24 17:01"
+"_stamp": "12-24 17:15"
 }
