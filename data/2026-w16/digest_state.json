@@ -17,7 +17,7 @@
 "CIN@IND": {
 "spread_home": "7.5",
 "total": "53.5",
-"ml": "-398/+315",
+"ml": "-395/+313",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -102,7 +102,7 @@
 "BUF@DEN": {
 "spread_home": "3.0",
 "total": "52.5",
-"ml": "-178/+149",
+"ml": "-177/+149",
 "qb": {
 "BUF": "Josh Allen",
 "DEN": "Bo Nix"
@@ -159,7 +159,7 @@
 "GB@CHI": {
 "spread_home": "-3.5",
 "total": "47.5",
-"ml": "+151/-180",
+"ml": "+154/-183",
 "qb": {
 "GB": "Jordan Love",
 "CHI": "Caleb Williams"
@@ -188,7 +188,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
-"ml": "+130/-154",
+"ml": "+129/-153",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -201,7 +201,7 @@
 "LA@SEA": {
 "spread_home": "-3.5",
 "total": "38.5",
-"ml": "+168/-200",
+"ml": "+166/-199",
 "qb": {
 "LA": "Matthew Stafford",
 "SEA": "Sam Darnold"
@@ -323,5 +323,5 @@
 ]
 }
 },
-"_stamp": "12-25 08:04"
+"_stamp": "12-25 08:38"
 }
