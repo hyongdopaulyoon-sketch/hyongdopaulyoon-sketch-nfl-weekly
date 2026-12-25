@@ -84,6 +84,18 @@ def fetch(url, path, max_age_h=6, force=False):
     return path
 
 
+def ml_show(g, wd):
+    """다이제스트 시장 줄의 ML 표시 값 (원정, 홈, 꼬리). 끝난 경기는 ESPN 이 배당을 빼므로 closing.csv 마감 값으로 채운다
+    (2026-12-24 — HOU@PHI 가 「ML HOU ? / PHI ?」로 나옴). 표시 전용 — games.csv·예측·픽 계산은 건드리지 않는다."""
+    ma, mh = g.get("ml_away") or "", g.get("ml_home") or ""
+    if ma and mh:
+        return ma, mh, ""
+    c = next((x for x in rd(os.path.join(wd, "closing.csv")) if x.get("game") == f'{g.get("away")}@{g.get("home")}'), None)
+    if c and c.get("ml_away") and c.get("ml_home"):
+        return c["ml_away"], c["ml_home"], "(마감)"
+    return ma or "?", mh or "?", ""
+
+
 def rd(path):
     if not os.path.exists(path):
         return []
@@ -1994,7 +2006,8 @@ def ph_digest(week, force=False):
         if ch: L.append(ch)
         new_state[f"{a}@{h}"] = cur
         if L[-1] != "": L.append("")
-        L.append(f'- 시장({g["odds_provider"] or "DK"}): 스프레드 홈 {m.get("mkt_spread_home", "?")} · 총점 {m.get("mkt_total", "?")} · ML {a} {g["ml_away"] or "?"} / {h} {g["ml_home"] or "?"}'
+        _mla, _mlh, _mlt = ml_show(g, wd)
+        L.append(f'- 시장({g["odds_provider"] or "DK"}): 스프레드 홈 {m.get("mkt_spread_home", "?")} · 총점 {m.get("mkt_total", "?")} · ML {a} {_mla} / {h} {_mlh}{_mlt}'
                  + (f' · nflverse 라인 {g["nv_spread_line"]}/{g["nv_total_line"]}' if g["nv_spread_line"] else ""))
         L += _price_block(a, h, g, [x for x in rd(os.path.join(wd, "line_history.csv")) if x["game"] == f"{a}@{h}"])
         ra, rh = rt.get(a, {}), rt.get(h, {})

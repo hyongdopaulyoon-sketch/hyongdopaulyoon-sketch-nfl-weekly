@@ -450,3 +450,14 @@ def test_props_bad_practice_dnp_only_while_final_pending():
     assert PF._bad("Baker Mayfield", row) is False
     assert PF._bad("Bucky Irving", dict(row, final_pending="")) is False
     assert PF._bad("Bucky Irving", dict(row, final_pending="", questionable="Bucky Irving(RB · ★스냅 77%)")) is True
+
+
+def test_ml_show_finished_game_uses_closing(tmp_path):
+    """끝난 경기는 games.csv ML 이 비므로 closing.csv 마감 값을 「(마감)」 꼬리와 함께 보여 준다 · 값이 있으면 그대로."""
+    import nfl_pull as NP
+    wd = str(tmp_path)
+    with open(os.path.join(wd, "closing.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        f.write("espn_id,game,spread_home,total,ml_away,ml_home\n1,HOU@PHI,+6.5,35.5,-300,+244\n")
+    assert NP.ml_show({"away": "HOU", "home": "PHI", "ml_away": "", "ml_home": ""}, wd) == ("-300", "+244", "(마감)")
+    assert NP.ml_show({"away": "HOU", "home": "PHI", "ml_away": "-287", "ml_home": "+235"}, wd) == ("-287", "+235", "")
+    assert NP.ml_show({"away": "GB", "home": "CHI", "ml_away": "", "ml_home": ""}, wd) == ("?", "?", "")
