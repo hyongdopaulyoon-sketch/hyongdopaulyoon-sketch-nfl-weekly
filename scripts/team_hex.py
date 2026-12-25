@@ -100,7 +100,17 @@ def season_tables(season):
                 continue
             if sn > 0:
                 S["ol"][t][wk][r["player"]] += sn; S["olplay"][(r["game_id"], t)].add(r["player"])
+    # 2026-12-24(재발행 세션 제보 · 16주차 TEN@LV 「선수 육각형: 계산 불가」): 패스를 한 번이라도 던진 선수를 전부 「패서」 로 봐 러셔에서 뺐다 —
+    # LV 는 RB Jeanty(179캐리)·Washington(117캐리)이 트릭 플레이로 한 번씩 던져 둘 다 빠지고 러시 재료가 사라졌다. 시즌 드롭백 PASSER_MIN 회 이상만 패서(QB)로 본다.
+    _db = defaultdict(float)
+    for _w in S["qb"]:
+        for _nm, (_n, _e) in S["qb"][_w].items():
+            _db[_nm] += _n
+    S["passers"] = {_nm for _nm in S["passers"] if _db.get(_nm, 0) >= PASSER_MIN}
     return S
+
+
+PASSER_MIN = 15   # 시즌 드롭백이 이만큼은 돼야 「패서」(러셔 목록에서 빼는 QB) — 트릭 플레이로 한두 번 던진 RB·WR 은 러셔로 남긴다
 
 
 def materials(S, PREV, team, week, qb_full, plays, detail=None):
