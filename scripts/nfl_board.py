@@ -1697,6 +1697,9 @@ def main():
     close_ln = {r["game"]: (P.fnum(r.get("spread_home")), P.fnum(r.get("total")), "DK 마감") for r in (N.rd(_cp) if os.path.exists(_cp) else [])}
     # 12/24: 경기가 끝나면 ESPN 이 배당을 빼서 games.csv ml_away·ml_home 이 빈다 → 전체 표 「ML 페이버릿」 칸은 DK 마감 값으로(수정 세션 9098c43 제보)
     close_ml = {r["game"]: (r.get("ml_away"), r.get("ml_home")) for r in (N.rd(_cp) if os.path.exists(_cp) else []) if r.get("ml_away") and r.get("ml_home")}
+    # 12/25: 경기 중에도 ESPN 이 배당을 뺀다(GB@CHI 진행 중 「—」) · closing.csv 는 채점 뒤에야 생김 → line_history.csv 의 마지막 ML(킥오프 전 마지막 수집 값)
+    _lp = os.path.join(wd, "line_history.csv")
+    last_ml = {r["game"]: (r.get("ml_away"), r.get("ml_home")) for r in (N.rd(_lp) if os.path.exists(_lp) else []) if r.get("ml_away") and r.get("ml_home")}
     psum = PR.summary(PR.all_rows())
     wsum = PR.summary(wk_pred_rows)
     # 스프레드 픽 칸(11/15 Paul 「보드에도 스프레드 픽 칸 넣어줘 둘 다」 · 사전 등록 SP · 11주차부터) — 표 칸 + 카드 줄
@@ -1939,6 +1942,8 @@ def main():
         ml_h, ml_a = g.get("ml_home"), g.get("ml_away")
         if (P.fnum(ml_h) is None or P.fnum(ml_a) is None) and gk in close_ml:
             (ml_a, ml_h), ml_tt = close_ml[gk], ' title="DK 마감 값(경기가 끝나면 ESPN 이 배당을 빼서 마감 값을 적음)"'
+        elif (P.fnum(ml_h) is None or P.fnum(ml_a) is None) and gk in last_ml:
+            (ml_a, ml_h), ml_tt = last_ml[gk], ' title="킥오프 전 마지막 수집 값(경기가 시작되면 ESPN 이 배당을 뺌)"'
         mh0, ma0 = P.fnum(ml_h), P.fnum(ml_a)
         if mh0 is not None and ma0 is not None:
             fav0 = (H, ml_h, mh0) if mh0 < ma0 else (A, ml_a, ma0)
