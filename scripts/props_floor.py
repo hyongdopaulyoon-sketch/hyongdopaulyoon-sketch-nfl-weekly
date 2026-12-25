@@ -481,7 +481,35 @@ def stats():
             print(f"  빗나감: {r['week']}주 {r['game']} {r['name']} {ITEMS[r['item']][0]} {r['line']} 이상 → 실제 {r['actual']}")
 
 
+def recorded_lines(g, week):
+    """킥오프 지난 경기 — props_floor.csv 에 킥오프 전 마지막 판이 적어 둔 줄을 그대로 보여 준다(다시 고르지 않는다 · 시장 가격은 경기 중이라 안 싣는다).
+    기록이 없으면 None. 2026-12-25 수집 세션 제보: 진행 중 경기 블록이 「해당 없음(ML 가격 없음)」 으로 바뀜."""
+    game = f'{g["away"]}@{g["home"]}'
+    rec = [r for r in _csv_rows() if r["season"] == str(N.SEASON) and r["week"] == str(week) and r["game"] == game]
+    if not rec:
+        return None
+    L = [HEAD + f' · 픽 팀 {rec[0]["team"]}(킥오프 때 기록된 줄 그대로 · 시장 가격은 경기 중이라 안 실음):']
+    for tier, lab in (("sure", "확실"), ("band", "구간(11/12 · 확실 아님)")):
+        cells = []
+        for r in (x for x in rec if x["tier"] == tier):
+            try:
+                vals = next((v for it, tr, _ln, v in player_lines(r["pid"], r["pos"], N.SEASON, week) if it == r["item"] and tr == tier), None)
+            except Exception:
+                vals = None
+            cells.append(_txt(r["name"], r["pos"], r["item"], float(r["line"]), vals, tier, kalshi=False) if vals
+                         else f'{r["name"]}({r["pos"]}) {ITEMS[r["item"]][0]} {int(float(r["line"]))} 이상')
+        if cells:
+            L.append(f"    ↳ {lab}: " + " | ".join(cells))
+    return L
+
+
 def digest_lines(a, h, ia, ih, g, week):
+    if _kicked(g):
+        try:
+            rec = recorded_lines(g, week)
+        except Exception:
+            rec = None
+        return rec or ["- 🧱 바닥선 선수 프롭: 해당 없음(킥오프 뒤 판 — 킥오프 전에 기록된 줄 없음)"]
     t, sure, band = game_props(g, ia or {}, ih or {}, week)
     try:
         if t:

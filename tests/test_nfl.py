@@ -481,3 +481,35 @@ def test_props_grade_skips_games_not_played_yet(monkeypatch):
     assert (r[0]["actual"], r[0]["hit"]) == (30, "1")
     assert r[1]["hit"] == "무효"
     assert (r[2]["actual"], r[2]["hit"]) == ("", "")
+
+
+def test_price_fill_started_game_uses_last_pre_kickoff_edition(tmp_path):
+    """진행 중 경기(가격 칸 빔 · 마감 값 아직 없음)는 line_history.csv 의 마지막 값 있는 판으로 표시용 사본을 채운다 · 시작 전 경기는 채우지 않는다(2026-12-25)."""
+    import nfl_pull as NP
+    wd = str(tmp_path)
+    with open(os.path.join(wd, "line_history.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        f.write("pulled_at,game,spread_home,total,ml_away,ml_home\n12-25 08:37,GB@CHI,-3.0,48.5,+150,-178\n12-25 09:03,GB@CHI,-3.5,47.5,+154,-183\n12-25 10:33,GB@CHI,,,,\n")
+    g = {"away": "GB", "home": "CHI", "status": "STATUS_IN_PROGRESS", "kickoff_utc": "2026-12-25T18:00Z", "spread_home": "", "total": "", "ml_away": "", "ml_home": ""}
+    g2, tail = NP.price_fill(g, wd)
+    assert (g2["ml_away"], g2["ml_home"], g2["spread_home"], g2["total"]) == ("+154", "-183", "-3.5", "47.5")
+    assert tail == "(킥오프 전 마지막 판 12-25 09:03)" and g["ml_away"] == ""          # 원본은 그대로
+    assert NP.ml_show(g, wd) == ("+154", "-183", "(킥오프 전 마지막 판 12-25 09:03)")
+    later = dict(g, status="STATUS_SCHEDULED", kickoff_utc="2099-01-01T00:00Z")
+    assert NP.price_fill(later, wd) == (later, "")                                      # 시작 전 경기는 옛 값으로 채우지 않는다
+    assert NP._predict_line("GB", "CHI", {"시장": dict(pick="CHI", p=0.622, sa=22.0, sh=25.5)}, frozen=True)[0].count("킥오프 때 동결된 값") == 1
+    assert "동결" not in NP._predict_line("GB", "CHI", {"시장": dict(pick="CHI", p=0.622, sa=22.0, sh=25.5)})[0]
+
+
+def test_props_digest_lines_after_kickoff_show_recorded_rows(monkeypatch):
+    """킥오프 지난 경기는 다시 고르지 않고 props_floor.csv 에 기록된 줄을 그대로 보여 준다 · 기록이 없으면 「기록된 줄 없음」(2026-12-25)."""
+    import props_floor as PF
+    rows = [{"season": str(PF.N.SEASON), "week": "16", "game": "GB@CHI", "team": "CHI", "pid": "p1", "name": "Caleb Williams", "pos": "QB",
+             "item": "pass_att", "tier": "sure", "line": "17", "recorded_at": "2026-12-25T17:10Z", "actual": "", "hit": ""}]
+    monkeypatch.setattr(PF, "_csv_rows", lambda: [dict(r) for r in rows])
+    monkeypatch.setattr(PF, "player_lines", lambda pid, pos, season, week, fetch=False: [("pass_att", "sure", 17, [23] + [32] * 11)])
+    monkeypatch.setattr(PF, "game_props", lambda *a, **k: (_ for _ in ()).throw(AssertionError("킥오프 뒤엔 다시 고르지 않는다")))
+    g = {"away": "GB", "home": "CHI", "kickoff_utc": "2026-12-25T18:00Z", "ml_away": "", "ml_home": ""}
+    L = PF.digest_lines("GB", "CHI", {}, {}, g, 16)
+    assert L[0].startswith(PF.HEAD) and "픽 팀 CHI(킥오프 때 기록된 줄 그대로" in L[0]
+    assert L[1].startswith("    ↳ 확실: Caleb Williams(QB) 패스 시도 17 이상(최근 12경기 12/12 · 최저 23") and "Kalshi" not in L[1]
+    assert PF.digest_lines("HOU", "PHI", {}, {}, dict(g, away="HOU", home="PHI"), 16) == ["- 🧱 바닥선 선수 프롭: 해당 없음(킥오프 뒤 판 — 킥오프 전에 기록된 줄 없음)"]

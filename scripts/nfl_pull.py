@@ -87,13 +87,30 @@ def fetch(url, path, max_age_h=6, force=False):
 def ml_show(g, wd):
     """다이제스트 시장 줄의 ML 표시 값 (원정, 홈, 꼬리). 끝난 경기는 ESPN 이 배당을 빼므로 closing.csv 마감 값으로 채운다
     (2026-12-24 — HOU@PHI 가 「ML HOU ? / PHI ?」로 나옴). 표시 전용 — games.csv·예측·픽 계산은 건드리지 않는다."""
-    ma, mh = g.get("ml_away") or "", g.get("ml_home") or ""
-    if ma and mh:
-        return ma, mh, ""
-    c = next((x for x in rd(os.path.join(wd, "closing.csv")) if x.get("game") == f'{g.get("away")}@{g.get("home")}'), None)
-    if c and c.get("ml_away") and c.get("ml_home"):
-        return c["ml_away"], c["ml_home"], "(마감)"
-    return ma or "?", mh or "?", ""
+    g2, tail = price_fill(g, wd)
+    return g2.get("ml_away") or "?", g2.get("ml_home") or "?", tail
+
+
+def _started(g):
+    k = str(g.get("kickoff_utc") or "")
+    return g.get("status") in ("STATUS_FINAL", "STATUS_IN_PROGRESS") or (bool(k) and k[:16] <= time.strftime("%Y-%m-%dT%H:%M", time.gmtime()))
+
+
+def price_fill(g, wd):
+    """(표시용 사본, 꼬리) — 시작·종료 경기는 ESPN 이 배당을 빼 games.csv 가격 칸이 빈다. closing.csv 마감 값 → 없으면(진행 중)
+    line_history.csv 의 마지막 값 있는 판(= 킥오프 전 마지막 수집)으로 채운다(2026-12-25 수집 세션 제보 — GB@CHI 진행 중 판에서 🔮·ML·🧱 가 사라짐).
+    표시 전용 — games.csv·예측 기록·픽 계산은 건드리지 않는다. 가격이 있거나 채울 값이 없으면 (g 그대로, "")."""
+    if g.get("ml_away") and g.get("ml_home"):
+        return g, ""
+    key = f'{g.get("away")}@{g.get("home")}'
+    c = next((x for x in rd(os.path.join(wd, "closing.csv")) if x.get("game") == key and x.get("ml_away") and x.get("ml_home")), None)
+    tail = "(마감)"
+    if not c and _started(g):
+        c = next((x for x in reversed(rd(os.path.join(wd, "line_history.csv"))) if x.get("game") == key and x.get("ml_away") and x.get("ml_home")), None)
+        tail = f'(킥오프 전 마지막 판 {c.get("pulled_at", "")})' if c else ""
+    if not c:
+        return g, ""
+    return dict(g, **{k: g.get(k) or c.get(k, "") for k in ("spread_home", "total", "ml_away", "ml_home")}), tail
 
 
 def rd(path):
@@ -404,7 +421,7 @@ TEAM_KR = {"ARI": "애리조나 카디널스", "ATL": "애틀랜타 팰컨스", 
            "TEN": "테네시 타이탄스", "WAS": "워싱턴 커맨더스"}     # 2026-10-04 팀명 표시(다이제스트 경기 제목 · 보드)
 
 
-def _predict_line(a, h, res):
+def _predict_line(a, h, res, frozen=False):
     """🔮 예측(2026-10-04 Paul 「결과 예측을 하라」) — 경기 절 맨 위. 시장(가장 정확) + 우리 드라이브 모델(두 번째 의견)."""
     if not res:
         return []
@@ -415,7 +432,7 @@ def _predict_line(a, h, res):
         fav = h if mg > 0 else a
         import predictions as _PR
         L.append(f'- 🔮 **예측**: 이길 팀 **{m["pick"]} {100 * m["p"]:.0f}% {_PR.star_str(m["p"])}**(2018~25 이 별 적중 {_PR.STAR_HIT[_PR.stars(m["p"])]}) · 예상 점수 **{a} {m["sa"]:.1f} – {h} {m["sh"]:.1f}** '
-                 f'(시장 배당 기준 — 가장 정확) · 점수 차 {fav} {abs(mg):.1f} · 총점 {m["sa"] + m["sh"]:.1f}')
+                 f'(시장 배당 기준 — 가장 정확{" · 킥오프 때 동결된 값" if frozen else ""}) · 점수 차 {fav} {abs(mg):.1f} · 총점 {m["sa"] + m["sh"]:.1f}')
     if d:
         warn = " · ⚠️ 시장과 이길 팀이 엇갈림" if m and d["pick"] != m["pick"] else ""
         L.append(f'    ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): {a} {d["sa"]:.1f} – {h} {d["sh"]:.1f} → {d["pick"]}'
@@ -1962,6 +1979,16 @@ def ph_digest(week, force=False):
     except Exception as e:
         log(f"  예측 계산 실패: {type(e).__name__}")
         PRED = {}
+    FROZEN = set()
+    try:   # 시작·종료 경기는 가격이 빠져 시장 예측이 안 나온다 → 킥오프 때 동결된 predictions.csv 시장 행으로 🔮 를 채운다(표시 전용 · 2026-12-25)
+        _stg = {f'{g["away"]}@{g["home"]}' for g in games if _started(g)}
+        for r in rd(PR.path(week)):
+            if r.get("src") == "시장" and r.get("game") in _stg and r.get("p_pick") and r.get("score_away") and r.get("score_home") \
+                    and not (PRED.get(r["game"]) or {}).get("시장"):
+                PRED[r["game"]] = dict(PRED.get(r["game"]) or {}, 시장=dict(pick=r["pick"], p=float(r["p_pick"]), sa=float(r["score_away"]), sh=float(r["score_home"])))
+                FROZEN.add(r["game"])
+    except Exception as e:
+        log(f"  동결 예측 채우기 실패: {type(e).__name__}")
     now = datetime.now()
     L = [f"# NFL {SEASON} Week {week} — 주간 다이제스트 (생성 {now:%m-%d %H:%M} PT · ESPN DraftKings 라인 · nflverse EPA)", ""]
     _fin = sum(1 for g in games if g.get("status") in ("STATUS_FINAL", "STATUS_IN_PROGRESS"))
@@ -2001,12 +2028,16 @@ def ph_digest(week, force=False):
         L += [f'## {a}@{h}  {g["kickoff_et"]} ET ({g["kickoff_pt"]} PT) · {g["venue"]} · {g["roof"] or "?"} · {a} {g["away_rec"]} / {h} {g["home_rec"]}'
               + (" · 디비전" if g.get("div_game") == "1" else "") + (" · **중립 구장(홈 이점 0)**" if g.get("neutral") == "1" else ""), "",
               f'- 팀: **{NAMES.get(a, a)}**({TEAM_KR.get(a, a)}) @ **{NAMES.get(h, h)}**({TEAM_KR.get(h, h)}) · 로고는 보드(Artifact)에서']
-        L += _predict_line(a, h, PRED.get(f"{a}@{h}"))
-        cur = CB.snapshot(g, m, inj); ch = CB.changes_line(prev_state.get(f"{a}@{h}"), cur, prev_stamp)
+        gd, _ptail = price_fill(g, wd)      # 시작·종료 경기 = 가격 칸이 비어 있다 → 표시용 사본(마감 · 없으면 킥오프 전 마지막 판 값)
+        L += _predict_line(a, h, PRED.get(f"{a}@{h}"), frozen=f"{a}@{h}" in FROZEN)
+        cur = CB.snapshot(gd, m, inj); _prev = prev_state.get(f"{a}@{h}")
+        if _prev and gd is not g and "?" in str(_prev.get("ml", "")):
+            _prev = dict(_prev, ml=cur["ml"])     # 직전 판이 빈 값(?/?)으로 찍힌 시작 경기 — 「?/? → 값」 을 변동으로 적지 않는다
+        ch = CB.changes_line(_prev, cur, prev_stamp)
         if ch: L.append(ch)
         new_state[f"{a}@{h}"] = cur
         if L[-1] != "": L.append("")
-        _mla, _mlh, _mlt = ml_show(g, wd)
+        _mla, _mlh, _mlt = gd.get("ml_away") or "?", gd.get("ml_home") or "?", _ptail
         L.append(f'- 시장({g["odds_provider"] or "DK"}): 스프레드 홈 {m.get("mkt_spread_home", "?")} · 총점 {m.get("mkt_total", "?")} · ML {a} {_mla} / {h} {_mlh}{_mlt}'
                  + (f' · nflverse 라인 {g["nv_spread_line"]}/{g["nv_total_line"]}' if g["nv_spread_line"] else ""))
         L += _price_block(a, h, g, [x for x in rd(os.path.join(wd, "line_history.csv")) if x["game"] == f"{a}@{h}"])
@@ -2048,7 +2079,7 @@ def ph_digest(week, force=False):
             L.append(f"- 💱 Kalshi · 🧮 FPI · 📐 스페셜팀·패스 성향: 계산 실패({type(_e).__name__})")
         try:   # 🧱 바닥선 선수 프롭 — 2026-12-24 Paul 「nfl도 선수프롭더해줘」 → 계획 → 「이대로」(값만 · 사전 등록 2f37268 · scripts/props_floor.py)
             import props_floor as _PF
-            L += _PF.digest_lines(a, h, ia, ih, g, week)
+            L += _PF.digest_lines(a, h, ia, ih, gd, week)
         except Exception as _e:
             L.append(f"- 🧱 바닥선 선수 프롭: 계산 실패({type(_e).__name__})")
         L.append(_inactives_line(wd, g, a, h))    # 🏥 ESPN 공식 비활성 명단 — 2026-10-15 Paul 「여기서 수집」
@@ -2073,12 +2104,12 @@ def ph_digest(week, force=False):
         _sec_start = max((i for i, _l in enumerate(L) if _l.startswith("## ")), default=0)
         L += SC.conclusion_line(a, h, L[_sec_start:], inj, m, g)   # 📌 결론 재료(자동) — 2026-10-14 Paul 「MLB 처럼」
         L += CB.h2h_block(a, h) + CB.team_compare_block(a, h, rt) + CB.kicker_block(a, h, g) + CB.referee_block(g)
-        L += _balance_table(a, h, g, RS, inj, P26, PRO)
-        L += _real_stats_block(a, h, RS, inj, g, m)
+        L += _balance_table(a, h, gd, RS, inj, P26, PRO)
+        L += _real_stats_block(a, h, RS, inj, gd, m)
         L += _matchup_table(a, h, PRO, P26, inj)
         for o_, d_, x in ((a, h, ia), (h, a, ih)):
             L.append(_pass_matchup_lines(o_, d_, x.get("expected_qb"), P26, P25, FTN))
-        hist = [x for x in rd(os.path.join(wd, "line_history.csv")) if x["game"] == f"{a}@{h}"]
+        hist = [x for x in rd(os.path.join(wd, "line_history.csv")) if x["game"] == f"{a}@{h}" and (x.get("spread_home") or x.get("total"))]   # 값 없는 판(킥오프 뒤) 제외
         if len(hist) >= 2 and (hist[0]["spread_home"] != hist[-1]["spread_home"] or hist[0]["total"] != hist[-1]["total"]):
             L.append(f'- 라인 이동: 스프레드(홈) {hist[0]["spread_home"]} → {hist[-1]["spread_home"]} · 총점 {hist[0]["total"]} → {hist[-1]["total"]} ({hist[0]["pulled_at"]} → {hist[-1]["pulled_at"]}) — 정보(뉴스 반영), 방향 근거 아님')
         wx = f'{g["weather"]} {g["temp_f"]}°F' if g["weather"] else (f'{g["temp_f"]}°F(날씨 문구 없음)' if g.get("temp_f") else "예보 없음")
