@@ -84,3 +84,27 @@ def test_extract_last_pre_kickoff_snapshot(tmp_path):
     os.remove(tmp_path / "DIGEST-1224-1617.md")
     assert PB.extract(str(tmp_path), G)[1] == "DIGEST.md"                              # 킥오프 전 판에 줄이 없으면 DIGEST.md
     assert PB.extract(str(tmp_path / "none"), G) == ([], "")
+
+
+def test_market_line_row(monkeypatch):
+    """e11597d 「↳ 시장 라인」 줄 — 머리 괄호 안의 「: 」(과거 검정(…): …)에 속지 않고 마지막 「): 」 에서 자른다 · 모양이 다른 칸은 글 그대로."""
+    g = {"away": "HOU", "home": "LA", "kickoff_utc": "2099-01-03T01:15Z", "kickoff_et": "Fri 01-02 20:15"}
+    monkeypatch.setattr(PFL, "_MEM", {("polyus", PFL.polyus_slug(g)): [("pass_att", "C.J. Stroud", 40, 0.20, 0.22), ("pass_att", "C.J. Stroud", 32, 0.57, 0.58), ("pass_att", "C.J. Stroud", 36, 0.37, 0.38)],
+                                      ("kalshi", "pass_att"): [("C.J. Stroud", 29, 0.67, 0.72)], ("kalshi", "rec"): [("Amon-Ra St. Brown", 2, 0, 0.9)]})
+    rows = [{"name": "C.J. Stroud", "item": "pass_att", "line": 20, "vals": [27, 31, 34, 34, 28, 35, 38, 27, 42, 39, 50, 45]},
+            {"name": "Amon-Ra St. Brown", "item": "rec", "line": 2, "vals": [3] * 12}]
+    ml = PFL.market_line(g, rows).strip()
+    assert ml.startswith(PB._MKT) and "): " in PFL.MARKET_HIST + "): "
+    d = PB.parse(LS + [ml])
+    assert [t for t, _ in d["tiers"]] == ["확실"]                                             # 시장 라인 줄은 단(tier)으로 안 읽는다
+    assert d["market"]["note"].startswith("값만 · 추천 아님") and d["market"]["note"].endswith(PFL.MARKET_HIST)
+    a, b = d["market"]["rows"]
+    assert a == {"who": "C.J. Stroud", "lab": "패스 시도", "pm": ["32 이상 예 57~58센트(8/12)", "36 이상 예 37~38센트(5/12)"], "kal": ["29 이상 예 67~72센트(9/12)"]}
+    assert b == {"who": "Amon-Ra St. Brown", "lab": "리셉션", "pm": [], "kal": ["2 이상 예 90센트(12/12)"]}
+    h = PB.block(LS + [ml], "DIGEST-1225-0703.md", "HOU", "LA", "HOU")
+    assert h.count("<table>") == 2 and "시장 라인" in h and "background" not in h
+    assert '<td data-l="Polymarket US"><div><b>32 이상</b> · 예 57~58센트 <span class="muted">· 12경기 8/12</span></div><div><b>36 이상</b>' in h
+    assert '<td data-l="Polymarket US">—</td><td data-l="Kalshi"><div><b>2 이상</b> · 예 90센트 <span class="muted">· 12경기 12/12</span></div></td>' in h
+    odd = PB.parse(LS + ["↳ 시장 라인(값만): 모양이 다른 칸 | X Y 패스 시도 — 다른 곳 1 이상"])
+    assert odd["market"]["rows"] == ["모양이 다른 칸", "X Y 패스 시도 — 다른 곳 1 이상"]
+    assert PB.block(LS, "x.md", "HOU", "PHI", "HOU").count("<table>") == 1                      # 줄이 없으면 표 하나
