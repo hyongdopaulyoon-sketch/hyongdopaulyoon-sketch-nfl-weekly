@@ -1695,6 +1695,8 @@ def main():
     # 끝난 경기 결과 칩 라인(10/29 Paul 「A」 · NBA 32c84da): DK 마감(closing.csv · 화요일 채점 뒤) → 없으면 시장 예측 행(킥오프 때 동결 = 킥오프 전 마지막 수집 판)
     _cp = os.path.join(wd, "closing.csv")
     close_ln = {r["game"]: (P.fnum(r.get("spread_home")), P.fnum(r.get("total")), "DK 마감") for r in (N.rd(_cp) if os.path.exists(_cp) else [])}
+    # 12/24: 경기가 끝나면 ESPN 이 배당을 빼서 games.csv ml_away·ml_home 이 빈다 → 전체 표 「ML 페이버릿」 칸은 DK 마감 값으로(수정 세션 9098c43 제보)
+    close_ml = {r["game"]: (r.get("ml_away"), r.get("ml_home")) for r in (N.rd(_cp) if os.path.exists(_cp) else []) if r.get("ml_away") and r.get("ml_home")}
     psum = PR.summary(PR.all_rows())
     wsum = PR.summary(wk_pred_rows)
     # 스프레드 픽 칸(11/15 Paul 「보드에도 스프레드 픽 칸 넣어줘 둘 다」 · 사전 등록 SP · 11주차부터) — 표 칸 + 카드 줄
@@ -1933,10 +1935,13 @@ def main():
         div = '<span class="chip">디비전</span>' if g.get("div_game") == "1" else ""
         neu = '<span class="chip">중립 구장</span>' if g.get("neutral") == "1" else ""
         # ── 주차 전체 비교표 한 줄(MLB 서열표처럼 — 머리 누르면 정렬, 줄 누르면 발행문 펼침 · 10/11 Paul · 10/16 ML 전용)
-        ml_txt, ml_s = "—", ""
-        mh0, ma0 = P.fnum(g.get("ml_home")), P.fnum(g.get("ml_away"))
+        ml_txt, ml_s, ml_tt = "—", "", ""
+        ml_h, ml_a = g.get("ml_home"), g.get("ml_away")
+        if (P.fnum(ml_h) is None or P.fnum(ml_a) is None) and gk in close_ml:
+            (ml_a, ml_h), ml_tt = close_ml[gk], ' title="DK 마감 값(경기가 끝나면 ESPN 이 배당을 빼서 마감 값을 적음)"'
+        mh0, ma0 = P.fnum(ml_h), P.fnum(ml_a)
         if mh0 is not None and ma0 is not None:
-            fav0 = (H, g["ml_home"], mh0) if mh0 < ma0 else (A, g["ml_away"], ma0)
+            fav0 = (H, ml_h, mh0) if mh0 < ma0 else (A, ml_a, ma0)
             ml_txt, ml_s = f"{fav0[0]} {fav0[1]}", f"{-fav0[2]:g}"
         if fin:   # 10/28 NBA 32c84da — 최종 점수에 팀 약칭(「종료 BUF 24 – 17 MIA」)
             res_txt, res_s = (f'<span class="state">종료</span> <b class="num">{esc(A)} {esc(str(lv.get("sa")))} – {esc(str(lv.get("sh")))} {esc(H)}</b> '
@@ -1973,7 +1978,7 @@ def main():
                       f'<td data-s="{pp if pp is not None else ""}">{('<b class="pkw">' + esc(nick(m_["pick"])) + "</b> " + pct(pp)) if m_ else "—"}</td>'
                       f'<td class="star" data-s="{PR.stars(pp) if m_ else ""}">{PR.star_str(pp) if m_ else ""}</td>'
                       f'<td data-s="{bp_ if bp_ is not None else ""}">{pub_cell}</td>' + so_cell +
-                      f'<td data-s="{ml_s}">{esc(ml_txt)}</td>' + spr_cell +
+                      f'<td data-s="{ml_s}"{ml_tt}>{esc(ml_txt)}</td>' + spr_cell +
                       f'<td>{esc(vw0) or "—"}</td>'
                       + ((f'<td data-s="{esc(sp["side"])}">{esc(sp["side"])} {hit(sp_res)}</td>' if sp else '<td data-s=""><span class="muted">없음</span></td>') if show_sp else "")
                       + f'<td data-s="{res_s}">{res_txt}</td></tr>'))
