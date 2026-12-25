@@ -1,7 +1,7 @@
 season,week,game,team,pid,name,pos,item,tier,line,recorded_at,actual,hit
-2026,16,HOU@PHI,HOU,00-0039163,C.J. Stroud,QB,pass_att,sure,20,2026-12-25T01:05Z,,
-2026,16,HOU@PHI,HOU,00-0039163,C.J. Stroud,QB,pass_cmp,sure,12,2026-12-25T01:05Z,,
-2026,16,HOU@PHI,HOU,00-0040583,Woody Marks,RB,rush_att,sure,3,2026-12-25T01:05Z,,
+2026,16,HOU@PHI,HOU,00-0039163,C.J. Stroud,QB,pass_att,sure,20,2026-12-25T01:05Z,28,1
+2026,16,HOU@PHI,HOU,00-0039163,C.J. Stroud,QB,pass_cmp,sure,12,2026-12-25T01:05Z,16,1
+2026,16,HOU@PHI,HOU,00-0040583,Woody Marks,RB,rush_att,sure,3,2026-12-25T01:05Z,17,1
 2026,16,NE@NYJ,NYJ,00-0030565,Geno Smith,QB,pass_yds,sure,89,2026-12-25T15:05Z,,
 2026,16,NE@NYJ,NYJ,00-0030565,Geno Smith,QB,pass_att,sure,11,2026-12-25T15:05Z,,
 2026,16,NE@NYJ,NYJ,00-0038120,Breece Hall,RB,rush_att,sure,8,2026-12-25T15:05Z,,
