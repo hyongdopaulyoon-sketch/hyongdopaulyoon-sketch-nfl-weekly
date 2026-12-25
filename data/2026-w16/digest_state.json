@@ -99,7 +99,7 @@
 "BUF@DEN": {
 "spread_home": "3.0",
 "total": "52.5",
-"ml": "-177/+149",
+"ml": "-182/+153",
 "qb": {
 "BUF": "Josh Allen",
 "DEN": "Bo Nix"
@@ -279,7 +279,7 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "44.5",
-"ml": "+233/-284",
+"ml": "+233/-285",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -299,7 +299,7 @@
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-149/+126",
+"ml": "-150/+126",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
@@ -313,5 +313,5 @@
 ]
 }
 },
-"_stamp": "12-24 16:45"
+"_stamp": "12-24 17:01"
 }
