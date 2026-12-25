@@ -381,3 +381,13 @@ def test_props_floor_lines():
     assert P.ALLOW["band"] == () and set(P.ALLOW["sure"]) == {"pass_yds", "pass_cmp", "pass_att", "rush_att", "rec"}
     assert P.pick_team({"home": "PHI", "away": "HOU", "ml_home": "237", "ml_away": "-291"}) == "HOU"
     assert P.pick_team({"home": "PHI", "away": "HOU", "ml_home": "", "ml_away": ""}) is None
+
+
+def test_status_official_active_overrides_questionable():
+    """2026-12-24 보드 제보(HOU@PHI 15:53판 Jalen Carter): 공식 비활성 발표에서 Active 로 확정된 Questionable 선수는 표 상태 칸이 「Q」 가 아니라 「Active(주중 Q)」."""
+    row = {"team": "PHI", "questionable": "Jalen Carter(DT · 스냅 56%) · Kelee Ringo(CB)", "doubtful": "", "out": "Quinyon Mitchell(CB)"}
+    assert N._status_of("J.Carter", row) == "Q"
+    row["_active_official"] = {N._norm_name("Jalen Carter")}
+    assert N._status_of("J.Carter", row) == "Active(주중 Q)"
+    assert N._status_of("K.Ringo", row) == "Q"                 # 명단에 없는 선수는 그대로
+    assert N._status_of("Q.Mitchell", row) == "Out"            # Out 은 건드리지 않는다

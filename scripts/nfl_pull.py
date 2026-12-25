@@ -972,8 +972,28 @@ def _status_of(short, inj_row):
             continue   # 2026-11-15(보드 제보 · CIN Dexter Lawrence 「연습 DNP」): 최종 지정이 나온 뒤엔 주중 연습 기록만 있고 지정이 없는 선수 = 출전 — 상태 칸에 연습 꼬리표를 남기지 않는다
         for full in [x.split("(")[0].strip() for x in str(inj_row.get(key) or "").split(" · ") if x.strip()]:
             if full and _same_person(short, full):
+                if key in ("questionable", "doubtful") and _is_official_active(full, inj_row):
+                    return f"Active(주중 {lab})"   # 2026-12-24(보드 제보 · HOU@PHI 15:53판 Jalen Carter): 공식 비활성 발표에서 Active 로 확정된 선수가 표 상태 칸에 Q 로 남던 것
                 return lab
     return ""
+
+
+def _is_official_active(full, inj_row):
+    """inj_row["_active_official"](ph_digest 가 inactives.csv 의 official=1 · Active 행으로 채움) 에 그 선수가 있나 — 이름 정규화 뒤 일치 또는 성 + 첫 글자 유일 일치."""
+    names = inj_row.get("_active_official") or ()
+    if not names:
+        return False
+    nk = _norm_name(full)
+    return nk in names or (len(nk.split()) >= 2 and sum(1 for k in names if len(k.split()) >= 2 and k.split()[-1] == nk.split()[-1] and k[0] == nk[0]) == 1)
+
+
+def _attach_official_active(wd, inj):
+    """injuries 행(팀별 dict)에 공식 비활성 발표 뒤 Active 인 선수 이름 집합을 붙인다(표시 전용 — injuries.csv·결장 수·모델·각도 입력은 안 바꾼다).
+    행 dict 에 붙이는 이유: nfl_pull 이 __main__ 으로 돌 때 stat_compare 가 부르는 N._status_of 는 다른 모듈 사본이라 전역 변수가 안 보인다."""
+    for r in rd(os.path.join(wd, "inactives.csv")):
+        if r.get("status") == "Active" and str(r.get("official") or "") == "1" and r.get("team") in inj:
+            inj[r["team"]].setdefault("_active_official", set()).add(_norm_name(r.get("player")))
+    return inj
 
 
 def _matchup_table(a, h, PRO, P26, inj):
@@ -1003,8 +1023,8 @@ def _matchup_table(a, h, PRO, P26, inj):
 
     def players(t):
         x, ir = PRO[t], inj.get(t, {})
-        parts = [f'{n} 타깃 {sh * 100:.0f}%·EPA/타깃 {e:+.2f}' + (f' ⚠️{_status_of(n, ir)}' if _status_of(n, ir) else "") for n, c, e, sh in x["rec"]]
-        parts += [f'{n} 캐리 {sh * 100:.0f}%·EPA/캐리 {e:+.2f}' + (f' ⚠️{_status_of(n, ir)}' if _status_of(n, ir) else "") for n, c, e, sh in x["rus"]]
+        parts = [f'{n} 타깃 {sh * 100:.0f}%·EPA/타깃 {e:+.2f}' + (f' ⚠️{_status_of(n, ir)}' if _status_of(n, ir) and not _status_of(n, ir).startswith("Active") else "") for n, c, e, sh in x["rec"]]
+        parts += [f'{n} 캐리 {sh * 100:.0f}%·EPA/캐리 {e:+.2f}' + (f' ⚠️{_status_of(n, ir)}' if _status_of(n, ir) and not _status_of(n, ir).startswith("Active") else "") for n, c, e, sh in x["rus"]]
         if x.get("gone"):
             parts.append("이적 제외: " + " · ".join(f"{n}→{to}" for n, to in x["gone"]))
         return " · ".join(parts) or "—"
@@ -1829,7 +1849,7 @@ def ph_digest(week, force=False):
     wd = week_dir(week)
     games = rd(os.path.join(wd, "games.csv"))
     model = {r["game_id"]: r for r in rd(os.path.join(wd, "model.csv"))}
-    inj = {r["team"]: r for r in rd(os.path.join(wd, "injuries.csv"))}
+    inj = _attach_official_active(wd, {r["team"]: r for r in rd(os.path.join(wd, "injuries.csv"))})
     rt = {r["team"]: r for r in rd(os.path.join(DATA, "ratings.csv"))}
     P26, P25, FTN = _press_by_team(SEASON), _press_by_team(SEASON - 1), _ftn_by_team()
     PRO = _team_profile()
