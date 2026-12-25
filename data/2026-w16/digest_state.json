@@ -106,7 +106,7 @@
 "BUF@DEN": {
 "spread_home": "3.0",
 "total": "53.5",
-"ml": "-168/+142",
+"ml": "-167/+141",
 "qb": {
 "BUF": "Josh Allen",
 "DEN": "Bo Nix"
@@ -144,7 +144,7 @@
 "TB@ATL": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-153/+130",
+"ml": "-153/+129",
 "qb": {
 "TB": "Baker Mayfield",
 "ATL": "Daniel Jones"
@@ -198,7 +198,10 @@
 "LV": "Fernando Mendoza"
 },
 "out": {
-"TEN": [],
+"TEN": [
+"Carnell Tate",
+"John Franklin-Myers"
+],
 "LV": []
 }
 },
@@ -329,5 +332,5 @@
 ]
 }
 },
-"_stamp": "12-25 12:08"
+"_stamp": "12-25 12:34"
 }
