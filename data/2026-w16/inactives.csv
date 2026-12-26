@@ -24,7 +24,7 @@ CIN@IND,CIN,Jalen Davis,CB,Active,,,2026-12-21T17:10,1,0,
 CIN@IND,CIN,Mike Gesicki,TE,Active,,,2026-12-21T04:30,1,0,33
 CIN@IND,CIN,Tee Higgins,WR,Active,,,2026-12-20T23:56,1,1,75
 CIN@IND,CIN,Ja'Marr Chase,WR,Active,,,2026-12-20T23:51,1,1,89
-CIN@IND,IND,Tanor Bortolini,C,Questionable,Ankle,,2026-12-26T22:43,1,1,100
+CIN@IND,IND,Tanor Bortolini,C,Active,,,2026-12-26T23:20,1,1,100
 CIN@IND,IND,Shane Buechele,QB,Out,Coach's Decision,,2026-12-26T20:04,1,0,
 CIN@IND,IND,Justin Walley,CB,Out,Concussion,Concussion,2026-12-26T20:04,1,1,74
 CIN@IND,IND,C.J. Ravenell,DE,Out,Coach's Decision,,2026-12-26T20:04,1,0,
@@ -579,13 +579,13 @@ CLE@BAL,CLE,Denzel Boston,WR,Active,,,2026-12-21T05:38,0,0,51
 CLE@BAL,CLE,Shedeur Sanders,QB,Active,,,2026-12-21T01:31,0,1,100
 CLE@BAL,CLE,Carson Schwesinger,LB,Out,IR · Lower Leg,Surgery,2026-12-08T19:54,0,1,72
 CLE@BAL,CLE,Deshaun Watson,QB,Out,IR · Knee - ACL,Surgery,2026-12-06T15:21,0,0,
-CLE@BAL,BAL,Mike Green,LB,Out,IR · Foot,Not Specified,2026-12-26T21:18,0,1,60
+CLE@BAL,BAL,Nate Wiggins,CB,Out,Concussion,Concussion,2026-12-26T23:14,0,1,78
 CLE@BAL,BAL,Jaylinn Hawkins,S,Out,Back,,2026-12-26T19:25,0,1,75
+CLE@BAL,BAL,Mike Green,LB,Out,IR · Foot,Not Specified,2026-12-26T21:18,0,1,60
 CLE@BAL,BAL,Roger Rosengarten,OT,Active,,,2026-12-26T04:04,0,1,100
 CLE@BAL,BAL,Marlon Humphrey,CB,Questionable,Concussion,Not Specified,2026-12-25T20:04,0,1,67
 CLE@BAL,BAL,Kyle Hamilton,S,Questionable,Groin,Not Specified,2026-12-25T20:00,0,1,99
 CLE@BAL,BAL,Josh Cuevas,TE,Active,,,2026-12-25T19:57,0,0,23
-CLE@BAL,BAL,Nate Wiggins,CB,Out,Concussion,Concussion,2026-12-25T19:54,0,1,78
 CLE@BAL,BAL,Ethan Burke,LB,Active,,,2026-12-24T20:58,0,0,40
 CLE@BAL,BAL,Calais Campbell,DE,Active,,,2026-12-24T20:58,0,0,47
 CLE@BAL,BAL,Ja'Kobi Lane,WR,Active,,,2026-12-24T15:32,0,1,61
@@ -604,6 +604,7 @@ CLE@BAL,BAL,John Jenkins,DT,Active,,,2026-12-21T17:03,0,0,16
 CLE@BAL,BAL,Adam Randall,RB,Active,,,2026-12-21T17:03,0,0,
 CLE@BAL,BAL,Rayshawn Jenkins,S,Active,,,2026-12-21T17:03,0,0,27
 CLE@BAL,BAL,Elijah Sarratt,WR,Active,,,2026-12-21T15:55,0,0,20
+TEN@LV,TEN,Tyren Montgomery,WR,Active,,,2026-12-26T23:25,0,0,
 TEN@LV,TEN,Truman Jones,DE,Out,Hamstring,Not Specified,2026-12-26T04:08,0,0,2
 TEN@LV,TEN,John Franklin-Myers,DE,Out,Concussion,Concussion,2026-12-25T20:07,0,0,43
 TEN@LV,TEN,Xavier Restrepo,WR,Active,,,2026-12-25T20:38,0,1,68
@@ -628,7 +629,6 @@ TEN@LV,TEN,Tommy Townsend,P,Out,IR · Achilles,Not Specified,2026-12-20T02:21,0,
 TEN@LV,TEN,James Williams Sr.,LB,Out,IR · Hamstring,Not Specified,2026-12-20T02:17,0,0,
 TEN@LV,TEN,K.J. Osborn,WR,Active,,,2026-12-20T00:20,0,0,4
 TEN@LV,TEN,Dan Moore Jr.,OT,Active,,,2026-12-19T02:24,0,1,100
-TEN@LV,TEN,Joshua Williams,CB,Active,,,2026-12-18T20:13,0,1,99
 TEN@LV,LV,Jeremy Chinn,S,Out,Back,Not Specified,2026-12-25T23:41,0,1,85
 TEN@LV,LV,Maxx Crosby,DE,Questionable,Shoulder,Not Specified,2026-12-26T01:20,0,1,86
 TEN@LV,LV,Folorunso Fatukasi,DT,Active,,,2026-12-26T00:41,0,0,45
