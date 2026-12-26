@@ -2,7 +2,7 @@
 "CIN@IND": {
 "spread_home": "8.5",
 "total": "53.5",
-"ml": "-426/+334",
+"ml": "-428/+335",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -82,7 +82,7 @@
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "42.5",
-"ml": "+268/-332",
+"ml": "+267/-332",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -121,29 +121,6 @@
 "DEN": [
 "Alex Singleton",
 "Jonathon Cooper"
-]
-}
-},
-"SF@KC": {
-"spread_home": "3.0",
-"total": "47.5",
-"ml": "-163/+137",
-"qb": {
-"SF": "Brock Purdy",
-"KC": "Patrick Mahomes"
-},
-"out": {
-"SF": [
-"C.J. West",
-"Deebo Samuel Sr.",
-"Deommodore Lenoir",
-"Dominick Puni",
-"Malik Mustapha",
-"Mike Evans"
-],
-"KC": [
-"Felix Anudike-Uzomah",
-"Omarr Norman-Lott"
 ]
 }
 },
@@ -214,13 +191,39 @@
 "John Franklin-Myers",
 "Truman Jones"
 ],
-"LV": []
+"LV": [
+"Jeremy Chinn",
+"Michael Mayer"
+]
+}
+},
+"SF@KC": {
+"spread_home": "2.5",
+"total": "46.5",
+"ml": "-155/+131",
+"qb": {
+"SF": "Brock Purdy",
+"KC": "Patrick Mahomes"
+},
+"out": {
+"SF": [
+"C.J. West",
+"Deebo Samuel Sr.",
+"Deommodore Lenoir",
+"Dominick Puni",
+"Malik Mustapha",
+"Mike Evans"
+],
+"KC": [
+"Felix Anudike-Uzomah",
+"Omarr Norman-Lott"
+]
 }
 },
 "LA@SEA": {
 "spread_home": "-3.5",
 "total": "38.5",
-"ml": "+169/-202",
+"ml": "+168/-201",
 "qb": {
 "LA": "Matthew Stafford",
 "SEA": "Sam Darnold"
@@ -313,7 +316,7 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "44.5",
-"ml": "+222/-271",
+"ml": "+223/-271",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -354,5 +357,5 @@
 ]
 }
 },
-"_stamp": "12-25 15:18"
+"_stamp": "12-25 15:53"
 }
