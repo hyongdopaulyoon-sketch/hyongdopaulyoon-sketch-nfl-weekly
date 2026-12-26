@@ -611,6 +611,7 @@ def test_gen_pub_roster_short_splits_doubtful_and_keeps_no_snap_out():
            " — Doubtful: Darren Waller(TE · ★스냅 60%) — Questionable: Jalen Coker(WR · ★스냅 86%) · ★주전급(스냅 60%+) Out/Doubtful 1명")
     s = G["roster_short"]("CAR", car)
     assert "주전급 결장 0명." in s and "Doubtful Darren Waller(TE · 주전급)." in s and "그 밖 Out(스냅 40%+): Jones(LB)." in s
+    assert "그 밖 Out(스냅 40% 미만): Franks(TE)." in s   # 12/26: 스냅 40% 미만 Out·IR 도 적는다
     assert "Questionable Jalen Coker(WR · 주전급)." in s
     tb = ("예상 QB Baker Mayfield(시즌 주전 B.Mayfield) · Out 3 / Doubtful 0 / Questionable 0 — Out: Vita Vea(DL · ★스냅 71% · IR) · Antoine Winfield Jr.(S)"
           " · Bucky Irving(RB · ★스냅 77%) · ★주전급(스냅 60%+) Out/Doubtful 2명")
@@ -637,3 +638,22 @@ def test_repub_check_miss_stage():
     assert v["miss"] == (4, 1) and v["miss_final"] == (False, True)
     v = RC.digest_values(row("IR·명단 결장(이번 주 보고 전) 1명", "Out/Doubtful 0명"))
     assert v["miss"] == (1, 0) and v["miss_final"] == (False, True)
+
+
+def test_repub_check_miss_names_not_counts(tmp_path):
+    # 2026-12-26: 같은 ★ 명단인데 표의 수만 다른 판(세는 방식 수정 전후 · CLE@BAL 3 → 4)은 「필요」 가 아니다 — 이름이 바뀌면 필요
+    import repub_check as RC
+    def sec(n, names):
+        out = " · ".join(f"{x}(LB · ★스냅 70%)" for x in names)
+        return ("## CLE@BAL  x\n- 🔮 **예측**: 이길 팀 **BAL 59% ★★**\n- 📏 스프레드 픽: **BAL -3** — x\n"
+                f"| 주전 결장(스냅 60%+) | ★주전 Out/Doubtful 0명 | ★주전 Out/Doubtful {n}명 | 0 |\n"
+                "- 부상·QB CLE: 예상 QB S Sanders(시즌 주전 D.Watson) · Out 0 / Doubtful 0 / Questionable 0\n"
+                f"- 부상·QB BAL: 예상 QB J Brissett(시즌 주전 J.Brissett) · Out {len(names)} / Doubtful 0 / Questionable 0 — Out: {out} · ★주전급(스냅 60%+) Out/Doubtful {n}명\n")
+    wd = str(tmp_path)
+    open(os.path.join(wd, "DIGEST-1226-0912.md"), "w", encoding="utf-8").write(sec(3, ["A Green", "B Bateman", "C Wiggins", "D Hend"]))
+    open(os.path.join(wd, "발행-1226-0920-x.md"), "w", encoding="utf-8").write(
+        "🏈 CLE@BAL · 킥오프 일 10:00 PT · 판 09:12\n- 예측: 승자 BAL 59% ★★\n- 판단: 패스\n- 스프레드 픽: BAL -3 — x\n")
+    need, why, pub = RC.verdict(wd, "CLE@BAL", RC.digest_values(sec(4, ["A Green", "B Bateman", "C Wiggins", "D Hend"])))
+    assert pub and not need, why
+    need, why, pub = RC.verdict(wd, "CLE@BAL", RC.digest_values(sec(4, ["A Green", "B Bateman", "C Wiggins", "E New"])))
+    assert need and "새로 E New" in " ".join(why) and "빠짐 D Hend" in " ".join(why)

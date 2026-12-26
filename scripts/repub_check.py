@@ -54,6 +54,17 @@ def digest_values(sec):
     qb = re.findall(r"(?m)^- 부상·QB ([A-Z]{2,3}): 예상 QB ([^(·\n]+)", sec)
     if len(qb) == 2:
         out["qb"] = (qb[0][1].strip(), qb[1][1].strip())
+    # ★주전 Out/Doubtful 이름(부상·QB 줄의 Out: · Doubtful: 토막에서 「★스냅」 이 붙은 선수) — 수 대신 이름으로 비교한다(세는 방식이 바뀌어도 같은 명단이면 같음)
+    nm = []
+    for line in re.findall(r"(?m)^- 부상·QB [A-Z]{2,3}: [^\n]*", sec):
+        s_ = set()
+        for seg in line.split(" — "):
+            if seg.startswith(("Out: ", "Doubtful: ")):
+                for it in re.split(r"(?<=\))\s*·\s*", seg.split(": ", 1)[1]):
+                    if "★스냅" in it:
+                        s_.add(it.split("(")[0].strip())
+        nm.append(s_)
+    out["miss_names"] = tuple(nm) if len(nm) == 2 else None
     return out
 
 
@@ -127,11 +138,21 @@ def verdict(wd, game, cur):
             # 2026-12-26 수집 세션 값 보고(NYG@DET · JAX@DAL): 단계가 다른 값을 맞대던 것 — 지금 최종 지정(Out/Doubtful)이 나온 팀만 비교한다.
             # 연습 불참·보고 전 단계의 수는 확정이 아니라 재발행 사유가 아니다(최종 지정이 나오는 판에서 판정). 직전 발행이 지정 전이었으면 사유에 그렇게 적는다.
             cf = cur.get("miss_final") or (True, True); tf = then.get("miss_final") or (True, True)
-            ch = [i for i in (0, 1) if cf[i] and cur["miss"][i] != then["miss"][i]]
+            # 2026-12-26 보드 세션 값 보고(CLE@BAL — 세는 방식 수정 e9d32e3 뒤 같은 명단이 「3 → 4」 로 헛 「필요」): 두 판 모두 ★ 이름을 읽었으면 이름으로 비교, 못 읽었으면 수로.
+            cn, tn = cur.get("miss_names"), then.get("miss_names")
+            diff = lambda i: (cn[i] != tn[i]) if (cn and tn and (cn[i] or tn[i])) else (cur["miss"][i] != then["miss"][i])   # 이름을 하나도 못 읽은 팀은 수로
+            ch = [i for i in (0, 1) if cf[i] and diff(i)]
             if ch:
                 a, h = game.split("@")
                 tail = " (최종 지정 발표 — 직전 발행은 지정 전 값)" if any(not tf[i] for i in ch) else ""
-                why.append(f'주전 결장 수 {a} {then["miss"][0]} / {h} {then["miss"][1]} → {a} {cur["miss"][0]} / {h} {cur["miss"][1]}{tail}')
+                det = ""
+                if cn and tn and any(cn[i] or tn[i] for i in ch):
+                    bits = []
+                    for i in ch:
+                        add, rem = sorted(cn[i] - tn[i]), sorted(tn[i] - cn[i])
+                        bits.append((a, h)[i] + (" 새로 " + "·".join(add) if add else "") + (" 빠짐 " + "·".join(rem) if rem else ""))
+                    det = " — " + " / ".join(bits)
+                why.append(f'주전 결장 수 {a} {then["miss"][0]} / {h} {then["miss"][1]} → {a} {cur["miss"][0]} / {h} {cur["miss"][1]}{det}{tail}')
         if cur["qb"] and then["qb"] and cur["qb"] != then["qb"]:
             for t, o, n in zip(game.split("@"), then["qb"], cur["qb"]):
                 if o != n:

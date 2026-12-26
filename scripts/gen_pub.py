@@ -206,6 +206,7 @@ def roster_short(t, txt, hosp=''):
     stars = [f'{sur(n)}({p})' for n, p, s_, sn in od if s_]
     other = [f'{sur(n)}({p})' for n, p, s_, sn in od if not s_ and sn is not None and sn >= 40]
     nosnap = [f'{sur(n)}({p})' for n, p, s_, sn in od if not s_ and sn is None]   # 스냅 표시 없는 Out = 최근 3경기 출전 없음(장기 결장 등)
+    low = [f'{sur(n)}({p})' for n, p, s_, sn in od if not s_ and sn is not None and sn < 40]   # 2026-12-26 발행 세션 값 보고: 스냅 40% 미만 Out·IR 도 빠뜨리지 않는다(손 ROSTER 줄로 채우던 것)
     pre = '최종 지정 미발표' in txt
     nor = '부상 보고 아직 없음' in txt
     if pre or nor:
@@ -224,6 +225,8 @@ def roster_short(t, txt, hosp=''):
         s += f' 주전급 결장 {len(stars)}명' + (' — ' + ' · '.join(stars) if stars else '') + '.'
         if other:
             s += f' 그 밖 Out(스냅 40%+): {" · ".join(other)}.'
+        if low:
+            s += f' 그 밖 Out(스냅 40% 미만): {" · ".join(low)}.'
         if nosnap:
             s += f' 그 밖 Out(최근 3경기 출전 없음): {" · ".join(nosnap)}.'
     em = re.search(r'ESPN 명단에만 Out \d+: (.*?)\(주간', txt)
