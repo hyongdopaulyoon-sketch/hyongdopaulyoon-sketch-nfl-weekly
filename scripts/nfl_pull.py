@@ -1590,6 +1590,56 @@ def _main_qb_out_flag(inj, rows):
     return n
 
 
+_POS_GROUP = {"QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE", "K": "K", "PK": "K", "P": "P", "LS": "LS",
+              "T": "OL", "OT": "OL", "LT": "OL", "RT": "OL", "G": "OL", "OG": "OL", "LG": "OL", "RG": "OL", "C": "OL", "OL": "OL",
+              "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL", "EDGE": "DL",
+              "LB": "LB", "OLB": "LB", "ILB": "LB", "MLB": "LB",
+              "CB": "DB", "S": "DB", "SS": "DB", "FS": "DB", "DB": "DB", "SAF": "DB"}
+
+
+def _espn_name_map(cells, epos):
+    """2026-12-25(수집 제보 · 16주차 SEA 「Irvin Charles」 주간 Questionable 과 ESPN 공식 비활성 「Irv Charles」 가 다른 사람으로 읽혀 Q 에 남고
+    「ESPN 명단에만 Out」 에 또 나옴): 주간 보고 칸(「이름(포지션 · …)」)의 이름 → ESPN 명단 이름(정규화) 대응표.
+    ① 정규화 이름이 같으면 그대로 ② 남은 것끼리는 성 + 이름 첫 글자가 같고, 두 쪽 포지션이 다 있으면 같은 포지션 묶음(애칭 Julius/JuJu 허용),
+    한쪽이라도 없으면 이름이 앞 글자 포함 관계(Irv/Irvin · Cam/Cameron)일 때만. 한 명에 한 명만(둘이 겹치면 맞추지 않는다).
+    epos = {ESPN 정규화 이름: 포지션}."""
+    al, left = {}, []
+    for y in cells:
+        nm = y.split("(")[0].strip()
+        k = _norm_name(nm)
+        if not k or k in al:
+            continue
+        if k in epos:
+            al[k] = k
+        else:
+            mp = re.search(r"\(([A-Za-z]+)", y)
+            left.append((k, mp.group(1).upper() if mp else ""))
+    free = [e for e in epos if e not in set(al.values())]
+    cand = {}
+    for k, pos in left:
+        kt = k.split()
+        if len(kt) < 2:
+            continue
+        hit = []
+        for e in free:
+            et = e.split()
+            if len(et) < 2 or et[-1] != kt[-1] or et[0][:1] != kt[0][:1]:
+                continue
+            g1, g2 = _POS_GROUP.get(pos), _POS_GROUP.get(str(epos.get(e) or "").upper())
+            if g1 and g2:
+                if g1 != g2:
+                    continue
+            elif not (et[0].startswith(kt[0]) or kt[0].startswith(et[0])):
+                continue
+            hit.append(e)
+        if len(hit) == 1:
+            cand[k] = hit[0]
+    for k, e in cand.items():
+        if list(cand.values()).count(e) == 1:
+            al[k] = e
+    return al
+
+
 def _overlay_official_out(wd):
     """2026-11-15(NFL 보드 제보 · KC Walker 주간 Questionable → 08:21 PT 공식 비활성 Out 인데 부상·QB 줄·선수 표는 Q): 주간 보고 Questionable/Doubtful
     선수가 ESPN 공식 비활성(official=1 · Out)이면 injuries.csv 의 그 열에서 out 열로 옮긴다(「당일 비활성」 꼬리) — 부상·QB 줄·선수 표 상태·🆕 Out 추가·
@@ -1605,9 +1655,11 @@ def _overlay_official_out(wd):
             print(f"  injuries: 최종 지정 미발표 {_nf}팀을 ESPN 지정으로 채움(nflverse 갱신 전)")
     except Exception as e:
         print(f"  ESPN 최종 지정 채우기 실패({type(e).__name__}: {e})")
-    offs = defaultdict(set); _irn = set(); _espn = set()
+    offs = defaultdict(set); _irn = set(); _espn = set(); _epos = defaultdict(dict)
     for r in rd(os.path.join(wd, "inactives.csv")):
         _ir = str(r.get("reason") or "").startswith("IR")
+        if r.get("status") == "Out":
+            _epos[r["team"]][_norm_name(r["player"])] = r.get("pos") or ""
         if r.get("status") == "Out":   # 2026-11-16(보드 제보 · LAC McConkey 주간 Q vs ESPN Out): ESPN 이 Out 으로 내린 선수는 당일 명단 발표 전에도 Out(주간 보고보다 새 지정)
             offs[r["team"]].add(_norm_name(r["player"]))
             if _ir:
@@ -1623,15 +1675,17 @@ def _overlay_official_out(wd):
         if not names:
             continue
         out, moved = _split(x.get("out")), []
+        _al = _espn_name_map([y for col in ("out", "doubtful", "questionable") for y in _split(x.get(col))], _epos.get(x["team"]) or {})
         for col in ("questionable", "doubtful"):
             keep = []
             for y in _split(x.get(col)):
-                (moved if _norm_name(y.split("(")[0]) in names else keep).append((col, y) if _norm_name(y.split("(")[0]) in names else y)
+                _hit = _norm_name(y.split("(")[0]) in _al
+                (moved if _hit else keep).append((col, y) if _hit else y)
             x[col] = " · ".join(keep); x["n_" + col] = len(keep)
         if not moved:
             continue
         for col, y in moved:
-            _k = (x["team"], _norm_name(y.split("(")[0]))
+            _k = (x["team"], _al.get(_norm_name(y.split("(")[0]), _norm_name(y.split("(")[0])))
             _tl = "IR" if _k in _irn else ("ESPN Out" if _k in _espn else "당일 비활성")
             out.append((y[:-1] + f" · {_tl})") if y.endswith(")") else y + f"({_tl})")
             if col == "questionable" and "★" in y and not x.get("final_pending"):   # Doubtful ★ 은 이미 세어져 있다
@@ -1660,7 +1714,9 @@ def _overlay_official_out(wd):
     if "espn_only_out" not in hdr:
         hdr.append("espn_only_out")
     for x in inj:
-        have = {_norm_name(y.split("(")[0]) for col in ("out", "doubtful", "questionable") for y in _split(x.get(col))}
+        _cells = [y for col in ("out", "doubtful", "questionable") for y in _split(x.get(col))]
+        _al2 = _espn_name_map(_cells, _epos.get(x["team"]) or {})
+        have = {_al2.get(_norm_name(y.split("(")[0]), _norm_name(y.split("(")[0])) for y in _cells}
         x["espn_only_out"] = " · ".join(nm for nm in eo.get(x["team"], []) if _norm_name(nm) not in have)
     wcsv(p, hdr, [[x.get(k, "") for k in hdr] for x in inj])
     return n

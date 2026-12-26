@@ -556,3 +556,16 @@ def test_espn_final_fill_week_window_starts_after_previous_game(tmp_path):
     assert N._espn_final_fill(wd, xs, [row("Final Q", "Questionable", "2026-12-25T19:44"), row("Monday Q", "Questionable", "2026-12-22T01:30"),
                                        row("In Game Q", "Questionable", "2026-12-20T20:35")]) == 1
     assert xs[0]["questionable"] == "Final Q(OT · ★스냅 84%) · Monday Q(OT · ★스냅 84%)"
+
+
+def test_espn_name_map_matches_nickname_but_not_other_player():
+    """2026-12-25 SEA 「Irvin Charles」(주간 Q) = ESPN 「Irv Charles」(공식 비활성) — 같은 선수로 맞추고, 성만 같은 다른 선수는 안 맞춘다."""
+    epos = {"irv charles": "WR", "juju brents": "CB", "josh allen": "QB", "branson taylor": "G", "tre harris": "WR"}
+    al = N._espn_name_map(["Irvin Charles(WR · 스냅 5%)", "Julius Brents(CB)", "Jonathan Allen(DT · 스냅 60%)", "Logan Taylor(G)", "Tre Harris(WR)"], epos)
+    assert al == {"irvin charles": "irv charles", "julius brents": "juju brents", "tre harris": "tre harris"}
+    # 포지션을 모르면 이름 앞 글자 포함 관계일 때만
+    assert N._espn_name_map(["Irvin Charles"], {"irv charles": ""}) == {"irvin charles": "irv charles"}
+    assert N._espn_name_map(["Julius Brents"], {"juju brents": ""}) == {}
+    # 두 명이 한 ESPN 이름에 겹치면 맞추지 않는다
+    assert N._espn_name_map(["Jalen Carter(DT)", "Jordan Carter(DE)"], {"jc carter": "DL", "j carter": ""}) == {}
+
