@@ -59,6 +59,7 @@
 "BAL": [
 "Devontez Walker",
 "Mike Green",
+"Nate Wiggins",
 "Rashod Bateman",
 "Trey Hendrickson"
 ]
@@ -67,7 +68,7 @@
 "JAX@DAL": {
 "spread_home": "3.5",
 "total": "55.5",
-"ml": "-212/+176",
+"ml": "-211/+176",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -82,15 +83,14 @@
 "DAL": [
 "Camden Brown",
 "LT Overton",
-"TJ Bass",
-"Tyler Goodson"
+"TJ Bass"
 ]
 }
 },
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "41.5",
-"ml": "+266/-330",
+"ml": "+263/-326",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -135,7 +135,7 @@
 "TB@ATL": {
 "spread_home": "3.0",
 "total": "41.5",
-"ml": "-173/+146",
+"ml": "-172/+145",
 "qb": {
 "TB": "Baker Mayfield",
 "ATL": "Daniel Jones"
@@ -188,7 +188,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
-"ml": "+132/-157",
+"ml": "+132/-156",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -196,9 +196,7 @@
 "out": {
 "TEN": [
 "Carnell Tate",
-"James Williams",
 "John Franklin-Myers",
-"Tommy Townsend",
 "Truman Jones"
 ],
 "LV": [
@@ -210,7 +208,7 @@
 "SF@KC": {
 "spread_home": "2.5",
 "total": "46.5",
-"ml": "-157/+132",
+"ml": "-154/+130",
 "qb": {
 "SF": "Brock Purdy",
 "KC": "Patrick Mahomes"
@@ -221,7 +219,6 @@
 "Deebo Samuel Sr.",
 "Deommodore Lenoir",
 "Dominick Puni",
-"Isaac Guerendo",
 "Malik Mustapha",
 "Mike Evans"
 ],
@@ -274,7 +271,7 @@
 "LAC@MIA": {
 "spread_home": "4.5",
 "total": "42.5",
-"ml": "-214/+178",
+"ml": "-208/+173",
 "qb": {
 "LAC": "Justin Herbert",
 "MIA": "Malik Willis"
@@ -292,7 +289,6 @@
 "Jalen Reagor",
 "Jonah Savaiinaea",
 "Rodney McGraw",
-"Trey Moore",
 "Zayne Anderson"
 ]
 }
@@ -331,14 +327,13 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "45.5",
-"ml": "+225/-275",
+"ml": "+234/-286",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
 },
 "out": {
 "ARI": [
-"Andrew Wingard",
 "Hjalte Froholdt",
 "Jayden Williams",
 "Karson Sharar",
@@ -358,7 +353,7 @@
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-152/+128",
+"ml": "-153/+129",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
@@ -366,8 +361,6 @@
 "out": {
 "CAR": [
 "Feleipe Franks",
-"Ikem Ekwonu",
-"Jaycee Horn",
 "Patrick Jones II"
 ],
 "PIT": [
@@ -380,5 +373,5 @@
 ]
 }
 },
-"_stamp": "12-26 10:35"
+"_stamp": "12-26 12:06"
 }

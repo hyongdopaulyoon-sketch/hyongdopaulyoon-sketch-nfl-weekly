@@ -1,11 +1,11 @@
 ﻿game,team,player,pos,status,reason,detail,announced_utc,official,star,snap_pct
+CIN@IND,CIN,Chase Brown,RB,Questionable,Ankle,Sprain,2026-12-26T19:10,0,1,72
 CIN@IND,CIN,Kyle Dugger,S,Out,IR · Ankle,Not Specified,2026-12-26T05:11,0,0,10
 CIN@IND,CIN,Oren Burks,LB,Questionable,Groin,Not Specified,2026-12-26T05:08,0,0,
 CIN@IND,CIN,Kendall Milton,RB,Active,,,2026-12-25T23:37,0,0,
 CIN@IND,CIN,Colbie Young,WR,Questionable,Ribs,Not Specified,2026-12-24T20:31,0,0,39
 CIN@IND,CIN,Boye Mafe,DE,Active,,,2026-12-24T20:28,0,1,77
 CIN@IND,CIN,Joe Burrow,QB,Active,,,2026-12-24T20:22,0,1,94
-CIN@IND,CIN,Chase Brown,RB,Questionable,Ankle,Sprain,2026-12-24T20:15,0,1,72
 CIN@IND,CIN,Samaje Perine,RB,Active,,,2026-12-24T20:11,0,0,32
 CIN@IND,CIN,Jonathan Allen,DT,Questionable,Personal,,2026-12-24T20:07,0,0,60
 CIN@IND,CIN,PJ Jules,S,Active,,,2026-12-23T22:57,0,0,11
@@ -502,6 +502,7 @@ NE@NYJ,NYJ,Braelon Allen,RB,Active,,,2026-12-21T01:01,0,0,59
 NE@NYJ,NYJ,Marcelino McCrary-Ball,LB,Active,,,2026-12-20T19:50,0,0,4
 NE@NYJ,NYJ,Max Mitchell,OT,Active,,,2026-12-20T19:47,0,0,
 NE@NYJ,NYJ,Malik McClain,WR,Active,,,2026-12-16T14:55,0,0,5
+CAR@PIT,CAR,Ikem Ekwonu,OT,Questionable,Knee,Surgery,2026-12-26T18:51,0,0,
 CAR@PIT,CAR,Darren Waller,TE,Doubtful,Knee,Soreness,2026-12-25T23:12,0,1,60
 CAR@PIT,CAR,Patrick Jones II,LB,Out,Ankle,Not Specified,2026-12-25T21:42,0,0,47
 CAR@PIT,CAR,Devin Lloyd,LB,Active,,,2026-12-25T23:00,0,1,65
@@ -511,7 +512,6 @@ CAR@PIT,CAR,Brycen Tremayne,WR,Active,,,2026-12-23T02:41,0,0,27
 CAR@PIT,CAR,Trevor Etienne,RB,Active,,,2026-12-23T02:32,0,0,6
 CAR@PIT,CAR,Mitchell Evans,TE,Active,,,2026-12-22T03:31,0,0,51
 CAR@PIT,CAR,Ryan Fitzgerald,PK,Active,,,2026-12-22T02:57,0,0,
-CAR@PIT,CAR,Ikem Ekwonu,OT,Out,Knee,Surgery,2026-12-22T01:42,0,0,
 CAR@PIT,CAR,Jaycee Horn,CB,Out,IR · Quadriceps,Strain,2026-12-21T20:48,0,0,
 CAR@PIT,CAR,TeRah Edwards,DT,Active,,,2026-12-21T17:05,0,0,
 CAR@PIT,CAR,Sam Hecht,C,Active,,,2026-12-21T17:05,0,0,
@@ -579,13 +579,13 @@ CLE@BAL,CLE,Denzel Boston,WR,Active,,,2026-12-21T05:38,0,0,51
 CLE@BAL,CLE,Shedeur Sanders,QB,Active,,,2026-12-21T01:31,0,1,100
 CLE@BAL,CLE,Carson Schwesinger,LB,Out,IR · Lower Leg,Surgery,2026-12-08T19:54,0,1,72
 CLE@BAL,CLE,Deshaun Watson,QB,Out,IR · Knee - ACL,Surgery,2026-12-06T15:21,0,0,
+CLE@BAL,BAL,Jaylinn Hawkins,S,Out,Back,,2026-12-26T19:25,0,1,75
 CLE@BAL,BAL,Roger Rosengarten,OT,Active,,,2026-12-26T04:04,0,1,100
 CLE@BAL,BAL,Marlon Humphrey,CB,Questionable,Concussion,Not Specified,2026-12-25T20:04,0,1,67
 CLE@BAL,BAL,Kyle Hamilton,S,Questionable,Groin,Not Specified,2026-12-25T20:00,0,1,99
 CLE@BAL,BAL,Josh Cuevas,TE,Active,,,2026-12-25T19:57,0,0,23
-CLE@BAL,BAL,Nate Wiggins,CB,Doubtful,Concussion,Concussion,2026-12-25T19:54,0,1,78
+CLE@BAL,BAL,Nate Wiggins,CB,Out,Concussion,Concussion,2026-12-25T19:54,0,1,78
 CLE@BAL,BAL,Mike Green,LB,Out,Foot,Not Specified,2026-12-25T19:52,0,1,60
-CLE@BAL,BAL,Jaylinn Hawkins,S,Active,,,2026-12-25T19:50,0,1,75
 CLE@BAL,BAL,Ethan Burke,LB,Active,,,2026-12-24T20:58,0,0,40
 CLE@BAL,BAL,Calais Campbell,DE,Active,,,2026-12-24T20:58,0,0,47
 CLE@BAL,BAL,Ja'Kobi Lane,WR,Active,,,2026-12-24T15:32,0,1,61
@@ -732,10 +732,10 @@ JAX@DAL,JAX,Brian Thomas Jr.,WR,Active,,,2026-12-21T03:57,0,0,53
 JAX@DAL,JAX,Parker Washington,WR,Active,,,2026-12-21T01:52,0,1,64
 JAX@DAL,JAX,Daniel Faalele,G,Questionable,Ankle,Not Specified,2026-12-20T20:46,0,1,81
 JAX@DAL,JAX,Dennis Gardeck,LB,Active,,,2026-12-18T20:50,0,0,34
+JAX@DAL,DAL,Camden Brown,WR,Out,IR · Collarbone,Not Specified,2026-12-26T19:13,0,0,16
 JAX@DAL,DAL,Shavon Revel Jr.,CB,Active,,,2026-12-26T05:25,0,0,37
 JAX@DAL,DAL,Cobie Durant,CB,Active,,,2026-12-26T02:28,0,1,79
-JAX@DAL,DAL,Camden Brown,WR,Out,Collarbone,Not Specified,2026-12-26T02:15,0,0,16
-JAX@DAL,DAL,Tyler Goodson,RB,Out,IR · Knee - ACL + MCL,Sprain,2026-12-26T00:32,0,0,
+JAX@DAL,DAL,Tyler Goodson,RB,Questionable,Knee - ACL + MCL,Sprain,2026-12-26T00:32,0,0,
 JAX@DAL,DAL,Otito Ogbonnia,DT,Questionable,Ankle,Not Specified,2026-12-23T23:19,0,0,44
 JAX@DAL,DAL,Brevyn Spann-Ford,TE,Active,,,2026-12-23T20:23,0,1,78
 JAX@DAL,DAL,DaRon Bland,CB,Out,IR · Ankle,Sprain,2026-12-23T19:23,0,0,
