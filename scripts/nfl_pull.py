@@ -1758,6 +1758,34 @@ def _overlay_official_out(wd):
                 x["qb_flag"] = ((x.get("qb_flag") or "") + " · " if x.get("qb_flag") else "") + f"QB {nm_} Out({_tl})"
         x["out"] = " · ".join(out); x["n_out"] = len(out)
         n += len(moved)
+    # 2026-12-26(수집·보드 값 보고 · 16주차 BAL S Hawkins ★75% · Back): 주간 보고에 없던 선수가 최종 보고 **뒤** ESPN 에서 부상으로 Out 이 되면(당일 공식 비활성 포함)
+    # 「ESPN 명단에만 Out(건강 제외·스냅 없는 장기 결장 등)」 꼬리로만 가서 부상·QB 줄·표의 ★주전 결장 수(4)와 🏥 줄·보드(5)가 달랐다 →
+    # 올해 스냅이 있고 사유가 부상(IR·감독 결정 아님)이며 발표가 최종 보고 뒤(또는 공식 비활성)인 선수는 out 열로 옮긴다. 최종 지정이 와 있는 팀만.
+    for x in inj:
+        t_ = x["team"]
+        if x.get("final_pending") or t_ not in _fst:
+            continue
+        cells = [y for col in ("out", "doubtful", "questionable") for y in _split(x.get(col))]
+        al_ = _espn_name_map(cells, _epos.get(t_) or {})
+        have_ = {al_.get(_norm_name(y.split("(")[0]), _norm_name(y.split("(")[0])) for y in cells}
+        out, add = _split(x.get("out")), 0
+        for r in rd(os.path.join(wd, "inactives.csv")):
+            why_ = str(r.get("reason") or "")
+            if r.get("team") != t_ or r.get("status") != "Out" or not r.get("snap_pct") or why_.startswith(("IR", "Coach")) or _norm_name(r["player"]) in have_:
+                continue
+            if r.get("official") != "1":
+                try:
+                    if datetime.strptime(r.get("announced_utc") or "", "%Y-%m-%dT%H:%M") < _fst[t_]:
+                        continue
+                except Exception:
+                    continue
+            _star = r.get("star") == "1"
+            out.append(f'{r["player"]}({r.get("pos") or "?"} · {"★" if _star else ""}스냅 {r["snap_pct"]}% · {"당일 비활성" if r.get("official") == "1" else "ESPN Out"})')
+            have_.add(_norm_name(r["player"])); add += 1
+            if _star:
+                x["n_starters_missing"] = int(fnum(x.get("n_starters_missing")) or 0) + 1
+        if add:
+            x["out"] = " · ".join(out); x["n_out"] = len(out); n += add
     try:
         _requalify_expected_qb(wd, inj, offs, _irn, _espn)
     except Exception as e:

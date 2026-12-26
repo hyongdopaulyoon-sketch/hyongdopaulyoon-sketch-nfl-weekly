@@ -672,12 +672,16 @@ def test_overlay_keeps_club_designation_when_espn_out_is_older(tmp_path):
     N.wcsv(os.path.join(wd, "inactives.csv"), ["game", "team", "player", "pos", "status", "reason", "detail", "announced_utc", "official", "star", "snap_pct"],
            [["CAR@PIT", "CAR", "Old Out", "OT", "Out", "Knee", "", "2026-12-22T01:42", "0", "1", "90"],      # 최종 보고(12-25 16:00Z) 앞 = 옛 값
             ["CAR@PIT", "CAR", "Ir Back", "CB", "Out", "IR · Quadriceps", "", "2026-12-21T20:48", "0", "0", ""],   # IR 인데 구단 보고 Questionable = 복귀 절차
+            ["CAR@PIT", "CAR", "Late Star", "S", "Out", "Back", "", "2026-12-26T19:25", "0", "1", "75"],      # 주간 보고 밖 · 최종 보고 뒤 부상 Out = out 열로(12/26 BAL Hawkins)
+            ["CAR@PIT", "CAR", "Old Gone", "LB", "Out", "Knee", "", "2026-12-10T19:25", "0", "1", "70"],       # 주간 보고 밖 · 최종 보고 앞 = ESPN 명단에만 Out 그대로
+            ["CAR@PIT", "CAR", "Scratch", "RB", "Out", "Coach's Decision", "", "2026-12-26T19:25", "0", "0", "20"],
             ["CAR@PIT", "CAR", "New Out", "WR", "Out", "Ankle", "", "2026-12-26T20:00", "0", "1", "80"]])    # 최종 보고 뒤 강등 = 옮김
-    assert N._overlay_official_out(wd) == 1
+    assert N._overlay_official_out(wd) == 2
     x = next(r for r in N.rd(os.path.join(wd, "injuries.csv")) if r["team"] == "CAR")
-    assert x["questionable"] == "Old Out(T · ★스냅 90%) · Ir Back(CB)" and x["out"] == "New Out(WR · ★스냅 80% · ESPN Out)"
+    assert x["questionable"] == "Old Out(T · ★스냅 90%) · Ir Back(CB)" and x["out"] == "New Out(WR · ★스냅 80% · ESPN Out) · Late Star(S · ★스냅 75% · ESPN Out)"
+    assert x["espn_only_out"] == "Old Gone · Scratch"
     assert "Ir Back(Questionable · 부상자 명단(IR) 복귀 절차 — 경기 전 등록돼야 출전)" in x["qb_note"]
-    assert str(x["n_starters_missing"]) == "1" and "Old Out(Questionable · ESPN Out 발표 12-22)" in x["qb_note"]
+    assert str(x["n_starters_missing"]) == "2" and "Old Out(Questionable · ESPN Out 발표 12-22)" in x["qb_note"]
 
 
 def test_odds_stamp_is_scoreboard_fetch_time(tmp_path, monkeypatch):
