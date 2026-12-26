@@ -71,7 +71,7 @@
 "JAX@DAL": {
 "spread_home": "3.5",
 "total": "55.5",
-"ml": "-211/+176",
+"ml": "-209/+175",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -93,7 +93,7 @@
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "41.5",
-"ml": "+261/-322",
+"ml": "+264/-326",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -232,7 +232,7 @@
 "TB@ATL": {
 "spread_home": "3.5",
 "total": "41.5",
-"ml": "-172/+144",
+"ml": "-171/+144",
 "qb": {
 "TB": "Baker Mayfield",
 "ATL": "Daniel Jones"
@@ -368,6 +368,7 @@
 "out": {
 "CAR": [
 "Feleipe Franks",
+"Jaycee Horn",
 "Patrick Jones II"
 ],
 "PIT": [
@@ -380,5 +381,5 @@
 ]
 }
 },
-"_stamp": "12-26 14:06"
+"_stamp": "12-26 15:05"
 }
