@@ -1,4 +1,4 @@
-# NFL 2026 Week 16 — 주간 다이제스트 (생성 12-25 15:53 PT · ESPN DraftKings 라인 · nflverse EPA)
+# NFL 2026 Week 16 — 주간 다이제스트 (생성 12-25 16:19 PT · ESPN DraftKings 라인 · nflverse EPA)
 
 > ⚠️ 이 판은 이번 주 3경기가 시작·종료된 뒤 생성됐다. 레이팅·모델·📈·📊·순위는 **16주차 결과를 뺀 값**(AS-OF 16주, 2026-10-11 누수 차단)이고, 끝난 경기의 DK 가격 칸은 비어 있다. 채점·관찰 기록은 킥오프 전 판 값으로만.
 
@@ -119,14 +119,14 @@
 - 팀: **Cincinnati Bengals**(신시내티 벵골스) @ **Indianapolis Colts**(인디애나폴리스 콜츠) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **CIN 78% ★★★★**(2018~25 이 별 적중 82%) · 예상 점수 **CIN 31.0 – IND 22.5** (시장 배당 기준 — 가장 정확) · 점수 차 CIN 8.5 · 총점 53.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): CIN 25.2 – IND 21.1 → CIN 62%
-- 🆕 직전 판(12-25 15:18) 대비 변동: ML -426/+334 → -428/+335
+- 🆕 직전 판(12-25 15:53) 대비 변동: ML -428/+335 → -432/+338
 
-- 시장(Draft Kings): 스프레드 홈 8.5 · 총점 53.5 · ML CIN -428 / IND +335 · nflverse 라인 -8.5/53.5
-- 💵 가격(DK · 조회 12-25 15:54 PT): 스프레드 IND +8.5 -110 / CIN -8.5 -109 · 총점 53.5 O -115 / U -104 · ML CIN -428 / IND +335
-    ↳ 무비그 확률(수수료 뺀 시장 확률): IND 커버 50.1% / CIN 커버 49.9% · Over 51.2% / Under 48.8% · 승리 CIN 77.9% / IND 22.1%
-    ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): IND +8.5 52.4% · CIN -8.5 52.2% · Over 53.5% · Under 51.0% · CIN ML 81.1% · IND ML 23.0%
-    ↳ 개장 → 지금: 스프레드 IND +1.5(-110) → +8.5(-110) · 총점 52.5(O -110) → 53.5(O -115) · ML IND +105 → +335
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 IND 7.5(-113) · 총점 53.5(O -119) | 12-25 12:33 IND 8.5(-114) · 총점 53.5(O -115) | 12-25 14:17 IND 8.5(-110) · 총점 53.5(O -115) | 12-25 15:17 IND 8.5(-110) · 총점 53.5(O -115) | 12-25 15:52 IND 8.5(-110) · 총점 53.5(O -115)
+- 시장(Draft Kings): 스프레드 홈 8.5 · 총점 53.5 · ML CIN -432 / IND +338 · nflverse 라인 -8.5/53.5
+- 💵 가격(DK · 조회 12-25 16:19 PT): 스프레드 IND +8.5 -110 / CIN -8.5 -109 · 총점 53.5 O -120 / U +100 · ML CIN -432 / IND +338
+    ↳ 무비그 확률(수수료 뺀 시장 확률): IND 커버 50.1% / CIN 커버 49.9% · Over 52.2% / Under 47.8% · 승리 CIN 78.1% / IND 21.9%
+    ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): IND +8.5 52.4% · CIN -8.5 52.2% · Over 54.5% · Under 50.0% · CIN ML 81.2% · IND ML 22.8%
+    ↳ 개장 → 지금: 스프레드 IND +1.5(-110) → +8.5(-110) · 총점 52.5(O -110) → 53.5(O -120) · ML IND +105 → +338
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 IND 7.5(-113) · 총점 53.5(O -119) | 12-25 14:17 IND 8.5(-110) · 총점 53.5(O -115) | 12-25 15:17 IND 8.5(-110) · 총점 53.5(O -115) | 12-25 15:52 IND 8.5(-110) · 총점 53.5(O -115) | 12-25 16:18 IND 8.5(-110) · 총점 53.5(O -120)
 - 레이팅: CIN 공격 +0.035(패 +0.039/러 +0.012) · 수비 +0.072(패 +0.087/러 +0.059) · 순마진 -2.3 · PF/PA 26.9/22.6
 - 레이팅: IND 공격 -0.008(패 -0.026/러 +0.053) · 수비 +0.007(패 +0.017/러 -0.004) · 순마진 -0.9 · PF/PA 20.1/25.1
 - 모델: 홈 마진 2.9 · 홈 승률 58.9% · 총점 52.8
@@ -313,7 +313,7 @@
 
 - 패스 매치업(서술 — 점수 아님) CIN 공격 → IND 수비: QB Joe Burrow 투구 시간 2.75초 · CPOE +3.8 · 공격적 패스 15%(시도 513) · CIN 공격 피압박 경기당 9.6(적은 순 28위) vs IND 수비 압박 경기당 7.8(리그 25위) (2025 경기당: IND 압박 9.9 · CIN 피압박 8.1) · FTN: CIN 플레이액션 14%(많은 순 32위) · 블리츠 받을 때 EPA/드롭백 +0.11(좋은 순 5위 · 160회) · 가로채기 위험 패스 2.5% · vs IND 블리츠 21%(많은 순 31위)
 - 패스 매치업(서술 — 점수 아님) IND 공격 → CIN 수비: QB Anthony Richardson NGS 기록 없음 · IND 공격 피압박 경기당 8.3(적은 순 16위) vs CIN 수비 압박 경기당 10.1(리그 8위) (2025 경기당: CIN 압박 7.1 · IND 피압박 6.8) · FTN: IND 플레이액션 28%(많은 순 4위) · 블리츠 받을 때 EPA/드롭백 -0.11(좋은 순 26위 · 147회) · 가로채기 위험 패스 5.9% · vs CIN 블리츠 18%(많은 순 32위)
-- 라인 이동: 스프레드(홈) 7.5 → 8.5 · 총점 53.5 → 53.5 (12-24 06:06 → 12-25 15:52) — 정보(뉴스 반영), 방향 근거 아님
+- 라인 이동: 스프레드(홈) 7.5 → 8.5 · 총점 53.5 → 53.5 (12-24 06:06 → 12-25 16:18) — 정보(뉴스 반영), 방향 근거 아님
 - 맥락(값만 — N5): 휴식 CIN 6일 / IND 6일 · 날씨 Cloudy 46°F · 지붕 indoor
 - 🧱 색 맥락(값만 — 방향 근거 아님): 수비 색률(이번 주 경기하는 32팀 중 · 1위 = 색을 가장 많이 냄 · 🛡️ 수비 표의 32팀 순위와 다를 수 있음) CIN 6.7%(15위) / IND 7.5%(9위) · 선발 QB 본인 색률(올해+작년 드롭백 합 · 이번 주 선발 29명 중 · 1위 = 색을 가장 많이 당함 · 선수 표의 올해 색%·순위와 기준이 다름) CIN Joe Burrow 5.4%(20위) / IND 값 없음(드롭백 150 미만) · 색은 QB 쪽 값이 더 이어진다(시즌 전반→후반 상관 — QB 본인 0.48 · 수비 0.20)
 - 리스크: IND QB 교체 정착 — 시즌 드롭백 최다 D.Jones(결장 아님) 대신 Anthony Richardson 가 최근 3경기 연속 선발 · 새 주전으로 봄 · 감점 없음 · 〔직접 서술 — 값만, 단정 금지〕
@@ -323,16 +323,16 @@
 - 팀: **New England Patriots**(뉴잉글랜드 패트리어츠) @ **New York Jets**(뉴욕 제츠) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **NYJ 58% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **NE 19.2 – NYJ 22.2** (시장 배당 기준 — 가장 정확) · 점수 차 NYJ 3.0 · 총점 41.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): NE 21.7 – NYJ 22.1 → NYJ 51%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(Draft Kings): 스프레드 홈 -3.0 · 총점 41.5 · ML NE +128 / NYJ -152 · nflverse 라인 3/41.5
-- 💵 가격(DK · 조회 12-25 15:54 PT): 스프레드 NYJ -3 -105 / NE +3 -114 · 총점 41.5 O -103 / U -117 · ML NE +128 / NYJ -152
+- 💵 가격(DK · 조회 12-25 16:19 PT): 스프레드 NYJ -3 -105 / NE +3 -114 · 총점 41.5 O -103 / U -117 · ML NE +128 / NYJ -152
     ↳ 무비그 확률(수수료 뺀 시장 확률): NYJ 커버 49.0% / NE 커버 51.0% · Over 48.5% / Under 51.5% · 승리 NE 42.1% / NYJ 57.9%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): NYJ -3 51.2% · NE +3 53.3% · Over 50.7% · Under 53.9% · NE ML 43.9% · NYJ ML 60.3%
     ↳ 개장 → 지금: 스프레드 NYJ +6.5(-110) → -3(-105) · 총점 41.5(O -110) → 41.5(O -103) · ML NYJ +230 → -152
-    ↳ Polymarket(사는 가격 · 조회 15:54 PT · 수수료 미반영): NE ML 43c(+133) · NYJ ML 58c(-138)
+    ↳ Polymarket(사는 가격 · 조회 16:19 PT · 수수료 미반영): NE ML 43c(+133) · NYJ ML 58c(-138)
     ↳ 쪽별 더 좋은 가격(같은 라인): NE ML: Polymarket +133 · NYJ ML: Polymarket -138
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 NYJ -3.0(-103) · 총점 41.5(O -103) | 12-25 12:33 NYJ -3.0(-105) · 총점 41.5(O -103) | 12-25 14:17 NYJ -3.0(-105) · 총점 41.5(O -103) | 12-25 15:17 NYJ -3.0(-105) · 총점 41.5(O -103) | 12-25 15:52 NYJ -3.0(-105) · 총점 41.5(O -103)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 NYJ -3.0(-103) · 총점 41.5(O -103) | 12-25 14:17 NYJ -3.0(-105) · 총점 41.5(O -103) | 12-25 15:17 NYJ -3.0(-105) · 총점 41.5(O -103) | 12-25 15:52 NYJ -3.0(-105) · 총점 41.5(O -103) | 12-25 16:18 NYJ -3.0(-105) · 총점 41.5(O -103)
 - 레이팅: NE 공격 +0.058(패 +0.124/러 +0.007) · 수비 -0.016(패 -0.021/러 -0.012) · 순마진 +4.6 · PF/PA 22.4/21.9
 - 레이팅: NYJ 공격 -0.042(패 -0.062/러 -0.035) · 수비 +0.057(패 +0.115/러 +0.017) · 순마진 -6.1 · PF/PA 21.5/23.4
 - 모델: 홈 마진 -4.7 · 홈 승률 35.9% · 총점 45.3 · QB 조정 NE -4.5 / NYJ 0.0
@@ -345,15 +345,15 @@
     ↳ Tommy DeVito 대학(ESPN): 2022 ILL 257/369(69.6%) 2,650야드 · 시도당 7.2 · TD 15·INT 4·색 27 / 2021 SYR 32/52(61.5%) 388야드 · 시도당 7.5 · TD 1·INT 2·색 6
 - 📰 팀 소식 · 공식 선수 이동(ESPN · 뉴스 = 최근 5일 제목과 발표 시각 PT · 공식 이동 = 최근 10일 날짜만 · 킥오프 전 것만 · 값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 발행문은 「부상·QB」 뒤에 다이제스트 부상 줄에 없는 내용만 한 문장으로 옮긴다) ⚠️ 키워드: NE 부상자 명단/시즌 아웃:
     ↳ NE 뉴스: 12-23 03:47 Mike Vrabel dismisses idea that Pats asked Tommy DeVito agent Sean Stellato to tone down persona | 12-22 14:57 Tracking Ann Michael Maye's 'Bakemas' recipes -- and Drake Maye's grades | 12-22 04:59 Patriots control playoff hopes after Tommy DeVito wins 'street fight' on MNF | 12-21 14:04 Patriots place 1st-round pick OT Caleb Lomu (knee) on injured reserve
-    ↳ NE 공식 이동: 12-23 Signed TE Jack Westover from Washington's practice squad to the active roster. | 12-21 Placed OT Caleb Lomu on injured reserve. | 12-16 Signed TE Lance Mason to the practice squad. Waived DB Dell Pettus. | 12-15 Designated RB TreVeyon Henderson to return from injured reserve. Released S Dell Pettus from injured reserve.
+    ↳ NE 공식 이동: 12-23 Signed TE Jack Westover from Washington's practice squad to the active roster. | 12-21 Placed OT Caleb Lomu on injured reserve. | 12-16 Signed TE Lance Mason to the practice squad. Waived DB Dell Pettus.
     ↳ NYJ 뉴스: 12-24 08:02 Jerome Barkum, whose TD ended Jets' playoff drought in 1981, dies at 76 | 12-22 05:14 Can the Jets carry momentum from recent winning ways into final 3 games?
-    ↳ NYJ 공식 이동: 12-19 Activated LB Marcelino McCrary-Ball and OL Max Mitchell from injured reserve. | 12-16 Designated OL Max Mitchell to return from injured reserve. Announced that DE Tyler Baron returned to practice. Waived DB Jarvis Brownlee. | 12-15 Placed OT Blake Freeland on injured reserve. Waived DB Jarvis Brownlee.
+    ↳ NYJ 공식 이동: 12-19 Activated LB Marcelino McCrary-Ball and OL Max Mitchell from injured reserve. | 12-16 Designated OL Max Mitchell to return from injured reserve. Announced that DE Tyler Baron returned to practice. Waived DB Jarvis Brownlee.
 - 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): NE 매수 43¢(매도 42¢) / NYJ 매수 58¢(매도 57¢) · 중간값을 합 100% 로 맞추면 NE 42.5% / NYJ 57.5%
 - 🧮 ESPN 전력 지수 FPI(값만 — 예측 확률·★·판단 근거 아님 · ESPN 자체 모델 · 앞으로 값만 쌓는다 — 과거 값은 경기 뒤 고쳐졌을 수 있어 검정에 쓰지 않음): 경기 승률 NE 54.0% / NYJ 45.6% · FPI NE -1.4(17위) / NYJ -3.7(23위) · 차 NE +2.3(중립 구장 기준 점수 차) · 효율 순위 공격 NE 15위 / NYJ 19위 · 수비 NE 14위 / NYJ 22위 · 스페셜팀 NE 5위 / NYJ 11위
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 NE +0.28(14위) / NYJ +1.12(6위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 NE -1.0%p(16위) / NYJ -3.6%p(25위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
 - 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · 바닥선 = 최근 12경기 최저값의 75% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · 러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정) · 픽 팀 NYJ:
     ↳ 확실: Geno Smith(QB) 패싱 야드 89 이상(최근 12경기 12/12 · 최저 119 · 평균 218 · Kalshi 최저 라인 150 이상 예 80~85센트(우리 바닥선보다 높은 라인)) | Geno Smith(QB) 패스 시도 11 이상(최근 12경기 12/12 · 최저 15 · 평균 28 · Kalshi 최저 라인 26 이상 예 71~75센트(우리 바닥선보다 높은 라인)) | Breece Hall(RB) 러시 시도 8 이상(최근 12경기 12/12 · 최저 11 · 평균 14 · Kalshi 최저 라인 9 이상 예 72~76센트(우리 바닥선보다 높은 라인)) | Garrett Wilson(WR) 리셉션 1 이상(최근 12경기 12/12 · 최저 2 · 평균 5 · Kalshi 최저 라인 2 이상 예 88~96센트(우리 바닥선보다 높은 라인))
-    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Geno Smith 패싱 야드 — Polymarket US 100 이상 예 74~99센트(12/12) · 125 이상 예 69~95센트(11/12) / Kalshi 150 이상 예 80~85센트(10/12) | Geno Smith 패스 시도 — Polymarket US 28 이상 예 49~76센트(7/12) · 32 이상 예 32~49센트(4/12) / Kalshi 26 이상 예 71~75센트(7/12) | Breece Hall 러시 시도 — Polymarket US 8 이상 예 59~87센트(12/12) · 12 이상 예 50~51센트(9/12) / Kalshi 9 이상 예 72~76센트(12/12) | Garrett Wilson 리셉션 — Polymarket US 4 이상 예 61~70센트(9/12) · 5 이상 예 49~51센트(6/12) / Kalshi 2 이상 예 88~96센트(12/12)
+    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Geno Smith 패싱 야드 — Polymarket US 100 이상 예 74~99센트(12/12) · 125 이상 예 70~95센트(11/12) / Kalshi 150 이상 예 80~85센트(10/12) | Geno Smith 패스 시도 — Polymarket US 28 이상 예 38~76센트(7/12) · 32 이상 예 32~49센트(4/12) / Kalshi 26 이상 예 71~75센트(7/12) | Breece Hall 러시 시도 — Polymarket US 8 이상 예 59~87센트(12/12) · 12 이상 예 50~51센트(9/12) / Kalshi 9 이상 예 72~76센트(12/12) | Garrett Wilson 리셉션 — Polymarket US 4 이상 예 61~70센트(9/12) · 5 이상 예 49~51센트(6/12) / Kalshi 2 이상 예 88~96센트(12/12)
 - 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 NE Out 4 — Reggie Gilliam(FB · 스냅 25% · 직전 경기 20% · Wrist) · TreVeyon Henderson(RB · 직전 경기 0% · IR · Illness) · Drake Maye(QB · 직전 경기 0% · Lower Leg) · Caleb Lomu(OT · 스냅 9% · 직전 경기 0% · IR · Knee) / NYJ Out 2 — Tyler Baron(DE · 직전 경기 0% · Knee) · Blake Freeland(OT · 직전 경기 0% · IR · Back) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) NE 0 / NYJ 0 — 값만(공식 비활성 발표 전)
 - 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A9 Over 41.5 — 12월~ 실외 Over(24~25 60% · 18~23 49%) · 2026 실시간 5-6 · 2026-12-27 실외(outdoors) ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄
 - 📏 스프레드 픽: 없음(걸린 조건 없음 — 홈 언더독 +7 이상 · 키 넘버 3·7 을 넘긴 이동의 반대쪽 · 러시 결장 손실 10점+ 팀의 상대) · 조건부 · 기록용(돈 아님 · 사전 등록 SP 전향 24/30픽 12-12-3 · 이길 팀 예측·★·ML 판단과 무관)
@@ -535,16 +535,16 @@
 - 팀: **Cleveland Browns**(클리블랜드 브라운스) @ **Baltimore Ravens**(볼티모어 레이븐스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **BAL 59% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **CLE 19.2 – BAL 22.2** (시장 배당 기준 — 가장 정확) · 점수 차 BAL 3.0 · 총점 41.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): CLE 19.9 – BAL 20.6 → BAL 52%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(Draft Kings): 스프레드 홈 -3.0 · 총점 41.5 · ML CLE +136 / BAL -162 · nflverse 라인 3/41.5
-- 💵 가격(DK · 조회 12-25 15:55 PT): 스프레드 BAL -3 -115 / CLE +3 -104 · 총점 41.5 O -103 / U -116 · ML CLE +136 / BAL -162
+- 💵 가격(DK · 조회 12-25 16:20 PT): 스프레드 BAL -3 -115 / CLE +3 -104 · 총점 41.5 O -103 / U -116 · ML CLE +136 / BAL -162
     ↳ 무비그 확률(수수료 뺀 시장 확률): BAL 커버 51.2% / CLE 커버 48.8% · Over 48.6% / Under 51.4% · 승리 CLE 40.7% / BAL 59.3%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): BAL -3 53.5% · CLE +3 51.0% · Over 50.7% · Under 53.7% · CLE ML 42.4% · BAL ML 61.8%
     ↳ 개장 → 지금: 스프레드 BAL -9.5(-110) → -3(-115) · 총점 43.5(O -110) → 41.5(O -103) · ML BAL -440 → -162
-    ↳ Polymarket(사는 가격 · 조회 15:55 PT · 수수료 미반영): CLE ML 39c(+156) · BAL ML 62c(-163)
+    ↳ Polymarket(사는 가격 · 조회 16:20 PT · 수수료 미반영): CLE ML 39c(+156) · BAL ML 62c(-163)
     ↳ 쪽별 더 좋은 가격(같은 라인): CLE ML: Polymarket +156 · BAL ML: DK -162
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 BAL -3.0(-110) · 총점 41.5(O -103) | 12-25 12:33 BAL -3.0(-115) · 총점 41.5(O -103) | 12-25 14:17 BAL -3.0(-115) · 총점 41.5(O -103) | 12-25 15:17 BAL -3.0(-115) · 총점 41.5(O -103) | 12-25 15:52 BAL -3.0(-115) · 총점 41.5(O -103)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 BAL -3.0(-110) · 총점 41.5(O -103) | 12-25 14:17 BAL -3.0(-115) · 총점 41.5(O -103) | 12-25 15:17 BAL -3.0(-115) · 총점 41.5(O -103) | 12-25 15:52 BAL -3.0(-115) · 총점 41.5(O -103) | 12-25 16:18 BAL -3.0(-115) · 총점 41.5(O -103)
 - 레이팅: CLE 공격 -0.059(패 -0.103/러 -0.024) · 수비 -0.028(패 -0.048/러 -0.017) · 순마진 -1.9 · PF/PA 19.1/20.0
 - 레이팅: BAL 공격 -0.004(패 -0.032/러 +0.047) · 수비 +0.015(패 +0.040/러 -0.021) · 순마진 -1.2 · PF/PA 22.1/26.1
 - 모델: 홈 마진 6.8 · 홈 승률 69.9% · 총점 37.0 · QB 조정 CLE -4.5 / BAL 0.0
@@ -748,26 +748,26 @@
 - 팀: **Jacksonville Jaguars**(잭슨빌 재규어스) @ **Dallas Cowboys**(댈러스 카우보이스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **JAX 65% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **JAX 29.5 – DAL 26.0** (시장 배당 기준 — 가장 정확) · 점수 차 JAX 3.5 · 총점 55.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): JAX 28.9 – DAL 27.1 → JAX 55%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: JAX Out 추가 LeQuint Allen Jr.
 
 - 시장(Draft Kings): 스프레드 홈 3.5 · 총점 55.5 · ML JAX -206 / DAL +172 · nflverse 라인 -3.5/55.5
-- 💵 가격(DK · 조회 12-25 15:55 PT): 스프레드 DAL +3.5 -105 / JAX -3.5 -114 · 총점 55.5 O -102 / U -118 · ML JAX -206 / DAL +172
+- 💵 가격(DK · 조회 12-25 16:20 PT): 스프레드 DAL +3.5 -105 / JAX -3.5 -114 · 총점 55.5 O -102 / U -118 · ML JAX -206 / DAL +172
     ↳ 무비그 확률(수수료 뺀 시장 확률): DAL 커버 49.0% / JAX 커버 51.0% · Over 48.3% / Under 51.7% · 승리 JAX 64.7% / DAL 35.3%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): DAL +3.5 51.2% · JAX -3.5 53.3% · Over 50.5% · Under 54.1% · JAX ML 67.3% · DAL ML 36.8%
     ↳ 개장 → 지금: 스프레드 DAL -2.5(-115) → +3.5(-105) · 총점 51.5(O -110) → 55.5(O -102) · ML DAL -142 → +172
-    ↳ Polymarket(사는 가격 · 조회 15:55 PT · 수수료 미반영): JAX ML 66c(-194) · DAL ML 35c(+186) · DAL +3.5 50c(-100) · JAX -3.5 51c(-104)
+    ↳ Polymarket(사는 가격 · 조회 16:20 PT · 수수료 미반영): JAX ML 66c(-194) · DAL ML 35c(+186) · DAL +3.5 50c(-100) · JAX -3.5 51c(-104)
     ↳ 쪽별 더 좋은 가격(같은 라인): JAX ML: Polymarket -194 · DAL ML: Polymarket +186 · DAL +3.5: Polymarket -100 · JAX -3.5: Polymarket -104
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 DAL 3.5(-105) · 총점 54.5(O -116) | 12-25 12:33 DAL 3.5(-105) · 총점 55.5(O -102) | 12-25 14:17 DAL 3.5(-105) · 총점 55.5(O -102) | 12-25 15:17 DAL 3.5(-105) · 총점 55.5(O -102) | 12-25 15:52 DAL 3.5(-105) · 총점 55.5(O -102)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 DAL 3.5(-105) · 총점 54.5(O -116) | 12-25 14:17 DAL 3.5(-105) · 총점 55.5(O -102) | 12-25 15:17 DAL 3.5(-105) · 총점 55.5(O -102) | 12-25 15:52 DAL 3.5(-105) · 총점 55.5(O -102) | 12-25 16:18 DAL 3.5(-105) · 총점 55.5(O -102)
 - 레이팅: JAX 공격 +0.022(패 +0.031/러 +0.017) · 수비 -0.090(패 -0.099/러 -0.036) · 순마진 +7.0 · PF/PA 26.9/16.6
 - 레이팅: DAL 공격 +0.086(패 +0.106/러 +0.034) · 수비 +0.114(패 +0.143/러 +0.068) · 순마진 -1.8 · PF/PA 29.1/29.8
 - 모델: 홈 마진 -7.2 · 홈 승률 28.9% · 총점 54.4
-- 부상·QB JAX: 예상 QB Trevor Lawrence(시즌 주전 T.Lawrence) · ⓘ 최종 지정 = ESPN 기준(Out 2 · Doubtful 0 · Questionable 6 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · Out 2 / Doubtful 0 / Questionable 6 — Out: Matt Dickerson(DL · 스냅 20% · IR) · Cole Van Lanen(OL · ★스냅 78% · IR) — Questionable: Travis Hunter(WR · ★스냅 99%) · Bhayshul Tuten(RB · 스냅 53%) · LeQuint Allen Jr.(RB · 스냅 17%) · Quinn Ewers(QB · ★스냅 100%) · Antonio Johnson(S · ★스냅 100%) · Jalen McLeod(LB · 스냅 4%) · ★주전급(스냅 60%+) Out/Doubtful 1명 · ESPN 명단에만 Out 1: Zach Durfee(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)
+- 부상·QB JAX: 예상 QB Trevor Lawrence(시즌 주전 T.Lawrence) · ⓘ 최종 지정 = ESPN 기준(Out 3 · Doubtful 0 · Questionable 5 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · Out 3 / Doubtful 0 / Questionable 5 — Out: Matt Dickerson(DL · 스냅 20% · IR) · Cole Van Lanen(OL · ★스냅 78% · IR) · LeQuint Allen Jr.(RB · 스냅 17%) — Questionable: Travis Hunter(WR · ★스냅 99%) · Bhayshul Tuten(RB · 스냅 53%) · Quinn Ewers(QB · ★스냅 100%) · Antonio Johnson(S · ★스냅 100%) · Jalen McLeod(LB · 스냅 4%) · ★주전급(스냅 60%+) Out/Doubtful 1명 · ESPN 명단에만 Out 1: Zach Durfee(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)
 - 부상·QB DAL: 예상 QB Dak Prescott(시즌 주전 D.Prescott) · ⚠️ 최종 지정 미발표 — 연습 보고 DNP 1(Camden Brown(WR · 스냅 16%)) · Limited 3(Otito Ogbonnia(DE · 스냅 44%) · Cobie Durant(CB · ★스냅 79%) · Shavon Revel Jr.(CB · 스냅 37%)) — 발행 세션 웹 확인 필수 — Out: TJ Bass(OL · ★스냅 100% · IR) · LT Overton(DL · 스냅 25% · IR) · ★주전급(스냅 60%+) 연습 불참 1명 · ESPN 명단에만 Out 3: Tyler Goodson · DaRon Bland · Jake Ferguson(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)
 - 🧾 백업·대체 선수 기록: 해당 없음(백업 QB 선발·기록 얇은 대체 러닝백·리시버 없음)
 - 📰 팀 소식 · 공식 선수 이동(ESPN · 뉴스 = 최근 5일 제목과 발표 시각 PT · 공식 이동 = 최근 10일 날짜만 · 킥오프 전 것만 · 값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 발행문은 「부상·QB」 뒤에 다이제스트 부상 줄에 없는 내용만 한 문장으로 옮긴다):
     ↳ JAX 뉴스: 12-24 13:07 Jaguars' Trevor Lawrence clears concussion protocol, to start | 12-21 12:19 Sources: Jaguars lose another OT as Cole Van Lanen has fractured ankle
     ↳ JAX 공식 이동: 12-22 Placed OT Cole Van Lanen on injured reserve. Signed OL Geron Christian from the practice squad to the active roster. Signed OL Olisaemeka Udoh to the practice squad.
-    ↳ DAL 뉴스: 12-25 15:35 Schottenheimer: Cowboys' scout team cards found, not game plan | 12-24 13:49 Cowboys' CeeDee Lamb upset he has been fined 'well over' $200K | 12-24 13:07 Jaguars' Trevor Lawrence clears concussion protocol, to start | 12-24 12:51 Cowboys' Jerry Jones laments 'bum rap' about spending on coaches
+    ↳ DAL 뉴스: 12-25 16:09 Schottenheimer: Cowboys' scout team cards found, not game plan | 12-24 13:49 Cowboys' CeeDee Lamb upset he has been fined 'well over' $200K | 12-24 13:07 Jaguars' Trevor Lawrence clears concussion protocol, to start | 12-24 12:51 Cowboys' Jerry Jones laments 'bum rap' about spending on coaches
     ↳ DAL 공식 이동: 12-23 Placed TE Jake Ferguson on injured reserve. Designated RB Tyler Goodson to return from injured reserve. Signed CB Alex Austin to the practice squad. | 12-22 Signed DT Zacch Pickens from the practice squad to the active roster. Released WR Marquez Valdes-Scantling from the practice squad.
 - 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): JAX 매수 66¢(매도 65¢) / DAL 매수 35¢(매도 34¢) · 중간값을 합 100% 로 맞추면 JAX 65.5% / DAL 34.5%
 - 🧮 ESPN 전력 지수 FPI(값만 — 예측 확률·★·판단 근거 아님 · ESPN 자체 모델 · 앞으로 값만 쌓는다 — 과거 값은 경기 뒤 고쳐졌을 수 있어 검정에 쓰지 않음): 경기 승률 JAX 51.5% / DAL 48.1% · FPI JAX +2.9(8위) / DAL +1.0(14위) · 차 JAX +1.9(중립 구장 기준 점수 차) · 효율 순위 공격 JAX 11위 / DAL 2위 · 수비 JAX 1위 / DAL 32위 · 스페셜팀 JAX 16위 / DAL 26위
@@ -775,7 +775,7 @@
 - 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · 바닥선 = 최근 12경기 최저값의 75% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · 러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정) · 픽 팀 JAX:
     ↳ 확실: Trevor Lawrence(QB) 패싱 야드 111 이상(최근 12경기 12/12 · 최저 149 · 평균 244 · Kalshi 최저 라인 175 이상 예 81~91센트(우리 바닥선보다 높은 라인)) | Trevor Lawrence(QB) 패스 성공 7 이상(최근 12경기 12/12 · 최저 10 · 평균 20 · Kalshi 최저 라인 16 이상 예 81~87센트(우리 바닥선보다 높은 라인))
     ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Trevor Lawrence 패싱 야드 — Polymarket US 150 이상 예 93~99센트(11/12) · 175 이상 예 91~92센트(11/12) / Kalshi 175 이상 예 81~91센트(11/12) | Trevor Lawrence 패스 성공 — Polymarket US 20 이상 예 62~63센트(5/12) · 22 이상 예 40~41센트(5/12) / Kalshi 16 이상 예 81~87센트(11/12)
-- 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 JAX Out 3 — Zach Durfee(DE · 직전 경기 0% · IR · Oblique) · ★Cole Van Lanen(OT · 스냅 78% · 직전 경기 75% · IR · Ankle) · Matt Dickerson(DL · 스냅 20% · IR · 주간 보고) / DAL Out 5 — Tyler Goodson(RB · 직전 경기 0% · IR · Knee - ACL + MCL) · DaRon Bland(CB · 직전 경기 0% · IR · Ankle) · Jake Ferguson(TE · 직전 경기 0% · IR · Knee - MCL) · ★T.J. Bass(G · 스냅 100% · 직전 경기 0% · IR · Knee) · LT Overton(DL · 스냅 25% · IR · 주간 보고) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) JAX 1 / DAL 1 — 값만(공식 비활성 발표 전)
+- 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 JAX Out 4 — LeQuint Allen Jr.(RB · 스냅 17% · 직전 경기 6% · Shoulder) · Zach Durfee(DE · 직전 경기 0% · IR · Oblique) · ★Cole Van Lanen(OT · 스냅 78% · 직전 경기 75% · IR · Ankle) · Matt Dickerson(DL · 스냅 20% · IR · 주간 보고) / DAL Out 5 — Tyler Goodson(RB · 직전 경기 0% · IR · Knee - ACL + MCL) · DaRon Bland(CB · 직전 경기 0% · IR · Ankle) · Jake Ferguson(TE · 직전 경기 0% · IR · Knee - MCL) · ★T.J. Bass(G · 스냅 100% · 직전 경기 0% · IR · Knee) · LT Overton(DL · 스냅 25% · IR · 주간 보고) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) JAX 1 / DAL 1 — 값만(공식 비활성 발표 전)
 - 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A6 DAL +3.5 — 개장→마감 키 넘버 3·7 넘김 → 반대쪽 ATS(24~25 73-50 59%) · 2026 실시간 30-23 · 개장 -2.5 → 지금 +3.5(홈 기준) 키 넘버 넘김 ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄
 - 📏 스프레드 픽: **DAL +3.5** — 키 넘버를 넘긴 이동(개장 -2.5 → 지금 +3.5(홈 기준) 키 넘버 넘김 · 역사 2024~25 73-50 59.3% · 올해 30-23-3) · 조건부 · 기록용(돈 아님 · 사전 등록 SP 전향 24/30픽 12-12-3 · 이길 팀 예측·★·ML 판단과 무관)
 - 🗒️ 규칙 풀이(이 경기에 걸린 것 · 발행문에서 코드는 이 쉬운 이름·뜻·지금 성적으로 풀어 쓴다): 키 넘버를 넘긴 이동 관찰(A6) — 스프레드가 개장 뒤 3점이나 7점을 넘어 움직였으면, 움직인 반대쪽이 스프레드를 넘기는지 보는 중 · 이 경기 DAL +3.5 · 지금 성적 올해 30-23-3(53/20픽 판정) · 스프레드 픽 조건
@@ -935,26 +935,26 @@
 
 - 패스 매치업(서술 — 점수 아님) JAX 공격 → DAL 수비: QB Trevor Lawrence 투구 시간 2.88초 · CPOE +0.2 · 공격적 패스 17%(시도 403) · JAX 공격 피압박 경기당 6.6(적은 순 5위) vs DAL 수비 압박 경기당 9.0(리그 16위) (2025 경기당: DAL 압박 10.8 · JAX 피압박 8.3) · FTN: JAX 플레이액션 25%(많은 순 12위) · 블리츠 받을 때 EPA/드롭백 -0.08(좋은 순 23위 · 141회) · 가로채기 위험 패스 4.7% · vs DAL 블리츠 24%(많은 순 29위)
 - 패스 매치업(서술 — 점수 아님) DAL 공격 → JAX 수비: QB Dak Prescott 투구 시간 2.81초 · CPOE +1.5 · 공격적 패스 20%(시도 497) · DAL 공격 피압박 경기당 8.4(적은 순 19위) vs JAX 수비 압박 경기당 9.4(리그 10위) (2025 경기당: JAX 압박 9.6 · DAL 피압박 7.8) · FTN: DAL 플레이액션 24%(많은 순 14위) · 블리츠 받을 때 EPA/드롭백 +0.05(좋은 순 12위 · 182회) · 가로채기 위험 패스 2.5% · vs JAX 블리츠 33%(많은 순 12위)
-- 라인 이동: 스프레드(홈) 3.5 → 3.5 · 총점 54.5 → 55.5 (12-24 06:06 → 12-25 15:52) — 정보(뉴스 반영), 방향 근거 아님
+- 라인 이동: 스프레드(홈) 3.5 → 3.5 · 총점 54.5 → 55.5 (12-24 06:06 → 12-25 16:18) — 정보(뉴스 반영), 방향 근거 아님
 - 맥락(값만 — N5): 휴식 JAX 7일 / DAL 7일 · 날씨 Clear 50°F · 지붕 indoor
 - 🧱 색 맥락(값만 — 방향 근거 아님): 수비 색률(이번 주 경기하는 32팀 중 · 1위 = 색을 가장 많이 냄 · 🛡️ 수비 표의 32팀 순위와 다를 수 있음) JAX 5.0%(30위) / DAL 6.8%(14위) · 선발 QB 본인 색률(올해+작년 드롭백 합 · 이번 주 선발 29명 중 · 1위 = 색을 가장 많이 당함 · 선수 표의 올해 색%·순위와 기준이 다름) JAX Trevor Lawrence 5.6%(19위) / DAL Dak Prescott 4.4%(26위) · 색은 QB 쪽 값이 더 이어진다(시즌 전반→후반 상관 — QB 본인 0.48 · 수비 0.20)
-- 리스크: JAX 최종 지정 = ESPN 기준(Out 2 · Doubtful 0 · Questionable 6 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · 〔직접 서술 — 값만, 단정 금지〕
+- 리스크: JAX 최종 지정 = ESPN 기준(Out 3 · Doubtful 0 · Questionable 5 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · 〔직접 서술 — 값만, 단정 금지〕
 
 ## WAS@MIN  Sat 12-26 20:00 ET (17:00 PT) · U.S. Bank Stadium · indoor · WAS 6-7-1 / MIN 10-4
 
 - 팀: **Washington Commanders**(워싱턴 커맨더스) @ **Minnesota Vikings**(미네소타 바이킹스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **MIN 74% ★★★**(2018~25 이 별 적중 71%) · 예상 점수 **WAS 17.8 – MIN 24.8** (시장 배당 기준 — 가장 정확) · 점수 차 MIN 7.0 · 총점 42.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): WAS 17.0 – MIN 21.0 → MIN 62%
-- 🆕 직전 판(12-25 15:18) 대비 변동: ML +268/-332 → +267/-332
+- 🆕 직전 판(12-25 15:53) 대비 변동: ML +267/-332 → +267/-331
 
-- 시장(Draft Kings): 스프레드 홈 -7.0 · 총점 42.5 · ML WAS +267 / MIN -332 · nflverse 라인 7/42.5
-- 💵 가격(DK · 조회 12-25 15:55 PT): 스프레드 MIN -7 -112 / WAS +7 -107 · 총점 42.5 O -117 / U -103 · ML WAS +267 / MIN -332
+- 시장(Draft Kings): 스프레드 홈 -7.0 · 총점 42.5 · ML WAS +267 / MIN -331 · nflverse 라인 7/42.5
+- 💵 가격(DK · 조회 12-25 16:20 PT): 스프레드 MIN -7 -112 / WAS +7 -107 · 총점 42.5 O -117 / U -103 · ML WAS +267 / MIN -331
     ↳ 무비그 확률(수수료 뺀 시장 확률): MIN 커버 50.5% / WAS 커버 49.5% · Over 51.5% / Under 48.5% · 승리 WAS 26.2% / MIN 73.8%
-    ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): MIN -7 52.8% · WAS +7 51.7% · Over 53.9% · Under 50.7% · WAS ML 27.2% · MIN ML 76.9%
-    ↳ 개장 → 지금: 스프레드 MIN -2.5(-110) → -7(-112) · 총점 46.5(O -110) → 42.5(O -117) · ML MIN -142 → -332
-    ↳ Polymarket(사는 가격 · 조회 15:55 PT · 수수료 미반영): WAS ML 25c(+300) · MIN ML 76c(-317) · Over 42.5 52c(-108) · Under 42.5 49c(+104)
+    ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): MIN -7 52.8% · WAS +7 51.7% · Over 53.9% · Under 50.7% · WAS ML 27.2% · MIN ML 76.8%
+    ↳ 개장 → 지금: 스프레드 MIN -2.5(-110) → -7(-112) · 총점 46.5(O -110) → 42.5(O -117) · ML MIN -142 → -331
+    ↳ Polymarket(사는 가격 · 조회 16:20 PT · 수수료 미반영): WAS ML 25c(+300) · MIN ML 76c(-317) · Over 42.5 52c(-108) · Under 42.5 49c(+104)
     ↳ 쪽별 더 좋은 가격(같은 라인): WAS ML: Polymarket +300 · MIN ML: Polymarket -317 · Over 42.5: Polymarket -108 · Under 42.5: Polymarket +104
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 MIN -7.0(-112) · 총점 42.5(O -113) | 12-25 12:33 MIN -7.0(-112) · 총점 42.5(O -117) | 12-25 14:17 MIN -7.0(-112) · 총점 42.5(O -117) | 12-25 15:17 MIN -7.0(-112) · 총점 42.5(O -117) | 12-25 15:52 MIN -7.0(-112) · 총점 42.5(O -117)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 MIN -7.0(-112) · 총점 42.5(O -113) | 12-25 14:17 MIN -7.0(-112) · 총점 42.5(O -117) | 12-25 15:17 MIN -7.0(-112) · 총점 42.5(O -117) | 12-25 15:52 MIN -7.0(-112) · 총점 42.5(O -117) | 12-25 16:18 MIN -7.0(-112) · 총점 42.5(O -117)
 - 레이팅: WAS 공격 +0.011(패 -0.007/러 +0.034) · 수비 +0.050(패 +0.088/러 +0.032) · 순마진 -2.4 · PF/PA 22.0/23.4
 - 레이팅: MIN 공격 -0.053(패 -0.089/러 +0.004) · 수비 -0.048(패 -0.079/러 -0.014) · 순마진 -0.3 · PF/PA 19.9/16.3
 - 모델: 홈 마진 3.6 · 홈 승률 61.0% · 총점 43.7
@@ -966,13 +966,13 @@
     ↳ WAS 뉴스: 12-21 14:23 Commanders put K Drew Stevens on IR, may be without WR Treylon Burks vs. Vikings
     ↳ WAS 공식 이동: 12-22 Signed S Malik Spencer to the practice squad. | 12-21 Placed K Drew Stevens on injured reserve. Claimed K Riley Patterson off waivers from Baltimore. | 12-19 Placed WR Dyami Brown on injured reserve. Signed WR Jaden Bradley from the practice squad. Elevated DT Daniel Ekuale from the practice squad. | 12-16 Signed WR Malik Heath to the practice squad.
     ↳ MIN 뉴스: 12-23 03:00 Vikings' offensive struggles put spotlight on Kevin O'Connell | 12-22 12:51 Vikings, still seeking dependable No. 3 WR, reach deal with Darius Slayton
-    ↳ MIN 공식 이동: 12-23 Designated TE Josh Oliver to return from injured reserve. | 12-22 Signed WR Darius Slayton to the practice squad. Released WR Dayton Wade from the practice squad. | 12-16 Signed TE Devin Culp from the practice squad to the active roster. Signed TE Josh Kattus to the practice squad. | 12-15 Placed TE Gavin Bartholomew and LB Andrew Van Ginkel on injured reserve. Signed LB Josh Ross.
+    ↳ MIN 공식 이동: 12-23 Designated TE Josh Oliver to return from injured reserve. | 12-22 Signed WR Darius Slayton to the practice squad. Released WR Dayton Wade from the practice squad. | 12-16 Signed TE Devin Culp from the practice squad to the active roster. Signed TE Josh Kattus to the practice squad.
 - 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): WAS 매수 25¢(매도 24¢) / MIN 매수 76¢(매도 75¢) · 중간값을 합 100% 로 맞추면 WAS 24.5% / MIN 75.5%
 - 🧮 ESPN 전력 지수 FPI(값만 — 예측 확률·★·판단 근거 아님 · ESPN 자체 모델 · 앞으로 값만 쌓는다 — 과거 값은 경기 뒤 고쳐졌을 수 있어 검정에 쓰지 않음): 경기 승률 WAS 29.0% / MIN 70.8% · FPI WAS -2.8(19위) / MIN +2.0(11위) · 차 WAS -4.8(중립 구장 기준 점수 차) · 효율 순위 공격 WAS 18위 / MIN 28위 · 수비 WAS 15위 / MIN 2위 · 스페셜팀 WAS 20위 / MIN 3위
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 WAS +0.09(18위) / MIN +2.69(1위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 WAS +0.3%p(13위) / MIN +2.7%p(6위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
 - 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · 바닥선 = 최근 12경기 최저값의 75% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · 러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정) · 픽 팀 MIN:
     ↳ 확실: Kirk Cousins(QB) 패스 성공 14 이상(최근 12경기 12/12 · 최저 19 · 평균 24 · Kalshi 최저 라인 19 이상 예 78~79센트(우리 바닥선보다 높은 라인)) | Kirk Cousins(QB) 패싱 야드 139 이상(최근 12경기 12/12 · 최저 186 · 평균 268 · Kalshi 최저 라인 175 이상 예 84~86센트(우리 바닥선보다 높은 라인)) | Aaron Jones Sr.(RB) 러시 시도 3 이상(최근 12경기 12/12 · 최저 5 · 평균 11 · Kalshi 최저 라인 7 이상 예 74~76센트(우리 바닥선보다 높은 라인))
-    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Kirk Cousins 패스 성공 — Polymarket US 20 이상 예 55~86센트(9/12) · 22 이상 예 44~73센트(8/12) / Kalshi 19 이상 예 78~79센트(12/12) | Kirk Cousins 패싱 야드 — Polymarket US 150 이상 예 80~98센트(12/12) · 175 이상 예 83~87센트(12/12) / Kalshi 175 이상 예 84~86센트(12/12) | Aaron Jones Sr. 러시 시도 — Polymarket US 4 이상 예 76~96센트(12/12) · 8 이상 예 62~63센트(10/12) / Kalshi 7 이상 예 74~76센트(10/12)
+    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Kirk Cousins 패스 성공 — Polymarket US 20 이상 예 55~86센트(9/12) · 22 이상 예 44~73센트(8/12) / Kalshi 19 이상 예 78~79센트(12/12) | Kirk Cousins 패싱 야드 — Polymarket US 150 이상 예 79~99센트(12/12) · 175 이상 예 83~87센트(12/12) / Kalshi 175 이상 예 84~86센트(12/12) | Aaron Jones Sr. 러시 시도 — Polymarket US 4 이상 예 76~96센트(12/12) · 8 이상 예 62~63센트(10/12) / Kalshi 7 이상 예 74~76센트(10/12)
 - 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 WAS Out 5 — Quan Martin(S · 스냅 46% · 직전 경기 36% · Groin) · ★Charles Omenihu(DE · 스냅 62% · 직전 경기 0% · Calf) · ★Treylon Burks(WR · 스냅 80% · 직전 경기 75% · Quadriceps) · Drew Stevens(PK · 직전 경기 0% · IR · Hamstring) · Dyami Brown(WR · 스냅 34% · IR · 주간 보고) / MIN Out 4 — Kyle Van Noy(LB · 스냅 53% · 직전 경기 40% · Hamstring) · Josh Oliver(TE · 직전 경기 0% · IR · Biceps) · Gavin Bartholomew(TE · 스냅 18% · 직전 경기 0% · IR · Knee - MCL) · Andrew Van Ginkel(LB · 스냅 33% · 직전 경기 0% · IR · Shoulder) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) WAS 2 / MIN 0 — 값만(공식 비활성 발표 전)
 - 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A6 WAS +7 — 개장→마감 키 넘버 3·7 넘김 → 반대쪽 ATS(24~25 73-50 59%) · 2026 실시간 30-23 · 개장 -2.5 → 지금 -7(홈 기준) 키 넘버 넘김 ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄
 - 📏 스프레드 픽: **WAS +7** — 키 넘버를 넘긴 이동(개장 -2.5 → 지금 -7(홈 기준) 키 넘버 넘김 · 역사 2024~25 73-50 59.3% · 올해 30-23-3) · 조건부 · 기록용(돈 아님 · 사전 등록 SP 전향 24/30픽 12-12-3 · 이길 팀 예측·★·ML 판단과 무관)
@@ -1148,7 +1148,7 @@
 - 팀: **Buffalo Bills**(버펄로 빌스) @ **Denver Broncos**(덴버 브롱코스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **BUF 60% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **BUF 28.2 – DEN 25.2** (시장 배당 기준 — 가장 정확 · 킥오프 때 동결된 값) · 점수 차 BUF 3.0 · 총점 53.4
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): BUF 26.4 – DEN 22.3 → BUF 63%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(DK): 스프레드 홈 3.0 · 총점 53.5 · ML BUF -167 / DEN +141(킥오프 전 마지막 판 12-25 12:33) · nflverse 라인 -3/53.5
 - 레이팅: BUF 공격 +0.101(패 +0.111/러 +0.080) · 수비 +0.012(패 -0.041/러 +0.071) · 순마진 +5.5 · PF/PA 30.3/22.1
@@ -1162,7 +1162,7 @@
     ↳ BUF 공식 이동: 12-24 Placed DT Greg Gaines on injured reserve. | 12-19 Elevated CB Tre'Davious White from the practice squad. | 12-17 Signed S Dell Pettus to the practice squad. | 12-15 Placed CB Dee Alford on injured reserve. Signed DB Te'Cory Couch from the practice squad to the active roster. Signed CB Reese Taylor to the practice squad. Released CB Kader Kohou from the practice squad.
     ↳ DEN 뉴스: 12-24 13:38 Sources: Broncos' Alex Singleton has ankle procedure, targets playoff return | 12-24 06:05 Five Broncos hit with illness ahead of Christmas Day game against Bills | 12-22 13:31 Annabel Bowlen, wife of late Broncos owner Pat, dies at 74 | 12-22 05:00 The underrated All-Pro: No one torments quarterbacks like Broncos DT Zach Allen
     ↳ DEN 공식 이동: 12-22 Signed LB Jack Dingle to the practice squad. | 12-16 Signed DT Jordan Miller to the practice squad. | 12-15 Released RB Jaret Patterson from the practice squad.
-- 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): BUF 매수 55¢(매도 54¢) / DEN 매수 46¢(매도 45¢) · 중간값을 합 100% 로 맞추면 BUF 54.5% / DEN 45.5%
+- 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): BUF 매수 44¢(매도 43¢) / DEN 매수 57¢(매도 56¢) · 중간값을 합 100% 로 맞추면 BUF 43.5% / DEN 56.5%
 - 🧮 ESPN 전력 지수 FPI(값만 — 예측 확률·★·판단 근거 아님 · ESPN 자체 모델 · 앞으로 값만 쌓는다 — 과거 값은 경기 뒤 고쳐졌을 수 있어 검정에 쓰지 않음): FPI BUF +5.8(2위) / DEN +1.9(12위) · 차 BUF +3.9(중립 구장 기준 점수 차) · 효율 순위 공격 BUF 4위 / DEN 16위 · 수비 BUF 20위 / DEN 12위 · 스페셜팀 BUF 1위 / DEN 12위
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 BUF +2.68(2위) / DEN +0.92(8위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 BUF -0.8%p(15위) / DEN +1.2%p(10위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
 - 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · 바닥선 = 최근 12경기 최저값의 75% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · 러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정) · 픽 팀 BUF(킥오프 때 기록된 줄 그대로 · 시장 가격은 경기 중이라 안 실음):
@@ -1281,7 +1281,7 @@
 | XP | 105/115 91% | 121/121 100% |
 | 최장·블록·올해 | 최장 61야드 · 블록 0 · 2026 29/30 · 50+ 6/7 86% | 최장 57야드 · 블록 3 · 2026 24/28 · 50+ 4/6 67% |
 
-  ↳ 이 경기 조건: outdoors · Sunny — 실외 강풍·추위면 40야드 밖 성공률이 평균보다 떨어진다(값만, 총점·키 넘버 3 서술 재료). 키커 교체(부상·영입)는 발행 세션이 웹 확인.
+  ↳ 이 경기 조건: outdoors · Mostly clear — 실외 강풍·추위면 40야드 밖 성공률이 평균보다 떨어진다(값만, 총점·키 넘버 3 서술 재료). 키커 교체(부상·영입)는 발행 세션이 웹 확인.
 
 - 🧑‍⚖️ 심판 크루: nflverse 미배정(배정되면 자동 표시 — 보통 경기 주 후반) · 발행 세션이 웹으로 확인하면 「보도」 라벨
 
@@ -1293,7 +1293,7 @@
 | 패스 보호 vs 상대 압박 | 피압박 6.1/경기 vs DEN 압박 10.5/경기 | 피압박 7.1/경기 vs BUF 압박 10.1/경기 | 0 — 2018~22 압박 미스매치 −0.19점 p .64(F3 · n632) |
 | 패스 공격 vs 상대 패스 수비(드롭백 EPA) | 공격 +0.193 vs DEN 수비 +0.001 | 공격 +0.034 vs BUF 수비 +0.039 | 0 — 팀 EPA 모델 점수 차 오차 10.48 > 시장 9.92(1,151경기) |
 | 휴식 | 6일 | 5일 | 0 — 2023~25 라인·일정 15항목 전부 잡음(BH) · 목요일 원정 48.9% |
-| 날씨 | outdoors · Sunny 51°F | (같은 구장) | 0 — 바람 15mph+ 언더는 따로 관찰 중(2006~25 55%, 최근 3년 53% — 약한 신호) |
+| 날씨 | outdoors · Mostly clear 47°F | (같은 구장) | 0 — 바람 15mph+ 언더는 따로 관찰 중(2006~25 55%, 최근 3년 53% — 약한 신호) |
 | 주전 결장(스냅 60%+) | ★주전 Out/Doubtful 0명 | ★주전 Out/Doubtful 1명 | 0 — 주전 결장 수 차 −0.15점/명 p .44(F1 · n2,110) · 라인 뒤 발표분만 「새 정보」 관찰 |
 | 작년 성적 | 2025 12-5(0.706) | 2025 14-3(0.824) | 0 — 2007~25 작년 승률 .25+ 높은 팀 커버 50.3%(n1,934) · 시장 확률과 실제 승률 일치(37.5% vs 38.3%) |
 | 최근 맞대결(2023~ · 최근 1경기) | BUF 0승 | DEN 1승 · 2023 DEN 24–22 BUF | 0 — 2006~25 직전 맞대결 진 팀 리턴매치 커버 51.5%(n2,594 · 손익분기 52.4% 미만, 우연 범위) · MLB H2H 도 기각(9/1·9/5) |
@@ -1334,7 +1334,7 @@
 - 패스 매치업(서술 — 점수 아님) BUF 공격 → DEN 수비: QB Josh Allen 투구 시간 2.90초 · CPOE -1.5 · 공격적 패스 14%(시도 416) · BUF 공격 피압박 경기당 6.1(적은 순 3위) vs DEN 수비 압박 경기당 10.5(리그 3위) (2025 경기당: DEN 압박 13.4 · BUF 피압박 5.8) · FTN: BUF 플레이액션 25%(많은 순 10위) · 블리츠 받을 때 EPA/드롭백 +0.04(좋은 순 15위 · 158회) · 가로채기 위험 패스 3.7% · vs DEN 블리츠 36%(많은 순 6위)
 - 패스 매치업(서술 — 점수 아님) DEN 공격 → BUF 수비: QB Bo Nix 투구 시간 2.94초 · CPOE -2.8 · 공격적 패스 11%(시도 468) · DEN 공격 피압박 경기당 7.1(적은 순 6위) vs BUF 수비 압박 경기당 10.1(리그 6위) (2025 경기당: BUF 압박 7.8 · DEN 피압박 7.5) · FTN: DEN 플레이액션 24%(많은 순 13위) · 블리츠 받을 때 EPA/드롭백 -0.05(좋은 순 22위 · 164회) · 가로채기 위험 패스 3.2% · vs BUF 블리츠 34%(많은 순 8위)
 - 라인 이동: 스프레드(홈) 3.0 → 3.0 · 총점 52.5 → 53.5 (12-24 06:06 → 12-25 12:33) — 정보(뉴스 반영), 방향 근거 아님
-- 맥락(값만 — N5): 휴식 BUF 6일 / DEN 5일 · 날씨 Sunny 51°F · 지붕 outdoors
+- 맥락(값만 — N5): 휴식 BUF 6일 / DEN 5일 · 날씨 Mostly clear 47°F · 지붕 outdoors
 - 🧱 색 맥락(값만 — 방향 근거 아님): 수비 색률(이번 주 경기하는 32팀 중 · 1위 = 색을 가장 많이 냄 · 🛡️ 수비 표의 32팀 순위와 다를 수 있음) BUF 6.3%(17위) / DEN 7.7%(8위) · 선발 QB 본인 색률(올해+작년 드롭백 합 · 이번 주 선발 29명 중 · 1위 = 색을 가장 많이 당함 · 선수 표의 올해 색%·순위와 기준이 다름) BUF Josh Allen 6.4%(15위) / DEN Bo Nix 3.5%(29위) · 색은 QB 쪽 값이 더 이어진다(시즌 전반→후반 상관 — QB 본인 0.48 · 수비 0.20)
 - 리스크: 자동 항목 없음 · 〔직접 서술 — 값만, 단정 금지〕
 
@@ -1343,16 +1343,16 @@
 - 팀: **Tampa Bay Buccaneers**(탬파베이 버커니어스) @ **Atlanta Falcons**(애틀랜타 팰컨스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **TB 61% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **TB 22.2 – ATL 19.2** (시장 배당 기준 — 가장 정확) · 점수 차 TB 3.0 · 총점 41.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): TB 20.6 – ATL 18.8 → TB 55%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(Draft Kings): 스프레드 홈 3.0 · 총점 41.5 · ML TB -171 / ATL +144 · nflverse 라인 -3/41.5
-- 💵 가격(DK · 조회 12-25 15:56 PT): 스프레드 ATL +3 -102 / TB -3 -117 · 총점 41.5 O -105 / U -115 · ML TB -171 / ATL +144
+- 💵 가격(DK · 조회 12-25 16:21 PT): 스프레드 ATL +3 -102 / TB -3 -117 · 총점 41.5 O -105 / U -115 · ML TB -171 / ATL +144
     ↳ 무비그 확률(수수료 뺀 시장 확률): ATL 커버 48.4% / TB 커버 51.6% · Over 48.9% / Under 51.1% · 승리 TB 60.6% / ATL 39.4%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): ATL +3 50.5% · TB -3 53.9% · Over 51.2% · Under 53.5% · TB ML 63.1% · ATL ML 41.0%
     ↳ 개장 → 지금: 스프레드 ATL +1.5(-110) → +3(-102) · 총점 45.5(O -110) → 41.5(O -105) · ML ATL +105 → +144
-    ↳ Polymarket(사는 가격 · 조회 15:56 PT · 수수료 미반영): TB ML 61c(-156) · ATL ML 40c(+150)
+    ↳ Polymarket(사는 가격 · 조회 16:21 PT · 수수료 미반영): TB ML 61c(-156) · ATL ML 40c(+150)
     ↳ 쪽별 더 좋은 가격(같은 라인): TB ML: Polymarket -156 · ATL ML: Polymarket +150
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 ATL 3.0(-118) · 총점 42.5(O -115) | 12-25 12:33 ATL 3.0(-118) · 총점 42.5(O -115) | 12-25 14:17 ATL 3.0(-102) · 총점 41.5(O -105) | 12-25 15:17 ATL 3.0(-102) · 총점 41.5(O -105) | 12-25 15:52 ATL 3.0(-102) · 총점 41.5(O -105)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 ATL 3.0(-118) · 총점 42.5(O -115) | 12-25 14:17 ATL 3.0(-102) · 총점 41.5(O -105) | 12-25 15:17 ATL 3.0(-102) · 총점 41.5(O -105) | 12-25 15:52 ATL 3.0(-102) · 총점 41.5(O -105) | 12-25 16:18 ATL 3.0(-102) · 총점 41.5(O -105)
 - 레이팅: TB 공격 -0.012(패 -0.038/러 +0.027) · 수비 +0.003(패 +0.008/러 -0.003) · 순마진 -0.9 · PF/PA 22.6/23.1
 - 레이팅: ATL 공격 -0.032(패 -0.041/러 -0.000) · 수비 +0.026(패 +0.032/러 +0.009) · 순마진 -3.6 · PF/PA 18.7/25.3
 - 모델: 홈 마진 -5.7 · 홈 승률 33.2% · 총점 40.8 · QB 조정 TB 0.0 / ATL -4.5
@@ -1551,7 +1551,7 @@
 
 - 패스 매치업(서술 — 점수 아님) TB 공격 → ATL 수비: QB Baker Mayfield 투구 시간 2.86초 · CPOE -1.9 · 공격적 패스 15%(시도 329) · TB 공격 피압박 경기당 7.4(적은 순 8위) vs ATL 수비 압박 경기당 9.4(리그 11위) (2025 경기당: ATL 압박 9.2 · TB 피압박 5.6) · FTN: TB 플레이액션 18%(많은 순 28위) · 블리츠 받을 때 EPA/드롭백 -0.12(좋은 순 29위 · 152회) · 가로채기 위험 패스 3.1% · vs ATL 블리츠 27%(많은 순 24위)
 - 패스 매치업(서술 — 점수 아님) ATL 공격 → TB 수비: QB Daniel Jones 투구 시간 2.83초 · CPOE -4.3 · 공격적 패스 14%(시도 351) · ATL 공격 피압박 경기당 5.4(적은 순 1위) vs TB 수비 압박 경기당 7.7(리그 26위) (2025 경기당: TB 압박 7.8 · ATL 피압박 6.7) · FTN: ATL 플레이액션 20%(많은 순 23위) · 블리츠 받을 때 EPA/드롭백 -0.11(좋은 순 27위 · 172회) · 가로채기 위험 패스 5.8% · vs TB 블리츠 40%(많은 순 3위)
-- 라인 이동: 스프레드(홈) 3.0 → 3.0 · 총점 42.5 → 41.5 (12-24 06:06 → 12-25 15:52) — 정보(뉴스 반영), 방향 근거 아님
+- 라인 이동: 스프레드(홈) 3.0 → 3.0 · 총점 42.5 → 41.5 (12-24 06:06 → 12-25 16:18) — 정보(뉴스 반영), 방향 근거 아님
 - 맥락(값만 — N5): 휴식 TB 7일 / ATL 7일 · 날씨 Showers 43°F · 지붕 indoor
 - 🧱 색 맥락(값만 — 방향 근거 아님): 수비 색률(이번 주 경기하는 32팀 중 · 1위 = 색을 가장 많이 냄 · 🛡️ 수비 표의 32팀 순위와 다를 수 있음) TB 5.4%(26위) / ATL 5.3%(27위) · 선발 QB 본인 색률(올해+작년 드롭백 합 · 이번 주 선발 29명 중 · 1위 = 색을 가장 많이 당함 · 선수 표의 올해 색%·순위와 기준이 다름) TB Baker Mayfield 7.2%(11위) / ATL Daniel Jones 6.0%(17위) · 색은 QB 쪽 값이 더 이어진다(시즌 전반→후반 상관 — QB 본인 0.48 · 수비 0.20) · 지켜보는 중(2026-11-25 Paul · 값만 · 방향 근거 아님): 공격 색 허용률 차 2.0%p 이상 — TB 9.0% / ATL 5.4% · 차 3.6%p (3.0%p 이상) · 낮은 쪽 ATL · 올해 낮은 쪽 53승 33패(승률 62% · 시장 기대 62% · 차 -0.3%p) · 스프레드 42-43-2 · 2018~2025 낮은 쪽 499승 292패(승률 63% · 시장 기대 61%) · 스프레드 393-374-24
 - 리스크: ATL 백업 QB 선발 — 시즌 주전 M.Penix IR 대신 예상 선발 Daniel Jones(뎁스차트 QB1 · 올해 이 팀에서 선발 0경기) → 모델 −4.5점 · TB 최종 지정 = ESPN 기준(Out 5 · Doubtful 0 · Questionable 2 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · ATL 최종 지정 = ESPN 기준(Out 4 · Doubtful 0 · Questionable 1 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · 〔직접 서술 — 값만, 단정 금지〕
@@ -1561,7 +1561,7 @@
 - 팀: **Green Bay Packers**(그린베이 패커스) @ **Chicago Bears**(시카고 베어스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **CHI 62% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **GB 22.0 – CHI 25.5** (시장 배당 기준 — 가장 정확 · 킥오프 때 동결된 값) · 점수 차 CHI 3.5 · 총점 47.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): GB 22.1 – CHI 25.0 → CHI 59%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(DK): 스프레드 홈 -3.5 · 총점 47.5 · ML GB +154 / CHI -183(킥오프 전 마지막 판 12-25 09:03) · nflverse 라인 3.5/47.5
 - 레이팅: GB 공격 +0.075(패 +0.135/러 +0.002) · 수비 +0.013(패 +0.037/러 -0.005) · 순마진 +3.8 · PF/PA 24.1/22.4
@@ -1762,18 +1762,18 @@
 ## TEN@LV  Sun 12-27 16:05 ET (13:05 PT) · Allegiant Stadium · indoor · TEN 3-11 / LV 5-9
 
 - 팀: **Tennessee Titans**(테네시 타이탄스) @ **Las Vegas Raiders**(라스베이거스 레이더스) · 로고는 보드(Artifact)에서
-- 🔮 **예측**: 이길 팀 **LV 58% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **TEN 24.2 – LV 27.2** (시장 배당 기준 — 가장 정확) · 점수 차 LV 3.0 · 총점 51.5
+- 🔮 **예측**: 이길 팀 **LV 59% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **TEN 24.2 – LV 27.2** (시장 배당 기준 — 가장 정확) · 점수 차 LV 3.0 · 총점 51.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): TEN 23.5 – LV 28.1 → LV 64%
-- 🆕 직전 판(12-25 15:18) 대비 변동: LV Out 추가 Jeremy Chinn, Michael Mayer
+- 🆕 직전 판(12-25 15:53) 대비 변동: ML +130/-155 → +133/-157
 
-- 시장(Draft Kings): 스프레드 홈 -3.0 · 총점 51.5 · ML TEN +130 / LV -155 · nflverse 라인 3/51.5
-- 💵 가격(DK · 조회 12-25 15:57 PT): 스프레드 LV -3 -105 / TEN +3 -114 · 총점 51.5 O -118 / U -102 · ML TEN +130 / LV -155
-    ↳ 무비그 확률(수수료 뺀 시장 확률): LV 커버 49.0% / TEN 커버 51.0% · Over 51.7% / Under 48.3% · 승리 TEN 41.7% / LV 58.3%
-    ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): LV -3 51.2% · TEN +3 53.3% · Over 54.1% · Under 50.5% · TEN ML 43.5% · LV ML 60.8%
-    ↳ 개장 → 지금: 스프레드 LV -1.5(-110) → -3(-105) · 총점 43.5(O -110) → 51.5(O -118) · ML LV -125 → -155
-    ↳ Polymarket(사는 가격 · 조회 15:57 PT · 수수료 미반영): TEN ML 41c(+144) · LV ML 60c(-150)
+- 시장(Draft Kings): 스프레드 홈 -3.0 · 총점 51.5 · ML TEN +133 / LV -157 · nflverse 라인 3/51.5
+- 💵 가격(DK · 조회 12-25 16:21 PT): 스프레드 LV -3 -105 / TEN +3 -114 · 총점 51.5 O -118 / U -102 · ML TEN +133 / LV -157
+    ↳ 무비그 확률(수수료 뺀 시장 확률): LV 커버 49.0% / TEN 커버 51.0% · Over 51.7% / Under 48.3% · 승리 TEN 41.3% / LV 58.7%
+    ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): LV -3 51.2% · TEN +3 53.3% · Over 54.1% · Under 50.5% · TEN ML 42.9% · LV ML 61.1%
+    ↳ 개장 → 지금: 스프레드 LV -1.5(-110) → -3(-105) · 총점 43.5(O -110) → 51.5(O -118) · ML LV -125 → -157
+    ↳ Polymarket(사는 가격 · 조회 16:21 PT · 수수료 미반영): TEN ML 41c(+144) · LV ML 60c(-150)
     ↳ 쪽별 더 좋은 가격(같은 라인): TEN ML: Polymarket +144 · LV ML: Polymarket -150
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 LV -3.0(-104) · 총점 51.5(O -118) | 12-25 12:33 LV -3.0(-104) · 총점 51.5(O -118) | 12-25 14:17 LV -3.0(-105) · 총점 51.5(O -118) | 12-25 15:17 LV -3.0(-105) · 총점 51.5(O -118) | 12-25 15:52 LV -3.0(-105) · 총점 51.5(O -118)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 LV -3.0(-104) · 총점 51.5(O -118) | 12-25 14:17 LV -3.0(-105) · 총점 51.5(O -118) | 12-25 15:17 LV -3.0(-105) · 총점 51.5(O -118) | 12-25 15:52 LV -3.0(-105) · 총점 51.5(O -118) | 12-25 16:18 LV -3.0(-105) · 총점 51.5(O -118)
 - 레이팅: TEN 공격 -0.040(패 -0.081/러 -0.009) · 수비 +0.084(패 +0.113/러 +0.032) · 순마진 -7.7 · PF/PA 20.6/28.0
 - 레이팅: LV 공격 -0.069(패 -0.055/러 -0.119) · 수비 +0.069(패 +0.085/러 +0.018) · 순마진 -8.5 · PF/PA 24.2/29.4
 - 모델: 홈 마진 0.6 · 홈 승률 52.0% · 총점 49.0
@@ -1786,13 +1786,13 @@
     ↳ TEN 뉴스: 12-25 12:56 Titans rookie WR Carnell Tate ruled out vs. Raiders with ankle injury | 12-23 05:32 Titans induct Chris Johnson into Ring of Honor in private ceremony at his home | 12-21 08:15 Source: Titans WR Carnell Tate has low-grade ankle sprain, is week-to-week
     ↳ TEN 공식 이동: 12-22 Signed G Garrett Dellinger and DB Erick Hallett to the practice squad. Released DB Derrick Canteen and DT Chris Smith from the practice squad. | 12-21 Signed WR Cameron Dorner to the practice squad. | 12-19 Activated G Peter Skoronksi from injured reserve. Signed WR K.J. Osborn from the practice squad. | 12-17 Signed DB Jaylon Jones to the practice squad. Waived LB Jimmy Ciarlo.
     ↳ LV 뉴스: 12-23 12:41 Sources: Raiders, QB Aidan O'Connell reach 3-year, $20M extension | 12-21 09:00 What happened to the Raiders' offense in the 4th quarter against Denver?
-    ↳ LV 공식 이동: 12-19 Elevated WR Deven Thompkins from the practice squad. | 12-15 Signed WR Jason Brownlee to the practice squad. Released DT David Blay from the practice squad.
+    ↳ LV 공식 이동: 12-19 Elevated WR Deven Thompkins from the practice squad.
 - 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): TEN 매수 42¢(매도 41¢) / LV 매수 60¢(매도 59¢) · 중간값을 합 100% 로 맞추면 TEN 41.1% / LV 58.9%
 - 🧮 ESPN 전력 지수 FPI(값만 — 예측 확률·★·판단 근거 아님 · ESPN 자체 모델 · 앞으로 값만 쌓는다 — 과거 값은 경기 뒤 고쳐졌을 수 있어 검정에 쓰지 않음): 경기 승률 TEN 52.9% / LV 46.7% · FPI TEN -5.6(27위) / LV -7.2(28위) · 차 TEN +1.7(중립 구장 기준 점수 차) · 효율 순위 공격 TEN 23위 / LV 17위 · 수비 TEN 31위 / LV 30위 · 스페셜팀 TEN 27위 / LV 7위
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 TEN -1.21(25위) / LV +1.00(7위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 TEN -3.7%p(26위) / LV -2.9%p(23위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
 - 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · 바닥선 = 최근 12경기 최저값의 75% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · 러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정) · 픽 팀 LV:
     ↳ 확실: Ashton Jeanty(RB) 리셉션 2 이상(최근 12경기 12/12 · 최저 3 · 평균 4 · Kalshi 최저 라인 2 이상 예 86~92센트)
-    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Ashton Jeanty 리셉션 — Polymarket US 3 이상 예 72~78센트(12/12) · 4 이상 예 59~60센트(8/12) / Kalshi 2 이상 예 86~92센트(12/12)
+    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Ashton Jeanty 리셉션 — Polymarket US 3 이상 예 72~78센트(12/12) · 4 이상 예 58~61센트(8/12) / Kalshi 2 이상 예 86~92센트(12/12)
 - 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 TEN Out 7 — John Franklin-Myers(DE · 스냅 43% · 직전 경기 30% · Concussion) · Truman Jones(DE · 스냅 2% · 직전 경기 0% · Hamstring) · ★Carnell Tate(WR · 스냅 71% · 직전 경기 24% · Ankle) · Jackson Slater(G · 직전 경기 0% · IR · Foot) · Wan'Dale Robinson(WR · 직전 경기 0% · IR · Ankle) · Tommy Townsend(P · 직전 경기 0% · IR · Achilles) · James Williams Sr.(LB · 직전 경기 0% · IR · Hamstring) / LV Out 2 — ★Michael Mayer(TE · 스냅 77% · 직전 경기 81% · Knee) · ★Jeremy Chinn(S · 스냅 85% · 직전 경기 70% · Back) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) TEN 1 / LV 2 — 값만(공식 비활성 발표 전)
 - 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A6 TEN +3 — 개장→마감 키 넘버 3·7 넘김 → 반대쪽 ATS(24~25 73-50 59%) · 2026 실시간 30-23 · 개장 -1.5 → 지금 -3(홈 기준) 키 넘버 넘김 ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄
 - 📏 스프레드 픽: **TEN +3** — 키 넘버를 넘긴 이동(개장 -1.5 → 지금 -3(홈 기준) 키 넘버 넘김 · 역사 2024~25 73-50 59.3% · 올해 30-23-3) · 조건부 · 기록용(돈 아님 · 사전 등록 SP 전향 24/30픽 12-12-3 · 이길 팀 예측·★·ML 판단과 무관)
@@ -1871,7 +1871,7 @@
 
   ↳ 읽는 법: 압박·색은 상대 OL·QB 색 허용률(선수 표)과 맞춰 보고, 커버리지 「타깃→허용」은 많이 노려진 CB 를 뜻한다(허용 수가 많다고 나쁜 것은 아님 — 야드/타깃이 기준). 놓친 태클은 상대 RB 야드/캐리와 함께. 전부 서술 재료 — 2018~25 백테스트에서 시장을 못 이겼고, 색률 상위 8 수비는 오히려 시장이 과대평가(A10 관찰).
 
-- 📌 **결론 재료(자동 — 10판 ML 전용 · MLB A9 방식 · 발행 세션은 팀 비교·선수 비교·변수·정리를 이 재료로 푼다, 값 재계산 금지)**: 이길 팀 LV 58% ★★(10판: 예상 점수·방향·스프레드/총점 판단은 쓰지 않는다 — ML 전용) · 스탯 격차 상위 3(32팀 순위 차 순): 득점(경기당): TEN 20.6점 · 23위(하위) vs LV 24.2점 · 9위(상위) — 경미 · LV 쪽 / 러시 공격(러시당 EPA): TEN -0.037 · 17위(중간) vs LV -0.129 · 31위(하위) — 경미 · TEN 쪽 / 3rd down 전환(공격): TEN 40% · 19위(중간) vs LV 45% · 5위(상위) — 경미 · LV 쪽 · 선수 핵심: QB TEN C.Ward (예상 선발) EPA 27/49위·중간 vs LV F.Mendoza (예상 선발) EPA 33/49위·중간 · 타깃 1위 TEN C.Tate(Out) 타깃 88 · 야드/타깃 14/258위·상위 vs LV B.Bowers 타깃 89 · 야드/타깃 34/258위·상위 · 캐리 1위 TEN T.Pollard 캐리 263 · 야드/캐리 29/89위·중간 vs LV A.Jeanty 캐리 178 · 야드/캐리 71/89위·하위 · ★주전 Out/Doubtful TEN 1명 / LV 2명 · ESPN 명단 Out 까지 세면 ★주전 결장 TEN 1 / LV 2 — 🏥 줄 그대로(공식 비활성 발표 전) · 공식 비활성 미발표(🏥 줄) · 새 정보 후보(판 시각 뒤 결장 확정되면 새 정보 — ★주전 Q/Doubtful): LV Maxx Crosby(Q) · 관찰 각도(페이퍼): A6 TEN +3
+- 📌 **결론 재료(자동 — 10판 ML 전용 · MLB A9 방식 · 발행 세션은 팀 비교·선수 비교·변수·정리를 이 재료로 푼다, 값 재계산 금지)**: 이길 팀 LV 59% ★★(10판: 예상 점수·방향·스프레드/총점 판단은 쓰지 않는다 — ML 전용) · 스탯 격차 상위 3(32팀 순위 차 순): 득점(경기당): TEN 20.6점 · 23위(하위) vs LV 24.2점 · 9위(상위) — 경미 · LV 쪽 / 러시 공격(러시당 EPA): TEN -0.037 · 17위(중간) vs LV -0.129 · 31위(하위) — 경미 · TEN 쪽 / 3rd down 전환(공격): TEN 40% · 19위(중간) vs LV 45% · 5위(상위) — 경미 · LV 쪽 · 선수 핵심: QB TEN C.Ward (예상 선발) EPA 27/49위·중간 vs LV F.Mendoza (예상 선발) EPA 33/49위·중간 · 타깃 1위 TEN C.Tate(Out) 타깃 88 · 야드/타깃 14/258위·상위 vs LV B.Bowers 타깃 89 · 야드/타깃 34/258위·상위 · 캐리 1위 TEN T.Pollard 캐리 263 · 야드/캐리 29/89위·중간 vs LV A.Jeanty 캐리 178 · 야드/캐리 71/89위·하위 · ★주전 Out/Doubtful TEN 1명 / LV 2명 · ESPN 명단 Out 까지 세면 ★주전 결장 TEN 1 / LV 2 — 🏥 줄 그대로(공식 비활성 발표 전) · 공식 비활성 미발표(🏥 줄) · 새 정보 후보(판 시각 뒤 결장 확정되면 새 정보 — ★주전 Q/Doubtful): LV Maxx Crosby(Q) · 관찰 각도(페이퍼): A6 TEN +3
 
 - 🤝 **맞대결(최근 3시즌 2023~ · 플레이오프 포함 · 값만 — 2006~25 직전 맞대결 진 팀 리턴매치 커버 51.5%, 우연 범위)**:
 
@@ -1935,7 +1935,7 @@
 | 공격 드라이브 득점(TD+FG) 확률(r 0.54·실력) | 37% | 44% |
 | 상대 수비가 내준 드라이브당 득점(r 0.36·중간) — 원값 → 보정 | LV 수비 2.60 → 2.33 | TEN 수비 2.63 → 2.33 |
 | 예상 득점 — 드라이브 모델(리그 2.07/드라이브 · 경기당 11드라이브) / 시장 내재 | 23.5 / 24.2 | 28.1 / 27.2 |
-| 승리 확률 — 시장(ML 무비그) | 42% | 58% |
+| 승리 확률 — 시장(ML 무비그) | 41% | 59% |
 | QB(예상 선발 — 2026 실제 성적) | C.Ward: 완성 67%(r 0.40·중간) · CPOE +2.0(r 0.41·중간) · 야드/시도 6.6(r 0.48·실력) · EPA/드롭백 -0.03(r 0.47·실력) · TD 3.7%(r 0.39·중간) · 색 6.2%(r 0.46·실력) · INT 1.3%(r 0.03·운) · 시도 456 · 드롭백 486 | F.Mendoza: 완성 59%(r 0.40·중간) · CPOE -7.3(r 0.41·중간) · 야드/시도 7.3(r 0.48·실력) · EPA/드롭백 -0.06(r 0.47·실력) · TD 4.1%(r 0.39·중간) · 색 15.6%(r 0.46·실력) · INT 1.4%(r 0.03·운) · 시도 146 · 드롭백 173 |
 | 리시버 상위 2(타깃순) | C.Tate ⚠️Out: 타깃 88 · 캐치율 67%(r 0.50·실력) · 야드/타깃 10.6(r 0.34·중간) · TD 4(r 0.18·운) / G.Helm: 타깃 57 · 캐치율 67%(r 0.50·실력) · 야드/타깃 6.1(r 0.34·중간) · TD 1(r 0.18·운) | B.Bowers: 타깃 89 · 캐치율 70%(r 0.50·실력) · 야드/타깃 9.4(r 0.34·중간) · TD 6(r 0.18·운) / A.Jeanty: 타깃 85 · 캐치율 73%(r 0.50·실력) · 야드/타깃 8.1(r 0.34·중간) · TD 5(r 0.18·운) |
 | 러셔 1위(캐리순) | T.Pollard: 캐리 263 · 야드/캐리 4.3(r 0.27·중간) · 성공률 48%(r 0.33·중간) | A.Jeanty: 캐리 178 · 야드/캐리 3.3(r 0.27·중간) · 성공률 35%(r 0.33·중간) |
@@ -1967,16 +1967,16 @@
 - 팀: **San Francisco 49ers**(샌프란시스코 49ers) @ **Kansas City Chiefs**(캔자스시티 치프스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **SF 58% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **SF 24.5 – KC 22.0** (시장 배당 기준 — 가장 정확) · 점수 차 SF 2.5 · 총점 46.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): SF 25.3 – KC 24.0 → SF 54%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 스프레드(홈) 3.0 → 2.5 · 총점 47.5 → 46.5 · ML -163/+137 → -155/+131
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
-- 시장(Draft Kings): 스프레드 홈 2.5 · 총점 46.5 · ML SF -155 / KC +131 · nflverse 라인 -3/46.5
-- 💵 가격(DK · 조회 12-25 15:57 PT): 스프레드 KC +2.5 -103 / SF -2.5 -116 · 총점 46.5 O -119 / U -101 · ML SF -155 / KC +131
+- 시장(Draft Kings): 스프레드 홈 2.5 · 총점 46.5 · ML SF -155 / KC +131 · nflverse 라인 -2.5/46.5
+- 💵 가격(DK · 조회 12-25 16:22 PT): 스프레드 KC +2.5 -103 / SF -2.5 -116 · 총점 46.5 O -119 / U -101 · ML SF -155 / KC +131
     ↳ 무비그 확률(수수료 뺀 시장 확률): KC 커버 48.6% / SF 커버 51.4% · Over 52.0% / Under 48.0% · 승리 SF 58.4% / KC 41.6%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): KC +2.5 50.7% · SF -2.5 53.7% · Over 54.3% · Under 50.2% · SF ML 60.8% · KC ML 43.3%
     ↳ 개장 → 지금: 스프레드 KC -2.5(-118) → +2.5(-103) · 총점 46.5(O -110) → 46.5(O -119) · ML KC -155 → +131
-    ↳ Polymarket(사는 가격 · 조회 15:57 PT · 수수료 미반영): SF ML 61c(-156) · KC ML 40c(+150) · KC +2.5 47c(+113) · SF -2.5 54c(-117) · Over 46.5 54c(-117) · Under 46.5 47c(+113)
+    ↳ Polymarket(사는 가격 · 조회 16:22 PT · 수수료 미반영): SF ML 61c(-156) · KC ML 40c(+150) · KC +2.5 47c(+113) · SF -2.5 54c(-117) · Over 46.5 54c(-117) · Under 46.5 47c(+113)
     ↳ 쪽별 더 좋은 가격(같은 라인): SF ML: DK -155 · KC ML: Polymarket +150 · KC +2.5: Polymarket +113 · SF -2.5: DK -116 · Over 46.5: Polymarket -117 · Under 46.5: Polymarket +113
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 KC 3.0(-105) · 총점 47.5(O -101) | 12-25 12:33 KC 3.0(-105) · 총점 47.5(O -101) | 12-25 14:17 KC 3.0(-113) · 총점 47.5(O -101) | 12-25 15:17 KC 3.0(-113) · 총점 47.5(O -101) | 12-25 15:52 KC 2.5(-103) · 총점 46.5(O -119)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 KC 3.0(-105) · 총점 47.5(O -101) | 12-25 14:17 KC 3.0(-113) · 총점 47.5(O -101) | 12-25 15:17 KC 3.0(-113) · 총점 47.5(O -101) | 12-25 15:52 KC 2.5(-103) · 총점 46.5(O -119) | 12-25 16:18 KC 2.5(-103) · 총점 46.5(O -119)
 - 레이팅: SF 공격 +0.111(패 +0.148/러 +0.024) · 수비 +0.002(패 +0.025/러 +0.001) · 순마진 +6.8 · PF/PA 30.5/19.9
 - 레이팅: KC 공격 +0.049(패 +0.045/러 +0.035) · 수비 -0.034(패 -0.027/러 -0.019) · 순마진 +5.1 · PF/PA 24.1/17.1
 - 모델: 홈 마진 -0.1 · 홈 승률 49.6% · 총점 54.1
@@ -1995,7 +1995,7 @@
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 SF -2.26(30위) / KC -2.49(31위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 SF +4.5%p(2위) / KC +4.3%p(4위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
 - 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · 바닥선 = 최근 12경기 최저값의 75% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · 러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정) · 픽 팀 SF:
     ↳ 확실: Brock Purdy(QB) 패스 시도 16 이상(최근 12경기 12/12 · 최저 22 · 평균 29 · Kalshi 최저 라인 27 이상 예 73~77센트(우리 바닥선보다 높은 라인)) | Brock Purdy(QB) 패스 성공 11 이상(최근 12경기 12/12 · 최저 15 · 평균 21 · Kalshi 최저 라인 18 이상 예 77~79센트(우리 바닥선보다 높은 라인)) | Christian McCaffrey(RB) 러시 시도 5 이상(최근 12경기 12/12 · 최저 7 · 평균 14 · Kalshi 최저 라인 11 이상 예 75~77센트(우리 바닥선보다 높은 라인)) | Christian McCaffrey(RB) 리셉션 1 이상(최근 12경기 12/12 · 최저 2 · 평균 4 · Kalshi 최저 라인 2 이상 예 87~93센트(우리 바닥선보다 높은 라인)) | George Kittle(TE) 리셉션 1 이상(최근 12경기 12/12 · 최저 2 · 평균 4 · Kalshi 최저 라인 3 이상 예 86~91센트(우리 바닥선보다 높은 라인))
-    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Brock Purdy 패스 시도 — Polymarket US 28 이상 예 67~68센트(8/12) · 32 이상 예 46~51센트(3/12) / Kalshi 27 이상 예 73~77센트(9/12) | Brock Purdy 패스 성공 — Polymarket US 20 이상 예 65~66센트(8/12) · 22 이상 예 53~54센트(4/12) / Kalshi 18 이상 예 77~79센트(10/12) | Christian McCaffrey 러시 시도 — Polymarket US 8 이상 예 93~98센트(11/12) · 12 이상 예 65~66센트(10/12) / Kalshi 11 이상 예 75~77센트(11/12) | Christian McCaffrey 리셉션 — Polymarket US 4 이상 예 63~65센트(7/12) · 5 이상 예 43~45센트(5/12) / Kalshi 2 이상 예 87~93센트(12/12) | George Kittle 리셉션 — Polymarket US 4 이상 예 76~82센트(8/12) · 5 이상 예 62~67센트(5/12) / Kalshi 3 이상 예 86~91센트(11/12)
+    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Brock Purdy 패스 시도 — Polymarket US 28 이상 예 67~68센트(8/12) · 32 이상 예 46~51센트(3/12) / Kalshi 27 이상 예 73~77센트(9/12) | Brock Purdy 패스 성공 — Polymarket US 20 이상 예 65~66센트(8/12) · 22 이상 예 53~54센트(4/12) / Kalshi 18 이상 예 77~79센트(10/12) | Christian McCaffrey 러시 시도 — Polymarket US 8 이상 예 93~98센트(11/12) · 12 이상 예 65~66센트(10/12) / Kalshi 11 이상 예 75~77센트(11/12) | Christian McCaffrey 리셉션 — Polymarket US 4 이상 예 63~65센트(7/12) · 5 이상 예 42~45센트(5/12) / Kalshi 2 이상 예 87~93센트(12/12) | George Kittle 리셉션 — Polymarket US 4 이상 예 76~82센트(8/12) · 5 이상 예 62~67센트(5/12) / Kalshi 3 이상 예 86~91센트(11/12)
 - 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 SF Out 8 — ★Deommodore Lenoir(CB · 스냅 86% · 직전 경기 0% · Knee - MCL) · ★Dominick Puni(G · 스냅 97% · 직전 경기 94% · Knee) · Deebo Samuel Sr.(WR · 스냅 44% · 직전 경기 43% · Shoulder) · ★Mike Evans(WR · 스냅 61% · 직전 경기 50% · Achilles) · Isaac Guerendo(RB · 직전 경기 0% · Pectoral) · De'Zhaun Stribling(WR · 직전 경기 0% · IR · Ankle) · Malik Mustapha(DB · 스냅 8% · IR · 주간 보고) · C.J. West(DL · 스냅 29% · IR · 주간 보고) / KC Out 4 — Felix Anudike-Uzomah(DE · 스냅 48% · 직전 경기 36% · Elbow) · Omarr Norman-Lott(DT · 직전 경기 0% · Knee) · Melvin Smith Jr.(CB · 직전 경기 0% · IR · Hand) · Tyquan Thornton(WR · 직전 경기 0% · IR · Ankle) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) SF 3 / KC 0 — 값만(공식 비활성 발표 전)
 - 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A8 SF ML(-155) — 접전 .750+ 팀 ML(24~25 실제 68% vs 시장 57% · 18~23 0) · 2026 실시간 27-12 · SF 한 포제션 경기 5-0(100%) / A9 Over 46.5 — 12월~ 실외 Over(24~25 60% · 18~23 49%) · 2026 실시간 5-6 · 2026-12-27 실외(outdoors) / (경기 단위 2026: 100-68 · 겹친 각도는 1건 — 171건 중 겹침 9 · 상충 8경기 제외) ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄
 - 📏 스프레드 픽: 없음(걸린 조건 없음 — 홈 언더독 +7 이상 · 키 넘버 3·7 을 넘긴 이동의 반대쪽 · 러시 결장 손실 10점+ 팀의 상대) · 조건부 · 기록용(돈 아님 · 사전 등록 SP 전향 24/30픽 12-12-3 · 이길 팀 예측·★·ML 판단과 무관)
@@ -2162,7 +2162,7 @@
 
 - 패스 매치업(서술 — 점수 아님) SF 공격 → KC 수비: QB Brock Purdy 투구 시간 3.03초 · CPOE +6.6 · 공격적 패스 17%(시도 385) · SF 공격 피압박 경기당 6.4(적은 순 4위) vs KC 수비 압박 경기당 8.3(리그 22위) (2025 경기당: KC 압박 7.9 · SF 피압박 7.2) · FTN: SF 플레이액션 21%(많은 순 18위) · 블리츠 받을 때 EPA/드롭백 +0.42(좋은 순 1위 · 142회) · 가로채기 위험 패스 2.5% · vs KC 블리츠 28%(많은 순 22위)
 - 패스 매치업(서술 — 점수 아님) KC 공격 → SF 수비: QB Patrick Mahomes 투구 시간 2.73초 · CPOE -1.4 · 공격적 패스 11%(시도 470) · KC 공격 피압박 경기당 7.5(적은 순 9위) vs SF 수비 압박 경기당 10.5(리그 3위) (2025 경기당: SF 압박 6.3 · KC 피압박 9.1) · FTN: KC 플레이액션 28%(많은 순 5위) · 블리츠 받을 때 EPA/드롭백 +0.10(좋은 순 7위 · 145회) · 가로채기 위험 패스 2.3% · vs SF 블리츠 29%(많은 순 17위)
-- 라인 이동: 스프레드(홈) 3.0 → 2.5 · 총점 47.5 → 46.5 (12-24 06:06 → 12-25 15:52) — 정보(뉴스 반영), 방향 근거 아님
+- 라인 이동: 스프레드(홈) 3.0 → 2.5 · 총점 47.5 → 46.5 (12-24 06:06 → 12-25 16:18) — 정보(뉴스 반영), 방향 근거 아님
 - 맥락(값만 — N5): 휴식 SF 10일 / KC 6일 · 날씨 Partly sunny 47°F · 지붕 outdoors
 - 🧱 색 맥락(값만 — 방향 근거 아님): 수비 색률(이번 주 경기하는 32팀 중 · 1위 = 색을 가장 많이 냄 · 🛡️ 수비 표의 32팀 순위와 다를 수 있음) SF 6.2%(18위) / KC 6.0%(20위) · 선발 QB 본인 색률(올해+작년 드롭백 합 · 이번 주 선발 29명 중 · 1위 = 색을 가장 많이 당함 · 선수 표의 올해 색%·순위와 기준이 다름) SF Brock Purdy 4.1%(27위) / KC Patrick Mahomes 4.7%(24위) · 색은 QB 쪽 값이 더 이어진다(시즌 전반→후반 상관 — QB 본인 0.48 · 수비 0.20)
 - 리스크: SF 최종 지정 = ESPN 기준(Out 6 · Doubtful 0 · Questionable 1 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · KC 최종 지정 = ESPN 기준(Out 2 · Doubtful 0 · Questionable 1 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · 〔직접 서술 — 값만, 단정 금지〕
@@ -2172,38 +2172,38 @@
 - 팀: **Los Angeles Rams**(LA 램스) @ **Seattle Seahawks**(시애틀 시호크스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **SEA 64% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **LA 17.5 – SEA 21.0** (시장 배당 기준 — 가장 정확) · 점수 차 SEA 3.5 · 총점 38.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): LA 20.0 – SEA 23.8 → SEA 61%
-- 🆕 직전 판(12-25 15:18) 대비 변동: ML +169/-202 → +168/-201
+- 🆕 직전 판(12-25 15:53) 대비 변동: ML +168/-201 → +170/-203
 
-- 시장(Draft Kings): 스프레드 홈 -3.5 · 총점 38.5 · ML LA +168 / SEA -201 · nflverse 라인 3.5/38.5
-- 💵 가격(DK · 조회 12-25 15:57 PT): 스프레드 SEA -3.5 -117 / LA +3.5 -102 · 총점 38.5 O -105 / U -114 · ML LA +168 / SEA -201
-    ↳ 무비그 확률(수수료 뺀 시장 확률): SEA 커버 51.6% / LA 커버 48.4% · Over 49.0% / Under 51.0% · 승리 LA 35.8% / SEA 64.2%
-    ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): SEA -3.5 53.9% · LA +3.5 50.5% · Over 51.2% · Under 53.3% · LA ML 37.3% · SEA ML 66.8%
-    ↳ 개장 → 지금: 스프레드 SEA -1.5(-105) → -3.5(-117) · 총점 47.5(O -110) → 38.5(O -105) · ML SEA -120 → -201
-    ↳ Polymarket(사는 가격 · 조회 15:57 PT · 수수료 미반영): LA ML 35c(+186) · SEA ML 66c(-194) · SEA -3.5 53c(-113) · LA +3.5 48c(+108) · Over 38.5 50c(-100) · Under 38.5 51c(-104)
+- 시장(Draft Kings): 스프레드 홈 -3.5 · 총점 38.5 · ML LA +170 / SEA -203 · nflverse 라인 3.5/38.5
+- 💵 가격(DK · 조회 12-25 16:22 PT): 스프레드 SEA -3.5 -117 / LA +3.5 -102 · 총점 38.5 O -105 / U -114 · ML LA +170 / SEA -203
+    ↳ 무비그 확률(수수료 뺀 시장 확률): SEA 커버 51.6% / LA 커버 48.4% · Over 49.0% / Under 51.0% · 승리 LA 35.6% / SEA 64.4%
+    ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): SEA -3.5 53.9% · LA +3.5 50.5% · Over 51.2% · Under 53.3% · LA ML 37.0% · SEA ML 67.0%
+    ↳ 개장 → 지금: 스프레드 SEA -1.5(-105) → -3.5(-117) · 총점 47.5(O -110) → 38.5(O -105) · ML SEA -120 → -203
+    ↳ Polymarket(사는 가격 · 조회 16:22 PT · 수수료 미반영): LA ML 35c(+186) · SEA ML 66c(-194) · SEA -3.5 53c(-113) · LA +3.5 48c(+108) · Over 38.5 50c(-100) · Under 38.5 51c(-104)
     ↳ 쪽별 더 좋은 가격(같은 라인): LA ML: Polymarket +186 · SEA ML: Polymarket -194 · SEA -3.5: Polymarket -113 · LA +3.5: Polymarket +108 · Over 38.5: Polymarket -100 · Under 38.5: Polymarket -104
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 SEA -3.5(-110) · 총점 40.5(O -103) | 12-25 12:33 SEA -3.5(-110) · 총점 38.5(O -104) | 12-25 14:17 SEA -4.5(-102) · 총점 38.5(O -104) | 12-25 15:17 SEA -3.5(-117) · 총점 38.5(O -105) | 12-25 15:52 SEA -3.5(-117) · 총점 38.5(O -105)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 SEA -3.5(-110) · 총점 40.5(O -103) | 12-25 14:17 SEA -4.5(-102) · 총점 38.5(O -104) | 12-25 15:17 SEA -3.5(-117) · 총점 38.5(O -105) | 12-25 15:52 SEA -3.5(-117) · 총점 38.5(O -105) | 12-25 16:18 SEA -3.5(-117) · 총점 38.5(O -105)
 - 레이팅: LA 공격 +0.081(패 +0.115/러 +0.045) · 수비 -0.022(패 -0.033/러 -0.006) · 순마진 +6.4 · PF/PA 23.3/19.1
 - 레이팅: SEA 공격 +0.038(패 +0.082/러 -0.017) · 수비 -0.062(패 -0.059/러 -0.065) · 순마진 +6.2 · PF/PA 24.2/16.6
 - 모델: 홈 마진 1.3 · 홈 승률 54.0% · 총점 48.4
-- 부상·QB LA: 예상 QB Matthew Stafford(시즌 주전 M.Stafford) · Out 3 / Doubtful 0 / Questionable 1 — Out: Davante Adams(WR) · Omar Speights(LB · 스냅 25%) · Warren McClendon Jr.(OL · ★스냅 100% · IR) — Questionable: Myles Garrett(LB · ★스냅 60%) · ★주전급(스냅 60%+) Out/Doubtful 1명 · ESPN 명단에만 Out 1: Puka Nacua(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)
-- 부상·QB SEA: 예상 QB Sam Darnold(시즌 주전 S.Darnold) · Out 3 / Doubtful 0 / Questionable 1 — Out: Josh Jobe(CB · ★스냅 81%) · Zach Charbonnet(RB · 스냅 58%) · Julian Neal(CB) — Questionable: Irvin Charles(WR · 스냅 5%) · ★주전급(스냅 60%+) Out/Doubtful 1명 · ESPN 명단에만 Out 1: George Holani(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)
+- 부상·QB LA: 예상 QB Matthew Stafford(시즌 주전 M.Stafford) · Out 3 / Doubtful 0 / Questionable 1 — Out: Davante Adams(WR) · Omar Speights(LB · 스냅 25%) · Warren McClendon Jr.(OL · ★스냅 100% · IR) — Questionable: Myles Garrett(LB · ★스냅 60% · ESPN Active) · ★주전급(스냅 60%+) Out/Doubtful 1명 · ESPN 명단에만 Out 6: Ty Simpson · Brennan Presley · Maximus Pulley · Larrell Murchison · Desjuan Johnson · Puka Nacua(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)
+- 부상·QB SEA: 예상 QB Sam Darnold(시즌 주전 S.Darnold) · Out 3 / Doubtful 0 / Questionable 1 — Out: Josh Jobe(CB · ★스냅 81%) · Zach Charbonnet(RB · 스냅 58%) · Julian Neal(CB) — Questionable: Irvin Charles(WR · 스냅 5%) · ★주전급(스냅 60%+) Out/Doubtful 1명 · ESPN 명단에만 Out 6: Irv Charles · Nick Mullens · Chase Lundt · Bobby Hart · Deven Eastern · George Holani(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)
 - 🧾 백업·대체 선수 기록(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · NFL 기록 = 2017~ 정규시즌 · 「주로 던진 경기」 = 팀 드롭백의 절반 이상 · 대체 선수 = 뎁스차트 RB 1~2·WR 1~3·TE 1 중 올해 캐리 40·타깃 30 미만이면서 같은 자리에 결장이 있거나 뎁스 1번 · 대학 = ESPN · 표본 작음 — 발행문은 「부상·QB」 뒤에 한두 문장으로 옮기고 「그래서 이긴다/진다」로 잇지 않는다):
     ↳ LA WR Tutu Atwell(뎁스 2번 · 올해 타깃 22 · 같은 자리 결장: Davante Adams): 2017~ 통산 타깃 202 · 타깃당 8.5야드 · 타깃 5+ 경기 17(평균 47야드) · 최근: 2026 14주 @SF 12-27 패 — 타깃 5 · 캐치 3 · 48야드 · TD 0 · 팀 스프레드 +4.5 못 넘김 | 2026 9주 @WAS 20-13 승 — 타깃 5 · 캐치 2 · 16야드 · TD 0 · 팀 스프레드 -4.5 넘김
     ↳ LA WR CJ Daniels(뎁스 3번 · 올해 타깃 8 · 같은 자리 결장: Davante Adams): 2017~ 통산 타깃 8 · 타깃당 6.8야드 · 타깃 5+ 경기 0 · 대학(ESPN): 2025 MIA 캐치 50 · 557야드 · 캐치당 11.1 · TD 7 / 2024 LSU 캐치 42 · 480야드 · 캐치당 11.4 · TD 0
     ↳ SEA RB Joe Mixon(뎁스 2번 · 올해 캐리 0 · 같은 자리 결장: Zach Charbonnet): 2017~ 통산 캐리 1820 · 캐리당 4.1야드 · 캐리 10+ 경기 96(평균 73야드) · 최근: 2024 16주 @KC 19-27 패 — 캐리 14 · 57야드 · TD 0 · 팀 스프레드 +3.5 못 넘김 | 2024 15주 vsMIA 20-12 승 — 캐리 12 · 23야드 · TD 0 · 팀 스프레드 -2.5 넘김
 - 📰 팀 소식 · 공식 선수 이동(ESPN · 뉴스 = 최근 5일 제목과 발표 시각 PT · 공식 이동 = 최근 10일 날짜만 · 킥오프 전 것만 · 값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 발행문은 「부상·QB」 뒤에 다이제스트 부상 줄에 없는 내용만 한 문장으로 옮긴다):
     ↳ LA 뉴스: 12-23 16:49 Rams rule star WR Davante Adams out for Christmas showdown vs. Seahawks | 12-21 09:41 WR Davante Adams to return to practice, Rams hopeful he can play vs. Seahawks
-    ↳ LA 공식 이동: 12-23 Designated WR Davante Adams to return from injured reserve. | 12-16 Placed OT Warren McClendon on injured reserve. Signed DB Brandon Johnson and CB Pepe Williams to the practice squad. Signed DB Damarion Williams from the practice squad to the active roster. | 12-15 Signed TE Zach Horton to the practice squad. Placed TE Dan Villari on the practice squad injured list.
+    ↳ LA 공식 이동: 12-23 Designated WR Davante Adams to return from injured reserve. | 12-16 Placed OT Warren McClendon on injured reserve. Signed DB Brandon Johnson and CB Pepe Williams to the practice squad. Signed DB Damarion Williams from the practice squad to the active roster.
     ↳ SEA 뉴스: 12-25 14:48 Seahawks elevate RB Joe Mixon off practice squad to play vs. Rams | 12-24 14:17 Charbonnet out for Seahawks vs. Rams; Wilson set to lead backfield | 12-23 16:49 Rams rule star WR Davante Adams out for Christmas showdown vs. Seahawks | 12-21 09:41 WR Davante Adams to return to practice, Rams hopeful he can play vs. Seahawks
-    ↳ SEA 공식 이동: 12-25 Released DB Mark Perry from the practice squad. Signed RB Sincere McCormick to the practice squad. | 12-21 Designated DB Julian Neal to return from injured reserve. | 12-18 Elevated CB Michael Dansby from the practice squad. Elevated SAF Maxen Hook from the practice squad. | 12-15 Signed S Mark Perry to the practice squad.
+    ↳ SEA 공식 이동: 12-25 Released DB Mark Perry from the practice squad. Signed RB Sincere McCormick to the practice squad. | 12-21 Designated DB Julian Neal to return from injured reserve. | 12-18 Elevated CB Michael Dansby from the practice squad. Elevated SAF Maxen Hook from the practice squad.
 - 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): LA 매수 35¢(매도 34¢) / SEA 매수 66¢(매도 65¢) · 중간값을 합 100% 로 맞추면 LA 34.5% / SEA 65.5%
 - 🧮 ESPN 전력 지수 FPI(값만 — 예측 확률·★·판단 근거 아님 · ESPN 자체 모델 · 앞으로 값만 쌓는다 — 과거 값은 경기 뒤 고쳐졌을 수 있어 검정에 쓰지 않음): 경기 승률 LA 44.8% / SEA 54.8% · FPI LA +4.3(5위) / SEA +5.1(3위) · 차 LA -0.8(중립 구장 기준 점수 차) · 효율 순위 공격 LA 8위 / SEA 12위 · 수비 LA 8위 / SEA 3위 · 스페셜팀 LA 29위 / SEA 2위
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 LA -1.70(29위) / SEA +2.08(4위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 LA -1.0%p(17위) / SEA -5.7%p(28위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
 - 🧱 바닥선 선수 프롭: 해당 없음(픽 팀 SEA — 조건을 채운 줄 없음)
-- 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 LA Out 4 — Omar Speights(LB · 스냅 25% · 직전 경기 0% · Knee - MCL) · Davante Adams(WR · 직전 경기 0% · IR · Hamstring) · ★Warren McClendon Jr.(OT · 스냅 100% · 직전 경기 0% · IR · Triceps) · Puka Nacua(WR · 직전 경기 0% · IR · Knee - MCL) / SEA Out 4 — Julian Neal(CB · 직전 경기 0% · IR · Hamstring) · ★Josh Jobe(CB · 스냅 81% · 직전 경기 53% · Knee - MCL) · Zach Charbonnet(RB · 스냅 58% · 직전 경기 48% · Concussion) · George Holani(RB · 직전 경기 0% · IR · Knee - MCL) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) LA 1 / SEA 1 — 값만(공식 비활성 발표 전)
-- 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A6 LA +3.5 — 개장→마감 키 넘버 3·7 넘김 → 반대쪽 ATS(24~25 73-50 59%) · 2026 실시간 30-23 · 개장 -1.5 → 지금 -3.5(홈 기준) 키 넘버 넘김 / A9 Over 38.5 — 12월~ 실외 Over(24~25 60% · 18~23 49%) · 2026 실시간 5-6 · 2026-12-26 실외(outdoors) / (경기 단위 2026: 100-68 · 겹친 각도는 1건 — 171건 중 겹침 9 · 상충 8경기 제외) ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄
+- 🏥 결장 명단(ESPN 공식 비활성 · 발표 15:52~16:00 PT ∪ 주간 보고 Out): LA Out 9 — Ty Simpson(QB · 직전 경기 0% · 건강 제외) · Brennan Presley(WR · 직전 경기 0% · 건강 제외) · Maximus Pulley(S · 직전 경기 0% · 건강 제외) · Omar Speights(LB · 스냅 25% · 직전 경기 0% · Knee - MCL) · Larrell Murchison(DE · 직전 경기 0% · 건강 제외) · Desjuan Johnson(DE · 직전 경기 0% · 건강 제외) · Davante Adams(WR · 직전 경기 0% · IR · Hamstring) · ★Warren McClendon Jr.(OT · 스냅 100% · 직전 경기 0% · IR · Triceps) · Puka Nacua(WR · 직전 경기 0% · IR · Knee - MCL) · 주중 Q/D → ESPN 출전 표시: ★Myles Garrett(Q → Active 15:59) / SEA Out 9 — Irv Charles(WR · 직전 경기 0% · Ribs) · Nick Mullens(QB · 직전 경기 0% · 건강 제외) · Chase Lundt(OT · 직전 경기 0% · 건강 제외) · Bobby Hart(OT · 스냅 10% · 직전 경기 0% · 건강 제외) · ★Josh Jobe(CB · 스냅 81% · 직전 경기 53% · Knee - MCL · 발표 15:55) · Zach Charbonnet(RB · 스냅 58% · 직전 경기 48% · Concussion) · Deven Eastern(DT · 직전 경기 0% · 건강 제외) · Julian Neal(CB · 직전 경기 0% · IR · Hamstring) · George Holani(RB · 직전 경기 0% · IR · Knee - MCL) · ★주전 결장 LA 1 / SEA 1 — 값만(새 정보 여부는 판 시각 뒤 확정인지로) · 팀별 발표 LA 15:52~15:57 / SEA 15:55~16:00 PT · ESPN 명단은 팀당 최근 25건(리그 injuries)이라 ⚠️ 미확인 표시만 웹 확인
+- 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A6 LA +3.5 — 개장→마감 키 넘버 3·7 넘김 → 반대쪽 ATS(24~25 73-50 59%) · 2026 실시간 30-23 · 개장 -1.5 → 지금 -3.5(홈 기준) 키 넘버 넘김 / A11 Under 38.5 — 경기 당일 비·뇌우 실외 Under(18~25 n77 총점 −3.9점 · 표본 적어 방향만) · 2026 실시간 8-2 · 경기 당일 날씨 「Showers」 / A9 Over 38.5 — 12월~ 실외 Over(24~25 60% · 18~23 49%) · 2026 실시간 5-6 · 2026-12-26 실외(outdoors) / (경기 단위 2026: 100-68 · 겹친 각도는 1건 — 171건 중 겹침 9 · 상충 8경기 제외) ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄 · A11·A12·A14 는 서술 전용(점수 0 · 30픽 판정 전 — 소액 관심 근거 아님 · 스프레드 픽 조건 아님 · 「변수」·정리 줄에만)
 - 📏 스프레드 픽: **LA +3.5** — 키 넘버를 넘긴 이동(개장 -1.5 → 지금 -3.5(홈 기준) 키 넘버 넘김 · 역사 2024~25 73-50 59.3% · 올해 30-23-3) · 조건부 · 기록용(돈 아님 · 사전 등록 SP 전향 24/30픽 12-12-3 · 이길 팀 예측·★·ML 판단과 무관)
-- 🗒️ 규칙 풀이(이 경기에 걸린 것 · 발행문에서 코드는 이 쉬운 이름·뜻·지금 성적으로 풀어 쓴다): 키 넘버를 넘긴 이동 관찰(A6) — 스프레드가 개장 뒤 3점이나 7점을 넘어 움직였으면, 움직인 반대쪽이 스프레드를 넘기는지 보는 중 · 이 경기 LA +3.5 · 지금 성적 올해 30-23-3(53/20픽 판정) · 스프레드 픽 조건 / 겨울 실외 오버 관찰(A9) — 12월 이후 실외 경기는 총점이 기준보다 많이 나는지 보는 중 · 이 경기 Over 38.5 · 지금 성적 올해 5-6(11/20픽 판정) · 서술 전용(판단 근거 아님)
+- 🗒️ 규칙 풀이(이 경기에 걸린 것 · 발행문에서 코드는 이 쉬운 이름·뜻·지금 성적으로 풀어 쓴다): 키 넘버를 넘긴 이동 관찰(A6) — 스프레드가 개장 뒤 3점이나 7점을 넘어 움직였으면, 움직인 반대쪽이 스프레드를 넘기는지 보는 중 · 이 경기 LA +3.5 · 지금 성적 올해 30-23-3(53/20픽 판정) · 스프레드 픽 조건 / 비 오는 날 언더 관찰(A11) — 경기 당일 비·뇌우인 실외 경기는 총점이 기준보다 적게 나는지 보는 중 · 이 경기 Under 38.5 · 지금 성적 올해 8-2(10/30픽 판정) · 서술 전용(판단 근거 아님) / 겨울 실외 오버 관찰(A9) — 12월 이후 실외 경기는 총점이 기준보다 많이 나는지 보는 중 · 이 경기 Over 38.5 · 지금 성적 올해 5-6(11/20픽 판정) · 서술 전용(판단 근거 아님)
 - 🔷 선수 육각형(이번 주 뛰는 선수만 · 0~100 · 50 = 리그 평균 · 값만 — 역사 2018~25 1,700여 경기: 여섯 합이 크게 앞선 팀 승률 66.8% · 스프레드 49.6% — 누가 이기나는 설명하지만 시장이 이미 반영): LA QB 89 · 패스 무기 11 · 러시 93 · 패스 보호 44 · 패스러시 40 · 커버리지 100 / SEA QB 76 · 패스 무기 89 · 러시 49 · 패스 보호 23 · 패스러시 40 · 커버리지 86 · 15점+ 앞서는 꼭짓점: LA 러시, 패스 보호 / SEA 패스 무기 · 맞대결: LA 패스(QB·패스 무기 평균 50) 대 SEA 커버리지 86 · SEA 패스(82) 대 LA 커버리지 100 · LA 패스 보호 44 대 SEA 패스러시 40 · SEA 패스 보호 23 대 LA 패스러시 40 · 결장으로 깎인 꼭짓점: LA 패스 무기 −22(전원 가용이면 33) · LA 패스 보호 −8(전원 가용이면 52) · SEA 커버리지 −7(전원 가용이면 93) · SEA 커버리지 — 결장인데 값이 안 내려가는 선수(본인 타깃당 허용 야드가 대체 선수들보다 나쁨 · 값만): Josh Jobe[주간 보고 Out](타깃당 6.6야드 · 지금 넷 평균 6.3)
 - 📒 팀별 기록(올 시즌 · 우리 예측 = 정식 발행 + 발행 기록 없던 주는 시장 승자 소급 · 값만 — 예측 확률·★·판단 근거 아님 · 추적기 엑셀 「팀별」 시트와 같은 값): LA — 전적 8-6 · 우리가 승자로 예측 7-3 · 상대를 승자로 예측 3-0 · 팀 스프레드 7-7 · 스프레드 픽이 이 팀일 때 1-1 / SEA — 전적 9-5 · 우리가 승자로 예측 8-4 · 상대를 승자로 예측 1-0 · 팀 스프레드 6-5-3 · 스프레드 픽이 이 팀일 때 0-0-1
 - 📊 **스탯 비교(말로 — 발행문 「- 스탯 비교:」에 줄 단위로 옮긴다 · 2026 정규시즌 · 32팀 순위 · 상위 1~10 / 중간 11~22 / 하위 23~32 · 수비는 적게 내줄수록 높은 순위 · 점수 0, 시장이 이미 반영 · 격차 열 = 순위 차 0~4 차이 없음 / 5~9 근접 / 10~15 경미 / 16+ 중대 · 괄호 = 2024~25 그 등급일 때 순위 높은 팀이 실제 이긴 비율와 시장이 준 확률(둘이 비슷 = 시장이 이미 반영) — 서술 전용, 확률·별점 영향 0)**:
@@ -2278,7 +2278,7 @@
 
   ↳ 읽는 법: 압박·색은 상대 OL·QB 색 허용률(선수 표)과 맞춰 보고, 커버리지 「타깃→허용」은 많이 노려진 CB 를 뜻한다(허용 수가 많다고 나쁜 것은 아님 — 야드/타깃이 기준). 놓친 태클은 상대 RB 야드/캐리와 함께. 전부 서술 재료 — 2018~25 백테스트에서 시장을 못 이겼고, 색률 상위 8 수비는 오히려 시장이 과대평가(A10 관찰).
 
-- 📌 **결론 재료(자동 — 10판 ML 전용 · MLB A9 방식 · 발행 세션은 팀 비교·선수 비교·변수·정리를 이 재료로 푼다, 값 재계산 금지)**: 이길 팀 SEA 64% ★★(10판: 예상 점수·방향·스프레드/총점 판단은 쓰지 않는다 — ML 전용) · 스탯 격차 상위 3(32팀 순위 차 순): 러시 공격(러시당 EPA): LA +0.058 · 2위(상위) vs SEA -0.081 · 23위(하위) — 중대 · LA 쪽 / 색 허용률(공격): LA 4.5% · 6위(상위) vs SEA 8.1% · 27위(하위) — 중대 · LA 쪽 / 상대 득점 드라이브 허용: LA 39% · 21위(중간) vs SEA 28% · 1위(상위) — 중대 · SEA 쪽 · 선수 핵심: QB LA M.Stafford (예상 선발) EPA 19/49위·중간 vs SEA S.Darnold (예상 선발) EPA 21/49위·중간 · 타깃 1위 LA P.Nacua(Out(ESPN 명단)) 타깃 93 · 야드/타깃 111/258위·중간 vs SEA J.Smith-Njigba 타깃 138 · 야드/타깃 4/258위·상위 · 캐리 1위 LA B.Corum 캐리 192 · 야드/캐리 2/89위·상위 vs SEA E.Wilson 캐리 144 · 야드/캐리 30/89위·중간 · ★주전 Out/Doubtful LA 1명 / SEA 1명 · ESPN 명단 Out 까지 세면 ★주전 결장 LA 1 / SEA 1 — 🏥 줄 그대로(공식 비활성 발표 전) · 공식 비활성 미발표(🏥 줄) · 새 정보 후보(판 시각 뒤 결장 확정되면 새 정보 — ★주전 Q/Doubtful): LA Myles Garrett(Q) · 관찰 각도(페이퍼): A6 LA +3.5 / A9 Over 38.5 / (경기 단위 2026: 100-68 · 겹친 각도는 1건 · 로컬 페이퍼 관찰 있음(돈 아님): 관찰(큰 괴리 — 페이퍼)
+- 📌 **결론 재료(자동 — 10판 ML 전용 · MLB A9 방식 · 발행 세션은 팀 비교·선수 비교·변수·정리를 이 재료로 푼다, 값 재계산 금지)**: 이길 팀 SEA 64% ★★(10판: 예상 점수·방향·스프레드/총점 판단은 쓰지 않는다 — ML 전용) · 스탯 격차 상위 3(32팀 순위 차 순): 러시 공격(러시당 EPA): LA +0.058 · 2위(상위) vs SEA -0.081 · 23위(하위) — 중대 · LA 쪽 / 색 허용률(공격): LA 4.5% · 6위(상위) vs SEA 8.1% · 27위(하위) — 중대 · LA 쪽 / 상대 득점 드라이브 허용: LA 39% · 21위(중간) vs SEA 28% · 1위(상위) — 중대 · SEA 쪽 · 선수 핵심: QB LA M.Stafford (예상 선발) EPA 19/49위·중간 vs SEA S.Darnold (예상 선발) EPA 21/49위·중간 · 타깃 1위 LA P.Nacua(Out(ESPN 명단)) 타깃 93 · 야드/타깃 111/258위·중간 vs SEA J.Smith-Njigba 타깃 138 · 야드/타깃 4/258위·상위 · 캐리 1위 LA B.Corum 캐리 192 · 야드/캐리 2/89위·상위 vs SEA E.Wilson 캐리 144 · 야드/캐리 30/89위·중간 · ★주전 Out/Doubtful LA 1명 / SEA 1명 · 공식 비활성(ESPN LA 15:52~15:57 / SEA 15:55~16:00 PT 발표): ★주전 LA 1 / SEA 1 — 🏥 줄 그대로 · 새 정보 후보(판 시각 뒤 결장 확정되면 새 정보 — ★주전 Q/Doubtful): 없음 · 관찰 각도(페이퍼): A6 LA +3.5 / A11 Under 38.5 / A9 Over 38.5 / (경기 단위 2026: 100-68 · 겹친 각도는 1건 · 로컬 페이퍼 관찰 있음(돈 아님): 관찰(큰 괴리 — 페이퍼)
 
 - 🤝 **맞대결(최근 3시즌 2023~ · 플레이오프 포함 · 값만 — 2006~25 직전 맞대결 진 팀 리턴매치 커버 51.5%, 우연 범위)**:
 
@@ -2319,7 +2319,7 @@
 | XP | 86/89 97% | 128/134 96% |
 | 최장·블록·올해 | 최장 56야드 · 블록 1 · 2026 15/16 · 50+ 0/0 — | 최장 59야드 · 블록 3 · 2026 25/28 · 50+ 3/3 100% |
 
-  ↳ 이 경기 조건: outdoors · Intermittent clouds — 실외 강풍·추위면 40야드 밖 성공률이 평균보다 떨어진다(값만, 총점·키 넘버 3 서술 재료). 키커 교체(부상·영입)는 발행 세션이 웹 확인.
+  ↳ 이 경기 조건: outdoors · Showers — 실외 강풍·추위면 40야드 밖 성공률이 평균보다 떨어진다(값만, 총점·키 넘버 3 서술 재료). 키커 교체(부상·영입)는 발행 세션이 웹 확인.
 
 - 🧑‍⚖️ 심판 크루: nflverse 미배정(배정되면 자동 표시 — 보통 경기 주 후반) · 발행 세션이 웹으로 확인하면 「보도」 라벨
 
@@ -2331,7 +2331,7 @@
 | 패스 보호 vs 상대 압박 | 피압박 6.0/경기 vs SEA 압박 10.4/경기 | 피압박 8.6/경기 vs LA 압박 6.6/경기 | 0 — 2018~22 압박 미스매치 −0.19점 p .64(F3 · n632) |
 | 패스 공격 vs 상대 패스 수비(드롭백 EPA) | 공격 +0.067 vs SEA 수비 -0.053 | 공격 +0.120 vs LA 수비 -0.029 | 0 — 팀 EPA 모델 점수 차 오차 10.48 > 시장 9.92(1,151경기) |
 | 휴식 | 5일 | 6일 · 디비전 | 0 — 2023~25 라인·일정 15항목 전부 잡음(BH) · 목요일 원정 48.9% |
-| 날씨 | outdoors · Intermittent clouds 45°F | (같은 구장) | 0 — 바람 15mph+ 언더는 따로 관찰 중(2006~25 55%, 최근 3년 53% — 약한 신호) |
+| 날씨 | outdoors · Showers 45°F | (같은 구장) | 0 — 바람 15mph+ 언더는 따로 관찰 중(2006~25 55%, 최근 3년 53% — 약한 신호) |
 | 주전 결장(스냅 60%+) | ★주전 Out/Doubtful 1명 | ★주전 Out/Doubtful 1명 | 0 — 주전 결장 수 차 −0.15점/명 p .44(F1 · n2,110) · 라인 뒤 발표분만 「새 정보」 관찰 |
 | 작년 성적 | 2025 12-5(0.706) | 2025 14-3(0.824) | 0 — 2007~25 작년 승률 .25+ 높은 팀 커버 50.3%(n1,934) · 시장 확률과 실제 승률 일치(37.5% vs 38.3%) |
 | 최근 맞대결(2023~ · 최근 4경기) | LA 2승 | SEA 2승 · 2025 SEA 19–21 LA · 2025 LA 37–38 SEA | 0 — 2006~25 직전 맞대결 진 팀 리턴매치 커버 51.5%(n2,594 · 손익분기 52.4% 미만, 우연 범위) · MLB H2H 도 기각(9/1·9/5) |
@@ -2371,26 +2371,26 @@
 
 - 패스 매치업(서술 — 점수 아님) LA 공격 → SEA 수비: QB Matthew Stafford 투구 시간 2.73초 · CPOE +0.2 · 공격적 패스 13%(시도 479) · LA 공격 피압박 경기당 6.0(적은 순 2위) vs SEA 수비 압박 경기당 10.4(리그 5위) (2025 경기당: SEA 압박 11.5 · LA 피압박 6.9) · FTN: LA 플레이액션 27%(많은 순 7위) · 블리츠 받을 때 EPA/드롭백 +0.02(좋은 순 18위 · 158회) · 가로채기 위험 패스 3.7% · vs SEA 블리츠 25%(많은 순 28위)
 - 패스 매치업(서술 — 점수 아님) SEA 공격 → LA 수비: QB Sam Darnold 투구 시간 2.92초 · CPOE +2.5 · 공격적 패스 17%(시도 298) · SEA 공격 피압박 경기당 8.6(적은 순 21위) vs LA 수비 압박 경기당 6.6(리그 31위) (2025 경기당: LA 압박 10.6 · SEA 피압박 6.4) · FTN: SEA 플레이액션 27%(많은 순 6위) · 블리츠 받을 때 EPA/드롭백 +0.10(좋은 순 6위 · 167회) · 가로채기 위험 패스 2.7% · vs LA 블리츠 29%(많은 순 19위)
-- 라인 이동: 스프레드(홈) -3.5 → -3.5 · 총점 40.5 → 38.5 (12-24 06:06 → 12-25 15:52) — 정보(뉴스 반영), 방향 근거 아님
-- 맥락(값만 — N5): 휴식 LA 5일 / SEA 6일 · 날씨 Intermittent clouds 45°F · 지붕 outdoors
+- 라인 이동: 스프레드(홈) -3.5 → -3.5 · 총점 40.5 → 38.5 (12-24 06:06 → 12-25 16:18) — 정보(뉴스 반영), 방향 근거 아님
+- 맥락(값만 — N5): 휴식 LA 5일 / SEA 6일 · 날씨 Showers 45°F · 지붕 outdoors
 - 🧱 색 맥락(값만 — 방향 근거 아님): 수비 색률(이번 주 경기하는 32팀 중 · 1위 = 색을 가장 많이 냄 · 🛡️ 수비 표의 32팀 순위와 다를 수 있음) LA 5.2%(28위) / SEA 8.0%(3위) · 선발 QB 본인 색률(올해+작년 드롭백 합 · 이번 주 선발 29명 중 · 1위 = 색을 가장 많이 당함 · 선수 표의 올해 색%·순위와 기준이 다름) LA Matthew Stafford 4.1%(28위) / SEA Sam Darnold 6.8%(13위) · 색은 QB 쪽 값이 더 이어진다(시즌 전반→후반 상관 — QB 본인 0.48 · 수비 0.20) · 지켜보는 중(2026-11-25 Paul · 값만 · 방향 근거 아님): 공격 색 허용률 차 2.0%p 이상 — LA 4.5% / SEA 8.1% · 차 3.6%p (3.0%p 이상) · 낮은 쪽 LA · 올해 낮은 쪽 53승 33패(승률 62% · 시장 기대 62% · 차 -0.3%p) · 스프레드 42-43-2 · 2018~2025 낮은 쪽 499승 292패(승률 63% · 시장 기대 61%) · 스프레드 393-374-24
-- 리스크: 자동 항목 없음 · 〔직접 서술 — 값만, 단정 금지〕
+- 리스크: 실외 강수 예보(Showers) — 총점 쪽 참고 · 〔직접 서술 — 값만, 단정 금지〕
 
 ## NYG@DET  Mon 12-28 20:15 ET (17:15 PT) · Ford Field · indoor · NYG 8-5-1 / DET 11-3
 
 - 팀: **New York Giants**(뉴욕 자이언츠) @ **Detroit Lions**(디트로이트 라이언스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **DET 70% ★★★**(2018~25 이 별 적중 71%) · 예상 점수 **NYG 22.2 – DET 28.2** (시장 배당 기준 — 가장 정확) · 점수 차 DET 6.0 · 총점 50.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): NYG 21.4 – DET 28.0 → DET 69%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(Draft Kings): 스프레드 홈 -6.0 · 총점 50.5 · ML NYG +225 / DET -274 · nflverse 라인 6/50.5
-- 💵 가격(DK · 조회 12-25 15:58 PT): 스프레드 DET -6 -110 / NYG +6 -109 · 총점 50.5 O -104 / U -116 · ML NYG +225 / DET -274
+- 💵 가격(DK · 조회 12-25 16:22 PT): 스프레드 DET -6 -110 / NYG +6 -109 · 총점 50.5 O -104 / U -116 · ML NYG +225 / DET -274
     ↳ 무비그 확률(수수료 뺀 시장 확률): DET 커버 50.1% / NYG 커버 49.9% · Over 48.7% / Under 51.3% · 승리 NYG 29.6% / DET 70.4%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): DET -6 52.4% · NYG +6 52.2% · Over 51.0% · Under 53.7% · NYG ML 30.8% · DET ML 73.3%
     ↳ 개장 → 지금: 스프레드 DET -5.5(-110) → -6(-110) · 총점 48.5(O -110) → 50.5(O -104) · ML DET -245 → -274
-    ↳ Polymarket(사는 가격 · 조회 15:58 PT · 수수료 미반영): NYG ML 29c(+245) · DET ML 72c(-257) · Over 50.5 50c(-100) · Under 50.5 52c(-108)
+    ↳ Polymarket(사는 가격 · 조회 16:22 PT · 수수료 미반영): NYG ML 29c(+245) · DET ML 72c(-257) · Over 50.5 50c(-100) · Under 50.5 52c(-108)
     ↳ 쪽별 더 좋은 가격(같은 라인): NYG ML: Polymarket +245 · DET ML: Polymarket -257 · Over 50.5: Polymarket -100 · Under 50.5: Polymarket -108
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 DET -6.0(-110) · 총점 50.5(O -104) | 12-25 12:33 DET -6.0(-110) · 총점 50.5(O -104) | 12-25 14:17 DET -6.0(-110) · 총점 50.5(O -104) | 12-25 15:17 DET -6.0(-110) · 총점 50.5(O -104) | 12-25 15:52 DET -6.0(-110) · 총점 50.5(O -104)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 DET -6.0(-110) · 총점 50.5(O -104) | 12-25 14:17 DET -6.0(-110) · 총점 50.5(O -104) | 12-25 15:17 DET -6.0(-110) · 총점 50.5(O -104) | 12-25 15:52 DET -6.0(-110) · 총점 50.5(O -104) | 12-25 16:18 DET -6.0(-110) · 총점 50.5(O -104)
 - 레이팅: NYG 공격 +0.015(패 +0.009/러 +0.021) · 수비 +0.045(패 +0.030/러 +0.080) · 순마진 -1.8 · PF/PA 22.4/23.4
 - 레이팅: DET 공격 +0.085(패 +0.124/러 +0.013) · 수비 +0.008(패 +0.006/러 +0.011) · 순마진 +4.8 · PF/PA 28.6/22.8
 - 모델: 홈 마진 8.1 · 홈 승률 73.3% · 총점 55.7
@@ -2401,7 +2401,7 @@
     ↳ NYG 뉴스: 12-24 07:06 'Mr. Irrelevant': John Tuggle's story delivers as a Giants tear-jerker | 12-23 14:45 Giants' Dart works on side with trainers, but return unlikely
     ↳ NYG 공식 이동: 12-24 Signed DB Tavierre Thomas to the practice squad. | 12-23 Reinstated DB Korie Black from injured reserve. | 12-22 Waived DB Tavierre Thomas. | 12-17 Signed CB Jarvis Brownlee Jr. to the practice squad. Signed G Kendrick Green from the practice squad. Placed C Bryan Hudson on injured reserve.
     ↳ DET 뉴스: 12-24 17:35 Lions' Amon-Ra St. Brown hopes to play through broken rib against Giants | 12-23 12:31 Lions' Campbell: It's unlikely center Mays returns, Sewell's timeline unclear | 12-22 07:09 Sources: Lions WR St. Brown gets good news on injury, has chance to face Giants
-    ↳ DET 공식 이동: 12-22 Signed C Seth McLaughlin to the practice squad. Released WR DeAndre Carter from the practice squad. | 12-19 Signed OL Jimmy Morrissey from the practice squad. Waived C Seth McLaughlin. Elevated RB Jabari Small and WR Cedrick Wilson Jr. from the practice squad. | 12-16 Designated DB Thomas Harper to return from injured reserve. Signed OLs Kelvin Beachum and Chris Hubbard from the practice squad to the active roster. Signed OLs Charlie Heck and Colby Sorsdal to the practice squad. | 12-15 Signed WR Cedrick Wilson to the practice squad. Released DB Myles Bryant from the practice squad.
+    ↳ DET 공식 이동: 12-22 Signed C Seth McLaughlin to the practice squad. Released WR DeAndre Carter from the practice squad. | 12-19 Signed OL Jimmy Morrissey from the practice squad. Waived C Seth McLaughlin. Elevated RB Jabari Small and WR Cedrick Wilson Jr. from the practice squad. | 12-16 Designated DB Thomas Harper to return from injured reserve. Signed OLs Kelvin Beachum and Chris Hubbard from the practice squad to the active roster. Signed OLs Charlie Heck and Colby Sorsdal to the practice squad.
 - 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): NYG 매수 29¢(매도 28¢) / DET 매수 72¢(매도 71¢) · 중간값을 합 100% 로 맞추면 NYG 28.5% / DET 71.5%
 - 🧮 ESPN 전력 지수 FPI(값만 — 예측 확률·★·판단 근거 아님 · ESPN 자체 모델 · 앞으로 값만 쌓는다 — 과거 값은 경기 뒤 고쳐졌을 수 있어 검정에 쓰지 않음): 경기 승률 NYG 26.1% / DET 73.7% · FPI NYG -1.8(18위) / DET +3.4(7위) · 차 NYG -5.2(중립 구장 기준 점수 차) · 효율 순위 공격 NYG 13위 / DET 3위 · 수비 NYG 21위 / DET 18위 · 스페셜팀 NYG 19위 / DET 4위
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 NYG -0.14(20위) / DET +1.81(5위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 NYG -3.3%p(24위) / DET -0.2%p(14위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
@@ -2581,16 +2581,16 @@
 - 팀: **Los Angeles Chargers**(LA 차저스) @ **Miami Dolphins**(마이애미 돌핀스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **LAC 65% ★★★**(2018~25 이 별 적중 71%) · 예상 점수 **LAC 23.5 – MIA 19.0** (시장 배당 기준 — 가장 정확) · 점수 차 LAC 4.5 · 총점 42.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): LAC 20.5 – MIA 20.5 → LAC 50%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(Draft Kings): 스프레드 홈 4.5 · 총점 42.5 · ML LAC -213 / MIA +178 · nflverse 라인 -4.5/42.5
-- 💵 가격(DK · 조회 12-25 15:58 PT): 스프레드 MIA +4.5 -114 / LAC -4.5 -105 · 총점 42.5 O -105 / U -114 · ML LAC -213 / MIA +178
+- 💵 가격(DK · 조회 12-25 16:23 PT): 스프레드 MIA +4.5 -114 / LAC -4.5 -105 · 총점 42.5 O -105 / U -114 · ML LAC -213 / MIA +178
     ↳ 무비그 확률(수수료 뺀 시장 확률): MIA 커버 51.0% / LAC 커버 49.0% · Over 49.0% / Under 51.0% · 승리 LAC 65.4% / MIA 34.6%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): MIA +4.5 53.3% · LAC -4.5 51.2% · Over 51.2% · Under 53.3% · LAC ML 68.1% · MIA ML 36.0%
     ↳ 개장 → 지금: 스프레드 MIA +7(-105) → +4.5(-114) · 총점 44.5(O -110) → 42.5(O -105) · ML MIA +270 → +178
-    ↳ Polymarket(사는 가격 · 조회 15:58 PT · 수수료 미반영): LAC ML 67c(-203) · MIA ML 34c(+194) · MIA +4.5 52c(-108) · LAC -4.5 49c(+104) · Over 42.5 49c(+104) · Under 42.5 52c(-108)
+    ↳ Polymarket(사는 가격 · 조회 16:23 PT · 수수료 미반영): LAC ML 67c(-203) · MIA ML 34c(+194) · MIA +4.5 52c(-108) · LAC -4.5 49c(+104) · Over 42.5 49c(+104) · Under 42.5 52c(-108)
     ↳ 쪽별 더 좋은 가격(같은 라인): LAC ML: Polymarket -203 · MIA ML: Polymarket +194 · MIA +4.5: Polymarket -108 · LAC -4.5: Polymarket +104 · Over 42.5: Polymarket +104 · Under 42.5: Polymarket -108
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 MIA 4.5(-114) · 총점 41.5(O -105) | 12-25 12:33 MIA 4.5(-114) · 총점 42.5(O -105) | 12-25 14:17 MIA 4.5(-114) · 총점 42.5(O -105) | 12-25 15:17 MIA 4.5(-114) · 총점 42.5(O -105) | 12-25 15:52 MIA 4.5(-114) · 총점 42.5(O -105)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 MIA 4.5(-114) · 총점 41.5(O -105) | 12-25 14:17 MIA 4.5(-114) · 총점 42.5(O -105) | 12-25 15:17 MIA 4.5(-114) · 총점 42.5(O -105) | 12-25 15:52 MIA 4.5(-114) · 총점 42.5(O -105) | 12-25 16:18 MIA 4.5(-114) · 총점 42.5(O -105)
 - 레이팅: LAC 공격 -0.040(패 -0.049/러 +0.006) · 수비 +0.009(패 +0.002/러 -0.012) · 순마진 -3.1 · PF/PA 18.0/26.4
 - 레이팅: MIA 공격 -0.046(패 -0.044/러 -0.015) · 수비 +0.071(패 +0.098/러 +0.034) · 순마진 -7.3 · PF/PA 14.9/26.5
 - 모델: 홈 마진 -2.7 · 홈 승률 41.7% · 총점 45.9
@@ -2601,7 +2601,7 @@
     ↳ LAC WR Derius Davis(뎁스 3번 · 올해 타깃 11 · 같은 자리 결장: Tre' Harris): 2017~ 통산 타깃 48 · 타깃당 5.6야드 · 타깃 5+ 경기 1(평균 44야드) · 최근: 2026 15주 vsSF 21-31 패 — 타깃 5 · 캐치 4 · 44야드 · TD 1 · 팀 스프레드 +9.5 못 넘김 · 대학(ESPN): 2022 TCU 캐치 42 · 531야드 · 캐치당 12.6 · TD 5 / 2021 TCU 캐치 36 · 518야드 · 캐치당 14.4 · TD 1
 - 📰 팀 소식 · 공식 선수 이동(ESPN · 뉴스 = 최근 5일 제목과 발표 시각 PT · 공식 이동 = 최근 10일 날짜만 · 킥오프 전 것만 · 값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 발행문은 「부상·QB」 뒤에 다이제스트 부상 줄에 없는 내용만 한 문장으로 옮긴다):
     ↳ LAC 뉴스: 12-23 18:43 Shane Day says Chargers 'need to fix' turnover issue
-    ↳ LAC 공식 이동: 12-19 Signed RB Jaleel McLaughlin to the practice squad. | 12-17 Waived RB Jaleel McLaughlin. Elevated LB Lander Barton from the practice squad. Elevated WR Luke Grimm from the practice squad. Reinstated S Derwin James Jr. from injured reserve. | 12-15 Signed WR Theo Wease to the practice squad. Designated DB Derwin Jamess to return from injured reserve.
+    ↳ LAC 공식 이동: 12-19 Signed RB Jaleel McLaughlin to the practice squad. | 12-17 Waived RB Jaleel McLaughlin. Elevated LB Lander Barton from the practice squad. Elevated WR Luke Grimm from the practice squad. Reinstated S Derwin James Jr. from injured reserve.
     ↳ MIA 뉴스: 12-20 17:11 Ty'Ron Hopper loses front teeth, but Packers still show plenty of bite in win
     ↳ MIA 공식 이동: 12-23 Signed ILB Liam Anderson to the practice squad. | 12-22 Signed OT Alan Herron from New Orleans' practice squad to the active roster. Waived LB Liam Anderson. Released LB Jamon Johnson from the practice squad. | 12-19 Signed RB Carlos Washington Jr. from the practice squad. Elevated SAF Major Burns from the practice squad. Elevated DL Junior Tafuna from the practice squad. Reinstated QB Malik Willis from injured reserve. | 12-16 Waived WR Jared Wayne.
 - 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): LAC 매수 67¢(매도 66¢) / MIA 매수 33¢(매도 32¢) · 중간값을 합 100% 로 맞추면 LAC 67.2% / MIA 32.8%
@@ -2777,7 +2777,7 @@
 
 - 패스 매치업(서술 — 점수 아님) LAC 공격 → MIA 수비: QB Justin Herbert 투구 시간 2.83초 · CPOE -2.5 · 공격적 패스 13%(시도 373) · LAC 공격 피압박 경기당 9.0(적은 순 23위) vs MIA 수비 압박 경기당 7.3(리그 28위) (2025 경기당: MIA 압박 7.6 · LAC 피압박 11.4) · FTN: LAC 플레이액션 21%(많은 순 19위) · 블리츠 받을 때 EPA/드롭백 -0.10(좋은 순 25위 · 128회) · 가로채기 위험 패스 4.5% · vs MIA 블리츠 22%(많은 순 30위)
 - 패스 매치업(서술 — 점수 아님) MIA 공격 → LAC 수비: QB Malik Willis 투구 시간 3.10초 · CPOE -2.1 · 공격적 패스 17%(시도 223) · MIA 공격 피압박 경기당 9.1(적은 순 24위) vs LAC 수비 압박 경기당 7.1(리그 29위) (2025 경기당: LAC 압박 8.1 · MIA 피압박 6.9) · FTN: MIA 플레이액션 23%(많은 순 16위) · 블리츠 받을 때 EPA/드롭백 -0.09(좋은 순 24위 · 150회) · 가로채기 위험 패스 2.3% · vs LAC 블리츠 25%(많은 순 27위)
-- 라인 이동: 스프레드(홈) 4.5 → 4.5 · 총점 41.5 → 42.5 (12-24 06:06 → 12-25 15:52) — 정보(뉴스 반영), 방향 근거 아님
+- 라인 이동: 스프레드(홈) 4.5 → 4.5 · 총점 41.5 → 42.5 (12-24 06:06 → 12-25 16:18) — 정보(뉴스 반영), 방향 근거 아님
 - 맥락(값만 — N5): 휴식 LAC 10일 / MIA 7일 · 날씨 Intermittent clouds 76°F · 지붕 outdoors
 - 🧱 색 맥락(값만 — 방향 근거 아님): 수비 색률(이번 주 경기하는 32팀 중 · 1위 = 색을 가장 많이 냄 · 🛡️ 수비 표의 32팀 순위와 다를 수 있음) LAC 5.7%(23위) / MIA 5.0%(31위) · 선발 QB 본인 색률(올해+작년 드롭백 합 · 이번 주 선발 29명 중 · 1위 = 색을 가장 많이 당함 · 선수 표의 올해 색%·순위와 기준이 다름) LAC Justin Herbert 9.4%(4위 — 색을 잘 당하는 쪽) / MIA Malik Willis 9.5%(3위 — 색을 잘 당하는 쪽) · 색은 QB 쪽 값이 더 이어진다(시즌 전반→후반 상관 — QB 본인 0.48 · 수비 0.20)
 - 리스크: LAC 최종 지정 = ESPN 기준(Out 3 · Doubtful 0 · Questionable 2 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · MIA 일정표 예상 Kyle McCord 는 묵은 값 — 최근 15주 선발·뎁스차트 QB1 Malik Willis 로 정정 · 최종 지정 = ESPN 기준(Out 6 · Doubtful 0 · Questionable 1 · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전) · 〔직접 서술 — 값만, 단정 금지〕
@@ -2787,7 +2787,7 @@
 - 팀: **Houston Texans**(휴스턴 텍선스) @ **Philadelphia Eagles**(필라델피아 이글스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **HOU 71% ★★★**(2018~25 이 별 적중 71%) · 예상 점수 **HOU 21.0 – PHI 14.5** (시장 배당 기준 — 가장 정확 · 킥오프 때 동결된 값) · 점수 차 HOU 6.5 · 총점 35.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): HOU 23.7 – PHI 19.4 → HOU 63%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(DK): 스프레드 홈 6.5 · 총점 35.5 · ML HOU -300 / PHI +244(마감) · nflverse 라인 -6.5/35.5
 - 레이팅: HOU 공격 -0.005(패 +0.025/러 -0.044) · 수비 -0.045(패 -0.085/러 -0.005) · 순마진 +2.4 · PF/PA 23.1/21.1
@@ -2989,16 +2989,16 @@
 - 팀: **Arizona Cardinals**(애리조나 카디널스) @ **New Orleans Saints**(뉴올리언스 세인츠) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **NO 70% ★★★**(2018~25 이 별 적중 71%) · 예상 점수 **ARI 19.0 – NO 25.5** (시장 배당 기준 — 가장 정확) · 점수 차 NO 6.5 · 총점 44.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): ARI 21.5 – NO 25.6 → NO 62%
-- 🆕 직전 판(12-25 15:18) 대비 변동: ML +222/-271 → +223/-271
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(Draft Kings): 스프레드 홈 -6.5 · 총점 44.5 · ML ARI +223 / NO -271 · nflverse 라인 6.5/44.5
-- 💵 가격(DK · 조회 12-25 15:58 PT): 스프레드 NO -6.5 -107 / ARI +6.5 -112 · 총점 44.5 O -110 / U -110 · ML ARI +223 / NO -271
+- 💵 가격(DK · 조회 12-25 16:23 PT): 스프레드 NO -6.5 -107 / ARI +6.5 -112 · 총점 44.5 O -110 / U -110 · ML ARI +223 / NO -271
     ↳ 무비그 확률(수수료 뺀 시장 확률): NO 커버 49.5% / ARI 커버 50.5% · Over 50.0% / Under 50.0% · 승리 ARI 29.8% / NO 70.2%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): NO -6.5 51.7% · ARI +6.5 52.8% · Over 52.4% · Under 52.4% · ARI ML 31.0% · NO ML 73.0%
     ↳ 개장 → 지금: 스프레드 NO -5.5(-110) → -6.5(-107) · 총점 44.5(O -110) → 44.5(O -110) · ML NO -250 → -271
-    ↳ Polymarket(사는 가격 · 조회 15:58 PT · 수수료 미반영): ARI ML 29c(+245) · NO ML 72c(-257) · NO -6.5 50c(-100) · ARI +6.5 51c(-104) · Over 44.5 53c(-113) · Under 44.5 49c(+104)
+    ↳ Polymarket(사는 가격 · 조회 16:23 PT · 수수료 미반영): ARI ML 29c(+245) · NO ML 72c(-257) · NO -6.5 50c(-100) · ARI +6.5 51c(-104) · Over 44.5 53c(-113) · Under 44.5 49c(+104)
     ↳ 쪽별 더 좋은 가격(같은 라인): ARI ML: Polymarket +245 · NO ML: Polymarket -257 · NO -6.5: Polymarket -100 · ARI +6.5: Polymarket -104 · Over 44.5: DK -110 · Under 44.5: Polymarket +104
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 NO -6.5(-107) · 총점 44.5(O -110) | 12-25 12:33 NO -6.5(-107) · 총점 44.5(O -110) | 12-25 14:17 NO -6.5(-107) · 총점 44.5(O -110) | 12-25 15:17 NO -6.5(-107) · 총점 44.5(O -110) | 12-25 15:52 NO -6.5(-107) · 총점 44.5(O -110)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 NO -6.5(-107) · 총점 44.5(O -110) | 12-25 14:17 NO -6.5(-107) · 총점 44.5(O -110) | 12-25 15:17 NO -6.5(-107) · 총점 44.5(O -110) | 12-25 15:52 NO -6.5(-107) · 총점 44.5(O -110) | 12-25 16:18 NO -6.5(-107) · 총점 44.5(O -110)
 - 레이팅: ARI 공격 -0.037(패 -0.024/러 -0.033) · 수비 +0.073(패 +0.120/러 +0.007) · 순마진 -6.8 · PF/PA 18.6/30.2
 - 레이팅: NO 공격 -0.037(패 -0.037/러 -0.037) · 수비 +0.002(패 -0.008/러 -0.007) · 순마진 -2.4 · PF/PA 22.2/27.2
 - 모델: 홈 마진 5.9 · 홈 승률 67.6% · 총점 37.2 · QB 조정 ARI -4.5 / NO -4.5
@@ -3014,7 +3014,7 @@
     ↳ NO 올해 QB별 팀 성적(주로 던진 경기): T.Shough 11경기 3승 8패 · 평균 20.4점 · 드롭백당 EPA -0.02 · 색 6.8% / S.Rattler 3경기 1승 2패 · 평균 29.0점 · 드롭백당 EPA +0.02 · 색 10.4%
 - 📰 팀 소식 · 공식 선수 이동(ESPN · 뉴스 = 최근 5일 제목과 발표 시각 PT · 공식 이동 = 최근 10일 날짜만 · 킥오프 전 것만 · 값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 발행문은 「부상·QB」 뒤에 다이제스트 부상 줄에 없는 내용만 한 문장으로 옮긴다) ⚠️ 키워드: ARI QB 선발 변경:
     ↳ ARI 뉴스: 12-25 12:18 Cardinals RB Jeremiyah Love to play, will be on snap count vs. Saints | 12-24 15:29 Cardinals' Jeremiyah Love activated from IR, might return Sunday vs. Saints | 12-23 12:09 Cardinals confident RB Jeremiyah Love will be activated Thursday | 12-21 16:17 Cardinals to start Carson Beck at QB for Saints game
-    ↳ ARI 공식 이동: 12-24 Activated RB Jeremiyah Love from injured reserve. | 12-23 Signed TE Lake McRee from Pittsburgh's practice squad and OL Kingsley Eguakun from the practice squad to the active roster. Designated S Andrew Wingard to return from injured reserve. Signed OL Xavier Newman-Johnson to the practice squad. P… | 12-22 Placed TE Teagan Quitoriano on injured reserve. Re-signed DL Cam Horsley to the practice squad. | 12-15 Signed DB Natrone Brooks to the practice squad.
+    ↳ ARI 공식 이동: 12-24 Activated RB Jeremiyah Love from injured reserve. | 12-23 Signed TE Lake McRee from Pittsburgh's practice squad and OL Kingsley Eguakun from the practice squad to the active roster. Designated S Andrew Wingard to return from injured reserve. Signed OL Xavier Newman-Johnson to the practice squad. P… | 12-22 Placed TE Teagan Quitoriano on injured reserve. Re-signed DL Cam Horsley to the practice squad.
     ↳ NO 뉴스: 12-20 18:05 Despite Saints' Week 15 win at Bucs, it's too little, too late
     ↳ NO 공식 이동: 12-22 Signed DT Jalen Hunt to the practice squad. | 12-19 Elevated RB Zamir White from the practice squad. | 12-18 Released DT Jalen Hunt from the practice squad. Signed K Tanner Brown to the practice squad. | 12-16 Released K Tanner Brown from the practice squad. Signed RB Jaydon Blue to the practice squad.
 - 💱 Kalshi 승패 가격(값만 — 예측 확률·★·판단 근거 아님 · 수수료 미반영 · 매수 = 지금 사는 값 = 그대로 본전 확률): ARI 매수 29¢(매도 28¢) / NO 매수 73¢(매도 72¢) · 중간값을 합 100% 로 맞추면 ARI 28.2% / NO 71.8%
@@ -3022,7 +3022,7 @@
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 ARI -1.59(28위) / NO -1.35(27위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 ARI -2.6%p(21위) / NO +0.4%p(12위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
 - 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · 바닥선 = 최근 12경기 최저값의 75% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · 러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정) · 픽 팀 NO:
     ↳ 확실: Travis Etienne Jr.(RB) 러시 시도 6 이상(최근 12경기 12/12 · 최저 8 · 평균 13 · Kalshi 최저 라인 10 이상 예 76~80센트(우리 바닥선보다 높은 라인)) | Devaughn Vele(WR) 리셉션 1 이상(최근 12경기 12/12 · 최저 2 · 평균 4 · Kalshi 최저 라인 2 이상 예 69~72센트(우리 바닥선보다 높은 라인))
-    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Travis Etienne Jr. 러시 시도 — Polymarket US 8 이상 예 63~98센트(12/12) · 12 이상 예 37~71센트(8/12) / Kalshi 10 이상 예 76~80센트(9/12) | Devaughn Vele 리셉션 — Polymarket US 2 이상 예 67~75센트(12/12) · 3 이상 예 47~48센트(10/12) / Kalshi 2 이상 예 69~72센트(12/12)
+    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Travis Etienne Jr. 러시 시도 — Polymarket US 8 이상 예 63~97센트(12/12) · 12 이상 예 37~71센트(8/12) / Kalshi 10 이상 예 76~80센트(9/12) | Devaughn Vele 리셉션 — Polymarket US 2 이상 예 67~75센트(12/12) · 3 이상 예 45~48센트(10/12) / Kalshi 2 이상 예 69~72센트(12/12)
 - 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 ARI Out 7 — Karson Sharar(LB · 스냅 5% · 직전 경기 0% · Concussion) · Kedon Slovis(QB · 스냅 57% · 직전 경기 54% · Abdomen) · ★Jayden Williams(OT · 스냅 79% · 직전 경기 38% · IR · Knee) · L.J. Collier(DE · 스냅 35% · 직전 경기 27% · IR · Knee) · ★Hjalte Froholdt(C · 스냅 68% · 직전 경기 3% · IR · Knee) · Andrew Wingard(S · 직전 경기 0% · IR · Wrist) · Teagan Quitoriano(TE · 스냅 5% · 직전 경기 0% · IR · Hamstring) / NO Out 5 — Martin Emerson Jr.(CB · 직전 경기 0% · Shin) · Anfernee Jennings(LB · 스냅 32% · 직전 경기 32% · Hamstring) · Barion Brown(WR · 직전 경기 0% · Knee) · Tyler Shough(QB · 직전 경기 0% · Shoulder - AC Joint) · CJ Donaldson(RB · 스냅 7% · 직전 경기 0% · IR · Knee) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) ARI 2 / NO 0 — 값만(공식 비활성 발표 전)
 - 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A8 ARI ML(+223) — 접전 .750+ 팀 ML(24~25 실제 68% vs 시장 57% · 18~23 0) · 2026 실시간 27-12 · ARI 한 포제션 경기 3-1(75%) ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄
 - 📏 스프레드 픽: 없음(걸린 조건 없음 — 홈 언더독 +7 이상 · 키 넘버 3·7 을 넘긴 이동의 반대쪽 · 러시 결장 손실 10점+ 팀의 상대) · 조건부 · 기록용(돈 아님 · 사전 등록 SP 전향 24/30픽 12-12-3 · 이길 팀 예측·★·ML 판단과 무관)
@@ -3199,16 +3199,16 @@
 - 팀: **Carolina Panthers**(캐롤라이나 팬서스) @ **Pittsburgh Steelers**(피츠버그 스틸러스) · 로고는 보드(Artifact)에서
 - 🔮 **예측**: 이길 팀 **CAR 58% ★★**(2018~25 이 별 적중 61%) · 예상 점수 **CAR 22.8 – PIT 19.8** (시장 배당 기준 — 가장 정확) · 점수 차 CAR 3.0 · 총점 42.5
     ↳ 우리 드라이브 모델(두 번째 의견 · 시장보다 덜 정확): CAR 23.6 – PIT 21.3 → CAR 57%
-- 🆕 직전 판(12-25 15:18) 대비 변동: 없음
+- 🆕 직전 판(12-25 15:53) 대비 변동: 없음
 
 - 시장(Draft Kings): 스프레드 홈 3.0 · 총점 42.5 · ML CAR -151 / PIT +128 · nflverse 라인 -3/42.5
-- 💵 가격(DK · 조회 12-25 15:59 PT): 스프레드 PIT +3 -118 / CAR -3 -101 · 총점 42.5 O -119 / U -101 · ML CAR -151 / PIT +128
+- 💵 가격(DK · 조회 12-25 16:24 PT): 스프레드 PIT +3 -118 / CAR -3 -101 · 총점 42.5 O -119 / U -101 · ML CAR -151 / PIT +128
     ↳ 무비그 확률(수수료 뺀 시장 확률): PIT 커버 51.9% / CAR 커버 48.1% · Over 52.0% / Under 48.0% · 승리 CAR 57.8% / PIT 42.2%
     ↳ 손익분기(지금 배당으로 이만큼 맞혀야 본전): PIT +3 54.1% · CAR -3 50.2% · Over 54.3% · Under 50.2% · CAR ML 60.2% · PIT ML 43.9%
     ↳ 개장 → 지금: 스프레드 PIT -3.5(-110) → +3(-118) · 총점 41.5(O -110) → 42.5(O -119) · ML PIT -192 → +128
-    ↳ Polymarket(사는 가격 · 조회 15:59 PT · 수수료 미반영): CAR ML 60c(-150) · PIT ML 41c(+144) · Over 42.5 52c(-108) · Under 42.5 49c(+104)
+    ↳ Polymarket(사는 가격 · 조회 16:24 PT · 수수료 미반영): CAR ML 60c(-150) · PIT ML 41c(+144) · Over 42.5 52c(-108) · Under 42.5 49c(+104)
     ↳ 쪽별 더 좋은 가격(같은 라인): CAR ML: Polymarket -150 · PIT ML: Polymarket +144 · Over 42.5: Polymarket -108 · Under 42.5: Polymarket +104
-    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 PIT 3.0(-114) · 총점 42.5(O -119) | 12-25 12:33 PIT 3.0(-118) · 총점 42.5(O -119) | 12-25 14:17 PIT 3.0(-118) · 총점 42.5(O -119) | 12-25 15:17 PIT 3.0(-118) · 총점 42.5(O -119) | 12-25 15:52 PIT 3.0(-118) · 총점 42.5(O -119)
+    ↳ 라인 이력(우리 조회 시각): 12-24 06:06 PIT 3.0(-114) · 총점 42.5(O -119) | 12-25 14:17 PIT 3.0(-118) · 총점 42.5(O -119) | 12-25 15:17 PIT 3.0(-118) · 총점 42.5(O -119) | 12-25 15:52 PIT 3.0(-118) · 총점 42.5(O -119) | 12-25 16:18 PIT 3.0(-118) · 총점 42.5(O -119)
 - 레이팅: CAR 공격 +0.053(패 +0.030/러 +0.028) · 수비 +0.046(패 +0.060/러 +0.022) · 순마진 +0.4 · PF/PA 29.0/26.7
 - 레이팅: PIT 공격 -0.014(패 -0.006/러 +0.007) · 수비 -0.018(패 -0.003/러 -0.009) · 순마진 +0.2 · PF/PA 19.7/18.3
 - 모델: 홈 마진 -3.2 · 홈 승률 40.2% · 총점 45.8 · QB 조정 CAR 0.0 / PIT -4.5
@@ -3228,7 +3228,7 @@
 - 📐 스페셜팀·패스 성향(값만 — 예측 확률·★·판단 근거 아님 · 올해 16주 전까지 정규시즌 · 순위 = 32팀 중 큰 값 1위): 스페셜팀 EPA/경기 CAR -0.16(21위) / PIT -0.07(19위) — 킥오프·펀트·필드골·추가점에서 경기당 번 기대 점수(자기 공 플레이 − 상대 공 플레이) · 기대 대비 패스 비율 CAR +1.3%p(7위) / PIT -1.4%p(18위) — 다운·거리·점수로 예상한 것보다 패스를 더 고르는 정도(높을수록 패스 위주 · 좋고 나쁨이 아니라 성향)
 - 🧱 바닥선 선수 프롭(값만 — 예측 확률·★·판단·스프레드 픽 근거 아님 · 이길 팀으로 본 팀 선수 · 바닥선 = 최근 12경기 최저값의 75% · 2018~25 같은 식 적중 패스 시도 96.8%·패스 성공 96.8%·러시 시도 96.4%·패싱 야드 95.6%·리셉션 95.4% · 러싱 야드·리시빙 야드는 95% 미달이라 안 실음 · Kalshi 값 = 그 선수 최저 라인 실제 호가 · 전향 50개 중간·150개 판정) · 픽 팀 CAR:
     ↳ 확실: Bryce Young(QB) 패스 시도 20 이상(최근 12경기 12/12 · 최저 27 · 평균 35 · Kalshi 최저 라인 28 이상 예 73~78센트(우리 바닥선보다 높은 라인)) | Bryce Young(QB) 패싱 야드 122 이상(최근 12경기 12/12 · 최저 163 · 평균 268 · Kalshi 최저 라인 150 이상 예 85~91센트(우리 바닥선보다 높은 라인)) | Chuba Hubbard(RB) 러시 시도 5 이상(최근 12경기 12/12 · 최저 7 · 평균 21 · Kalshi 최저 라인 17 이상 예 65~66센트(우리 바닥선보다 높은 라인))
-    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Bryce Young 패스 시도 — Polymarket US 28 이상 예 71~79센트(11/12) · 32 이상 예 45~63센트(6/12) / Kalshi 28 이상 예 73~78센트(11/12) | Bryce Young 패싱 야드 — Polymarket US 125 이상 예 79~99센트(12/12) · 150 이상 예 83~92센트(12/12) / Kalshi 150 이상 예 85~91센트(12/12) | Chuba Hubbard 러시 시도 — Polymarket US 16 이상 예 71~72센트(10/12) · 20 이상 예 48~49센트(7/12) / Kalshi 17 이상 예 65~66센트(9/12)
+    ↳ 시장 라인(값만 · 추천 아님 — 우리 바닥선은 시장에 거의 없어 가장 가까운 라인을 적는다 · 「예」 가격 = 사자~팔자 호가 · 괄호 = 그 라인을 최근 12경기에서 넘긴 횟수 · 과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김): Bryce Young 패스 시도 — Polymarket US 28 이상 예 71~79센트(11/12) · 32 이상 예 45~63센트(6/12) / Kalshi 28 이상 예 73~78센트(11/12) | Bryce Young 패싱 야드 — Polymarket US 125 이상 예 80~99센트(12/12) · 150 이상 예 83~92센트(12/12) / Kalshi 150 이상 예 85~91센트(12/12) | Chuba Hubbard 러시 시도 — Polymarket US 16 이상 예 71~72센트(10/12) · 20 이상 예 48~49센트(7/12) / Kalshi 17 이상 예 65~66센트(9/12)
 - 🏥 결장 명단(ESPN): 공식 비활성 미발표(킥오프 90분 전 발표 — 그때 리프레시하면 이 줄이 채워진다) · 주간 보고 Out 기준 CAR Out 5 — Patrick Jones II(LB · 스냅 47% · 직전 경기 0% · Ankle) · Ikem Ekwonu(OT · 직전 경기 0% · Knee) · Jaycee Horn(CB · 직전 경기 0% · IR · Quadriceps) · Feleipe Franks(TE · 스냅 1% · 직전 경기 0% · IR · Wrist) · Xavier Legette(WR · 직전 경기 0% · IR · Knee) / PIT Out 5 — Sean Murphy-Bunting(CB · 직전 경기 0% · Quadriceps) · Mason McCormick(G · 직전 경기 0% · IR · Ankle) · ★Keeanu Benton(DT · 스냅 67% · 직전 경기 61% · IR · Lower Leg) · ★Mason Rudolph(QB · 스냅 100% · 직전 경기 100% · Hamstring) · Donte Kent(CB · 직전 경기 0% · Knee - ACL) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) CAR 0 / PIT 2 — 값만(공식 비활성 발표 전)
 - 🔎 관찰 각도(페이퍼 · 돈 아님 · 20픽 판정 전(A11·A12·A13·A14 는 30픽) · 예측시장 이후 실측 기준): A9 Over 42.5 — 12월~ 실외 Over(24~25 60% · 18~23 49%) · 2026 실시간 5-6 · 2026-12-27 실외(outdoors) ← ML 각도 A4·A5·A8 이 🔮 예측 승자와 같은 쪽이면 「소액 관심 · ML」 근거 가능(근거에 「관찰 각도 An」), 반대쪽·ATS·총점 각도는 「변수」 한 줄
 - 📏 스프레드 픽: 없음(걸린 조건 없음 — 홈 언더독 +7 이상 · 키 넘버 3·7 을 넘긴 이동의 반대쪽 · 러시 결장 손실 10점+ 팀의 상대) · 조건부 · 기록용(돈 아님 · 사전 등록 SP 전향 24/30픽 12-12-3 · 이길 팀 예측·★·ML 판단과 무관)

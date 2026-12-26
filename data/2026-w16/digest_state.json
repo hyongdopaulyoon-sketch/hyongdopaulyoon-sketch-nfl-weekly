@@ -2,7 +2,7 @@
 "CIN@IND": {
 "spread_home": "8.5",
 "total": "53.5",
-"ml": "-428/+335",
+"ml": "-432/+338",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -71,6 +71,7 @@
 "out": {
 "JAX": [
 "Cole Van Lanen",
+"LeQuint Allen Jr.",
 "Matt Dickerson"
 ],
 "DAL": [
@@ -82,7 +83,7 @@
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "42.5",
-"ml": "+267/-332",
+"ml": "+267/-331",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -180,7 +181,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
-"ml": "+130/-155",
+"ml": "+133/-157",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -223,7 +224,7 @@
 "LA@SEA": {
 "spread_home": "-3.5",
 "total": "38.5",
-"ml": "+168/-201",
+"ml": "+170/-203",
 "qb": {
 "LA": "Matthew Stafford",
 "SEA": "Sam Darnold"
@@ -357,5 +358,5 @@
 ]
 }
 },
-"_stamp": "12-25 15:53"
+"_stamp": "12-25 16:19"
 }
