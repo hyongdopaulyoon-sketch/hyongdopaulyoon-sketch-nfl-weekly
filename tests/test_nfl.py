@@ -668,11 +668,22 @@ def test_overlay_keeps_club_designation_when_espn_out_is_older(tmp_path):
            "out", "doubtful", "questionable", "final_pending", "n_dnp", "n_limited", "dnp", "limited", "n_starters_missing", "espn_only_out"]
     def row(t, q):
         return [t, "16", "QB One", "QB One", "Q.One", "", "", "", 0, 0, 2, "", "", q, "", 0, 0, "", "", 0, ""]
-    N.wcsv(os.path.join(wd, "injuries.csv"), hdr, [row("CAR", "Old Out(T · ★스냅 90%) · New Out(WR · ★스냅 80%)"), row("PIT", "")])
+    N.wcsv(os.path.join(wd, "injuries.csv"), hdr, [row("CAR", "Old Out(T · ★스냅 90%) · New Out(WR · ★스냅 80%) · Ir Back(CB)"), row("PIT", "")])
     N.wcsv(os.path.join(wd, "inactives.csv"), ["game", "team", "player", "pos", "status", "reason", "detail", "announced_utc", "official", "star", "snap_pct"],
            [["CAR@PIT", "CAR", "Old Out", "OT", "Out", "Knee", "", "2026-12-22T01:42", "0", "1", "90"],      # 최종 보고(12-25 16:00Z) 앞 = 옛 값
+            ["CAR@PIT", "CAR", "Ir Back", "CB", "Out", "IR · Quadriceps", "", "2026-12-21T20:48", "0", "0", ""],   # IR 인데 구단 보고 Questionable = 복귀 절차
             ["CAR@PIT", "CAR", "New Out", "WR", "Out", "Ankle", "", "2026-12-26T20:00", "0", "1", "80"]])    # 최종 보고 뒤 강등 = 옮김
     assert N._overlay_official_out(wd) == 1
     x = next(r for r in N.rd(os.path.join(wd, "injuries.csv")) if r["team"] == "CAR")
-    assert x["questionable"] == "Old Out(T · ★스냅 90%)" and x["out"] == "New Out(WR · ★스냅 80% · ESPN Out)"
+    assert x["questionable"] == "Old Out(T · ★스냅 90%) · Ir Back(CB)" and x["out"] == "New Out(WR · ★스냅 80% · ESPN Out)"
+    assert "Ir Back(Questionable · 부상자 명단(IR) 복귀 절차 — 경기 전 등록돼야 출전)" in x["qb_note"]
     assert str(x["n_starters_missing"]) == "1" and "Old Out(Questionable · ESPN Out 발표 12-22)" in x["qb_note"]
+
+
+def test_odds_stamp_is_scoreboard_fetch_time(tmp_path, monkeypatch):
+    # 2026-12-26: 💵 「조회」 = 스코어보드 파일을 받은 시각(캐시 재사용이면 실행 시각보다 앞)
+    from datetime import datetime
+    monkeypatch.setattr(N, "week_dir_from_game", lambda g: str(tmp_path))
+    f = tmp_path / "espn_scoreboard.json"; f.write_text("{}")
+    ts = datetime(2026, 12, 26, 12, 1, 25).timestamp(); os.utime(str(f), (ts, ts))
+    assert N._odds_stamp({}).strftime("%m-%d %H:%M") == "12-26 12:01"

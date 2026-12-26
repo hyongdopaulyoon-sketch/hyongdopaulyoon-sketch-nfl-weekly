@@ -382,6 +382,15 @@ def week_dir_from_game(g):
         return CACHE
 
 
+def _odds_stamp(g):
+    """💵 「조회」 시각 = 배당이 든 ESPN 스코어보드 파일을 실제로 받은 시각(파일 수정 시각). 2026-12-26 수집 세션 값 보고: --refresh 없이 이어 돌린 실행이
+    30분 안 캐시(12:01 받은 파일)를 재사용했는데 「조회 12:15」 로 찍힘 — 실행 시각이 아니라 받은 시각을 적는다. 파일을 못 읽으면 지금 시각."""
+    try:
+        return datetime.fromtimestamp(os.path.getmtime(os.path.join(week_dir_from_game(g), "espn_scoreboard.json")))
+    except Exception:
+        return datetime.now()
+
+
 def _price_block(a, h, g, hist):
     """💵 가격 — DK 양쪽 배당 · 무비그 확률 · 손익분기 · 개장 → 지금 · 라인 이력(시각별). 서술·기록용(판단 근거는 발행 규칙대로)."""
     if not g.get("sp_home_odds") and not g.get("ml_home"):
@@ -393,7 +402,7 @@ def _price_block(a, h, g, hist):
     ma, mh = _novig(g.get("ml_away"), g.get("ml_home"))
     L = []
     if hl is not None:
-        L.append(f"- 💵 가격(DK · 조회 {datetime.now():%m-%d %H:%M} PT): 스프레드 {h} {hl:+g} {g.get('sp_home_odds') or '?'} / {a} {-hl:+g} {g.get('sp_away_odds') or '?'}"
+        L.append(f"- 💵 가격(DK · 조회 {_odds_stamp(g):%m-%d %H:%M} PT): 스프레드 {h} {hl:+g} {g.get('sp_home_odds') or '?'} / {a} {-hl:+g} {g.get('sp_away_odds') or '?'}"
                  f" · 총점 {g.get('total')} O {g.get('over_odds') or '?'} / U {g.get('under_odds') or '?'} · ML {a} {g.get('ml_away') or '?'} / {h} {g.get('ml_home') or '?'}")
         L.append(f"    ↳ 무비그 확률(수수료 뺀 시장 확률): {h} 커버 {pct(sh)} / {a} 커버 {pct(sa)} · Over {pct(po)} / Under {pct(pu)} · 승리 {a} {pct(ma)} / {h} {pct(mh)}")
         be = lambda o: pct(_implied(o))
@@ -1696,7 +1705,7 @@ def _overlay_official_out(wd):
             try:
                 _w0 = datetime.strptime(r.get("announced_utc") or "", "%Y-%m-%dT%H:%M")
                 if _w0 < _fst[r["team"]]:
-                    _stale[(r["team"], _norm_name(r["player"]))] = _w0
+                    _stale[(r["team"], _norm_name(r["player"]))] = (_w0, _ir)
             except Exception:
                 pass
         if r.get("status") == "Out":
@@ -1726,12 +1735,15 @@ def _overlay_official_out(wd):
                 _hit = _k0 in _al
                 if _hit and _final_here and (x["team"], _al.get(_k0, _k0)) in _stale:
                     _hit = False
-                    _old.append(f'{y.split("(")[0].strip()}({"Questionable" if col == "questionable" else "Doubtful"} · ESPN Out 발표 {_stale[(x["team"], _al.get(_k0, _k0))]:%m-%d})')
+                    _w1, _ir1 = _stale[(x["team"], _al.get(_k0, _k0))]
+                    # 부상자 명단(IR) 선수가 구단 보고에 Questionable 이면 복귀 절차 중 — 경기 전 등록돼야 뛴다(「옛 값」 이 아니라 아직 명단에 있는 것)
+                    _old.append(f'{y.split("(")[0].strip()}({"Questionable" if col == "questionable" else "Doubtful"} · '
+                                + ("부상자 명단(IR) 복귀 절차 — 경기 전 등록돼야 출전" if _ir1 else f"ESPN Out 발표 {_w1:%m-%d}") + ")")
                 (moved if _hit else keep).append((col, y) if _hit else y)
             x[col] = " · ".join(keep); x["n_" + col] = len(keep)
         if _old:
             x["qb_note"] = ((x.get("qb_note") or "") + " · " if x.get("qb_note") else "") + (
-                "ESPN 은 Out 으로 남아 있으나 발표가 구단 최종 부상 보고보다 앞선 옛 값 — 구단 지정을 따름: " + ", ".join(_old))
+                "구단 최종 부상 보고 지정을 따름(ESPN 은 그보다 앞서 올린 Out 그대로): " + ", ".join(_old))
         if not moved:
             continue
         for col, y in moved:
