@@ -1559,14 +1559,15 @@ def team_state_html(week, g, pk, so, so_src, inj, hexg=None, poly=({}, ""), fin=
             v = f'{sv["a"] if t == A else sv["h"]:.1f}%'
             if not sv["low"] or t != sv["low"]:
                 return v
-            tail = f'낮은 쪽 · 차 {sv["gap"]:.1f}%p' + (" · 지켜보는 중(3.0%p 이상)" if sv["big"] else " · 지켜보는 중" if sv["watch"] else " · 2.0%p 미만 — 해당 없음")
+            tail = f'낮은 쪽 · 차 {sv["gap"]:.1f}%p' + (" · 3.0%p 이상" if sv["big"] else " · 2.0%p 이상" if sv["watch"] else " · 2.0%p 미만 — 해당 없음")
             if sv["watch"] and fin:
                 m_ = (fin[0] - fin[1]) * (1 if t == A else -1)
                 tail += " → 이김" if m_ > 0 else " → 짐" if m_ < 0 else " → 무승부"
             return (v, tail)
         rows.append(("공격 색 허용률(낮을수록 좋음)", _sv(A), _sv(H), sv["low"] if sv["watch"] else "", "better",
                      "색 = 쿼터백이 공을 던지기 전에 수비에게 잡히는 것 · 허용률 = 색 ÷ 드롭백(그 경기 전 시즌 누적 · 4경기+) · "
-                     "두 팀 차 2.0%p 이상이면 색을 덜 당하는 쪽(초록)을 지켜보는 중(11/25 Paul) · 값만(예측·★·판단 근거 아님)"))
+                     "두 팀 차 2.0%p 이상이면 색을 덜 당하는 쪽을 초록으로 표시 · 지켜보기는 12/26 종료(Paul — 등록 뒤 30경기 18승 12패 · 시장 기대 61% · 시장이 이미 반영) · "
+                     "값만(예측·★·판단 근거 아님)"))
     mla, mlh = g.get("ml_away"), g.get("ml_home")
     if mla and mlh:   # ⑥ 가격 — DK ML 과 그 가격의 손익분기(비그 포함) · Polymarket 사는 가격
         be = lambda o: f"{o} · 손익분기 {N._implied(o) * 100:.1f}%" if N._implied(o) else str(o)
@@ -2134,8 +2135,8 @@ def main():
         try:
             rv = AW.record_values()
             _sh = lambda x: (f'{x["w"]}승 {x["l"]}패(승률 {100 * x["w"] / (x["w"] + x["l"]):.0f}% · 시장 기대 {x["exp"]:.0f}%)' if x["w"] + x["l"] else "0경기")
-            aw_line = ('<div class="muted" style="margin:8px 0 0">공격 색 허용률 차 지켜보기(두 팀 차 2.0%p 이상 → 색을 덜 당하는 쪽 · 11/25 Paul) — '
-                       f'등록 뒤({rv["reg_week"]}주차~) {_sh(rv["post"])} · {rv["post"]["w"] + rv["post"]["l"]}/{rv["target"]}경기 · '
+            aw_line = ('<div class="muted" style="margin:8px 0 0">공격 색 허용률 차(두 팀 차 2.0%p 이상 → 색을 덜 당하는 쪽) — '
+                       f'지켜보기 종료(12/26 Paul — 등록 뒤({rv["reg_week"]}주차~) 30경기 18승 12패 · 시장 기대 61% · 스프레드 13-16-1 · 시장이 이미 반영) · '
                        f'올해 {_sh(rv["season"])} · {esc(rv["base"])} · 값만(예측·★·판단 근거 아님)</div>')
         except Exception as e_:
             print("색 허용률 요약 생략:", e_, file=sys.stderr)
