@@ -1,6 +1,6 @@
 ﻿game_id,away,home,model_margin_home,p_home_win,model_total,mkt_spread_home,mkt_total,edge_spread,spread_side,spread_grade,p_cover,edge_total,total_side,total_grade,p_total,qb_adj_away,qb_adj_home,thin,thin_teams
-2026_16_CIN_IND,CIN,IND,2.9,58.9,52.8,9.5,54.5,12.4,IND +9.5,관찰(큰 괴리 — 페이퍼),83.0,-1.7,Under 54.5,시장 동조,56.6,0.0,0.0,,
-2026_16_WAS_MIN,WAS,MIN,3.6,61.0,43.7,-7.0,42.5,-3.4,WAS +7,참고,60.2,1.2,Over 42.5,시장 동조,54.6,0.0,0.0,,
+2026_16_CIN_IND,CIN,IND,2.9,58.9,52.8,9.5,53.5,12.4,IND +9.5,관찰(큰 괴리 — 페이퍼),83.0,-0.7,Under 53.5,시장 동조,52.8,0.0,0.0,,
+2026_16_WAS_MIN,WAS,MIN,3.6,61.0,43.7,-7.0,41.5,-3.4,WAS +7,참고,60.2,2.2,Over 41.5,시장 동조,58.4,0.0,0.0,,
 2026_16_HOU_PHI,HOU,PHI,-7.7,27.6,38.6,6.5,35.5,-1.2,HOU -6.5,시장 동조,53.8,3.1,Over 35.5,참고,61.5,0.0,-4.5,,
 2026_16_GB_CHI,GB,CHI,0.9,52.8,55.4,-3.5,47.5,-2.6,GB +3.5,참고,57.9,7.9,Over 47.5,관찰(큰 괴리 — 페이퍼),77.5,0.0,0.0,,
 2026_16_BUF_DEN,BUF,DEN,0.1,50.2,53.0,3.0,53.5,3.1,DEN +3,참고,59.3,-0.5,Under 53.5,시장 동조,52.0,0.0,0.0,,

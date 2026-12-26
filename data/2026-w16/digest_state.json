@@ -1,8 +1,8 @@
 {
 "CIN@IND": {
 "spread_home": "9.5",
-"total": "54.5",
-"ml": "-465/+360",
+"total": "53.5",
+"ml": "-483/+372",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -89,8 +89,8 @@
 },
 "WAS@MIN": {
 "spread_home": "-7.0",
-"total": "42.5",
-"ml": "+279/-347",
+"total": "41.5",
+"ml": "+266/-330",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -266,6 +266,7 @@
 "Bryan Hudson"
 ],
 "DET": [
+"Blake Miller",
 "Penei Sewell"
 ]
 }
@@ -330,7 +331,7 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "45.5",
-"ml": "+225/-274",
+"ml": "+225/-275",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -357,7 +358,7 @@
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-151/+127",
+"ml": "-152/+128",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
@@ -374,9 +375,10 @@
 "Keeanu Benton",
 "Mason McCormick",
 "Mason Rudolph",
+"Pat Freiermuth",
 "Sean Murphy-Bunting"
 ]
 }
 },
-"_stamp": "12-26 09:12"
+"_stamp": "12-26 10:35"
 }
