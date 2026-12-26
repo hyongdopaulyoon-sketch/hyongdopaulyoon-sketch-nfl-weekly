@@ -1227,9 +1227,11 @@ def ph_injuries(week, force=False):
         # IR·PUP 등 로스터 상태 결장(그 주 부상 보고서엔 안 나옴 — 10/11 LAC Slater): 올해 스냅이 있는 선수만, 보고서 Out 과 중복 제외
         import adv_players as AP
         _outn = {x.split("(")[0].strip().lower() for x in out}
+        _res_star = 0   # 2026-12-26: 명단 상태 결장(IR·EXE·PUP·NFI·SUS …) ★주전 수 — 종전엔 「· IR)」 꼬리만 세어 EXE 등이 빠졌다(16주차 BAL Bateman EXE → 목록 ★ 4명인데 3명)
         for _n, (_pos, _st) in AP.reserve_players(t).items():
             _v = snap.get((t, _norm_name(_n)))
             if _v and _n.lower() not in _outn:
+                _res_star += _v >= STARTER_SNAP
                 out.append(f'{_n}({_pos} · {"★" if _v >= STARTER_SNAP else ""}스냅 {_v * 100:.0f}% · {"IR" if _st == "RES" else _st})')
         dbt = [nm(r) for r in by[t] if r["report_status"] == "Doubtful"]
         q = [nm(r) for r in by[t] if r["report_status"] == "Questionable"]
@@ -1298,7 +1300,7 @@ def ph_injuries(week, force=False):
         lim = [nm(r) for r in prac[t] if r["practice_status"].startswith("Limited")]
         starters = n_star([r for r in by[t] if r["report_status"] in ("Out", "Doubtful")]) if (by[t] or _fz) else n_star(
             [r for r in prac[t] if r["practice_status"].startswith("Did Not")])
-        starters += sum(1 for x in out if x.endswith("· IR)") and "★" in x)   # IR 간 ★주전도 결장 수에(10/11)
+        starters += _res_star   # IR 등 명단 상태로 빠진 ★주전도 결장 수에(10/11 · 12/26 IR 밖 상태 포함)
         qb_prac = next((f'{r["full_name"]} {"DNP" if r["practice_status"].startswith("Did Not") else "Limited"}' for r in prac[t]
                         if r["position"] == "QB" and r["practice_status"].startswith(("Did Not", "Limited"))), "")
         if pending and qb_prac:

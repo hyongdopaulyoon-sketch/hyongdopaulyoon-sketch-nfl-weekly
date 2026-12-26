@@ -47,9 +47,10 @@ def digest_values(sec):
     if out["winner"]:
         line = m.group(0) if m else ""
         out["angles"] = sorted({k for k, t in re.findall(r"\b(A\d+) ([A-Z]{2,3}) ML", line) if k in ML_ANGLES and t == out["winner"]})
-    m = re.search(r"(?m)^\| 주전 결장[^|]*\|[^|]*?(\d+)명[^|]*\|[^|]*?(\d+)명", sec)
+    m = re.search(r"(?m)^\| 주전 결장[^|]*\|([^|]*?)(\d+)명[^|]*\|([^|]*?)(\d+)명", sec)
     if m:
-        out["miss"] = (int(m.group(1)), int(m.group(2)))
+        out["miss"] = (int(m.group(2)), int(m.group(4)))
+        out["miss_final"] = ("Out/Doubtful" in m.group(1), "Out/Doubtful" in m.group(3))   # 최종 지정 단계인가(아니면 연습 불참·보고 전 = 확정 아님)
     qb = re.findall(r"(?m)^- 부상·QB ([A-Z]{2,3}): 예상 QB ([^(·\n]+)", sec)
     if len(qb) == 2:
         out["qb"] = (qb[0][1].strip(), qb[1][1].strip())
@@ -122,9 +123,15 @@ def verdict(wd, game, cur):
         sec = digest_section(os.path.join(wd, pub["snap"]), game)
         then = digest_values(sec) if sec else None
     if then:
-        if cur["miss"] is not None and then["miss"] is not None and cur["miss"] != then["miss"]:
-            a, h = game.split("@")
-            why.append(f'주전 결장 수 {a} {then["miss"][0]} / {h} {then["miss"][1]} → {a} {cur["miss"][0]} / {h} {cur["miss"][1]}')
+        if cur["miss"] is not None and then["miss"] is not None:
+            # 2026-12-26 수집 세션 값 보고(NYG@DET · JAX@DAL): 단계가 다른 값을 맞대던 것 — 지금 최종 지정(Out/Doubtful)이 나온 팀만 비교한다.
+            # 연습 불참·보고 전 단계의 수는 확정이 아니라 재발행 사유가 아니다(최종 지정이 나오는 판에서 판정). 직전 발행이 지정 전이었으면 사유에 그렇게 적는다.
+            cf = cur.get("miss_final") or (True, True); tf = then.get("miss_final") or (True, True)
+            ch = [i for i in (0, 1) if cf[i] and cur["miss"][i] != then["miss"][i]]
+            if ch:
+                a, h = game.split("@")
+                tail = " (최종 지정 발표 — 직전 발행은 지정 전 값)" if any(not tf[i] for i in ch) else ""
+                why.append(f'주전 결장 수 {a} {then["miss"][0]} / {h} {then["miss"][1]} → {a} {cur["miss"][0]} / {h} {cur["miss"][1]}{tail}')
         if cur["qb"] and then["qb"] and cur["qb"] != then["qb"]:
             for t, o, n in zip(game.split("@"), then["qb"], cur["qb"]):
                 if o != n:

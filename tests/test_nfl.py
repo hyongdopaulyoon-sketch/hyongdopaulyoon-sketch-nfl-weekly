@@ -627,3 +627,13 @@ def test_snap_map_nickname_fallback():
     assert m.get(("NYG", "ja smith")) is None                                                      # 후보 둘 → 값 없음
     assert m.get(("DAL", "juju brents")) is None and (m.get(("MIA", "brents")) or 0) == 0          # 다른 팀 · 성만
     assert m.get(("CHI", "jaylon johnson")) == 1.0 and m.get(("X", "y z"), 0) == 0
+
+
+def test_repub_check_miss_stage():
+    # 2026-12-26: 주전 결장 수는 지금 최종 지정(Out/Doubtful)이 나온 팀만 비교 — 연습 불참·보고 전 단계 수는 사유가 아니다
+    import repub_check as RC
+    row = lambda a, b: f"## NYG@DET  x\n| 주전 결장(스냅 60%+) | ★주전 {a} | ★주전 {b} | 0 |\n"
+    v = RC.digest_values(row("연습 불참 4명", "Out/Doubtful 1명"))
+    assert v["miss"] == (4, 1) and v["miss_final"] == (False, True)
+    v = RC.digest_values(row("IR·명단 결장(이번 주 보고 전) 1명", "Out/Doubtful 0명"))
+    assert v["miss"] == (1, 0) and v["miss_final"] == (False, True)
