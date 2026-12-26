@@ -2,7 +2,7 @@
 "CIN@IND": {
 "spread_home": "9.5",
 "total": "53.5",
-"ml": "-483/+372",
+"ml": "-471/+364",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -47,7 +47,7 @@
 "CLE@BAL": {
 "spread_home": "-3.0",
 "total": "41.5",
-"ml": "+133/-157",
+"ml": "+132/-157",
 "qb": {
 "CLE": "Shedeur Sanders",
 "BAL": "Jacoby Brissett"
@@ -60,6 +60,7 @@
 ],
 "BAL": [
 "Devontez Walker",
+"Jaylinn Hawkins",
 "Mike Green",
 "Nate Wiggins",
 "Rashod Bateman",
@@ -92,7 +93,7 @@
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "41.5",
-"ml": "+263/-326",
+"ml": "+264/-326",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -210,7 +211,7 @@
 "SF@KC": {
 "spread_home": "2.5",
 "total": "46.5",
-"ml": "-154/+130",
+"ml": "-155/+131",
 "qb": {
 "SF": "Brock Purdy",
 "KC": "Patrick Mahomes"
@@ -273,7 +274,7 @@
 "LAC@MIA": {
 "spread_home": "4.5",
 "total": "42.5",
-"ml": "-208/+173",
+"ml": "-205/+172",
 "qb": {
 "LAC": "Justin Herbert",
 "MIA": "Malik Willis"
@@ -375,5 +376,5 @@
 ]
 }
 },
-"_stamp": "12-26 12:15"
+"_stamp": "12-26 12:34"
 }
