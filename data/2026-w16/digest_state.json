@@ -1,8 +1,8 @@
 {
 "CIN@IND": {
-"spread_home": "8.5",
-"total": "53.5",
-"ml": "-432/+338",
+"spread_home": "9.5",
+"total": "54.5",
+"ml": "-465/+360",
 "qb": {
 "CIN": "Joe Burrow",
 "IND": "Anthony Richardson"
@@ -22,9 +22,9 @@
 }
 },
 "NE@NYJ": {
-"spread_home": "-3.0",
-"total": "41.5",
-"ml": "+128/-152",
+"spread_home": "-2.5",
+"total": "40.5",
+"ml": "+117/-138",
 "qb": {
 "NE": "Tommy DeVito",
 "NYJ": "Geno Smith"
@@ -33,15 +33,19 @@
 "NE": [
 "Caleb Lomu",
 "Drake Maye",
-"Reggie Gilliam"
+"Reggie Gilliam",
+"TreVeyon Henderson"
 ],
-"NYJ": []
+"NYJ": [
+"Anez Cooper",
+"Tyler Baron"
+]
 }
 },
 "CLE@BAL": {
 "spread_home": "-3.0",
 "total": "41.5",
-"ml": "+136/-162",
+"ml": "+133/-157",
 "qb": {
 "CLE": "Shedeur Sanders",
 "BAL": "Jacoby Brissett"
@@ -63,7 +67,7 @@
 "JAX@DAL": {
 "spread_home": "3.5",
 "total": "55.5",
-"ml": "-206/+172",
+"ml": "-212/+176",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -72,18 +76,21 @@
 "JAX": [
 "Cole Van Lanen",
 "LeQuint Allen Jr.",
-"Matt Dickerson"
+"Matt Dickerson",
+"Zach Durfee"
 ],
 "DAL": [
+"Camden Brown",
 "LT Overton",
-"TJ Bass"
+"TJ Bass",
+"Tyler Goodson"
 ]
 }
 },
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "42.5",
-"ml": "+267/-331",
+"ml": "+279/-347",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -106,7 +113,7 @@
 "BUF@DEN": {
 "spread_home": "3.0",
 "total": "53.5",
-"ml": "-167/+141",
+"ml": "-171/+144",
 "qb": {
 "BUF": "Josh Allen",
 "DEN": "Bo Nix"
@@ -128,7 +135,7 @@
 "TB@ATL": {
 "spread_home": "3.0",
 "total": "41.5",
-"ml": "-171/+144",
+"ml": "-173/+146",
 "qb": {
 "TB": "Baker Mayfield",
 "ATL": "Daniel Jones"
@@ -152,7 +159,7 @@
 "GB@CHI": {
 "spread_home": "-3.5",
 "total": "47.5",
-"ml": "+154/-183",
+"ml": "+153/-183",
 "qb": {
 "GB": "Jordan Love",
 "CHI": "Caleb Williams"
@@ -181,7 +188,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
-"ml": "+133/-157",
+"ml": "+132/-157",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -189,7 +196,9 @@
 "out": {
 "TEN": [
 "Carnell Tate",
+"James Williams",
 "John Franklin-Myers",
+"Tommy Townsend",
 "Truman Jones"
 ],
 "LV": [
@@ -201,7 +210,7 @@
 "SF@KC": {
 "spread_home": "2.5",
 "total": "46.5",
-"ml": "-155/+131",
+"ml": "-157/+132",
 "qb": {
 "SF": "Brock Purdy",
 "KC": "Patrick Mahomes"
@@ -212,6 +221,7 @@
 "Deebo Samuel Sr.",
 "Deommodore Lenoir",
 "Dominick Puni",
+"Isaac Guerendo",
 "Malik Mustapha",
 "Mike Evans"
 ],
@@ -224,7 +234,7 @@
 "LA@SEA": {
 "spread_home": "-3.5",
 "total": "38.5",
-"ml": "+170/-203",
+"ml": "+168/-201",
 "qb": {
 "LA": "Matthew Stafford",
 "SEA": "Sam Darnold"
@@ -236,6 +246,7 @@
 "Warren McClendon Jr."
 ],
 "SEA": [
+"Irvin Charles",
 "Josh Jobe",
 "Julian Neal",
 "Zach Charbonnet"
@@ -245,7 +256,7 @@
 "NYG@DET": {
 "spread_home": "-6.0",
 "total": "50.5",
-"ml": "+225/-274",
+"ml": "+223/-272",
 "qb": {
 "NYG": "J.J. McCarthy",
 "DET": "Jared Goff"
@@ -262,7 +273,7 @@
 "LAC@MIA": {
 "spread_home": "4.5",
 "total": "42.5",
-"ml": "-213/+178",
+"ml": "-214/+178",
 "qb": {
 "LAC": "Justin Herbert",
 "MIA": "Malik Willis"
@@ -271,7 +282,8 @@
 "LAC": [
 "Daiyan Henley",
 "Denzel Perryman",
-"Tre' Harris"
+"Isaiah World",
+"Tre Harris"
 ],
 "MIA": [
 "Chris Johnson",
@@ -279,6 +291,7 @@
 "Jalen Reagor",
 "Jonah Savaiinaea",
 "Rodney McGraw",
+"Trey Moore",
 "Zayne Anderson"
 ]
 }
@@ -316,14 +329,15 @@
 },
 "ARI@NO": {
 "spread_home": "-6.5",
-"total": "44.5",
-"ml": "+223/-271",
+"total": "45.5",
+"ml": "+225/-274",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
 },
 "out": {
 "ARI": [
+"Andrew Wingard",
 "Hjalte Froholdt",
 "Jayden Williams",
 "Karson Sharar",
@@ -333,15 +347,17 @@
 ],
 "NO": [
 "Anfernee Jennings",
+"Barion Brown",
 "CJ Donaldson",
-"Martin Emerson Jr."
+"Martin Emerson",
+"Tyler Shough"
 ]
 }
 },
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-151/+128",
+"ml": "-151/+127",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
@@ -349,14 +365,18 @@
 "out": {
 "CAR": [
 "Feleipe Franks",
+"Ikem Ekwonu",
+"Jaycee Horn",
 "Patrick Jones II"
 ],
 "PIT": [
+"Donte Kent",
 "Keeanu Benton",
+"Mason McCormick",
 "Mason Rudolph",
 "Sean Murphy-Bunting"
 ]
 }
 },
-"_stamp": "12-25 16:19"
+"_stamp": "12-26 09:12"
 }
