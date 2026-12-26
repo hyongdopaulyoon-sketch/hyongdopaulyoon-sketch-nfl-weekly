@@ -569,3 +569,50 @@ def test_espn_name_map_matches_nickname_but_not_other_player():
     # 두 명이 한 ESPN 이름에 겹치면 맞추지 않는다
     assert N._espn_name_map(["Jalen Carter(DT)", "Jordan Carter(DE)"], {"jc carter": "DL", "j carter": ""}) == {}
 
+def test_repub_check_needs_only_on_five_changes(tmp_path):
+    # 2026-12-26: 재발행은 이길 팀·별·판단 근거 각도·스프레드 픽·주전 결장 수/QB 가 직전 발행과 다를 때만(배당만 움직인 것은 불필요)
+    import repub_check as RC
+    def sec(pct, stars, sp, miss, qb="Sam Darnold", ang=""):
+        return (f"## LA@SEA  Fri\n\n- 🔮 **예측**: 이길 팀 **SEA {pct}% {stars}**(2018~25)\n- 🆕 직전 판(12-25 15:53) 대비 변동: 없음\n"
+                f"- 부상·QB LA: 예상 QB Matthew Stafford(시즌 주전 M.Stafford) · Out 1\n- 부상·QB SEA: 예상 QB {qb}(시즌 주전 S.Darnold) · Out 1\n"
+                f"| 주전 결장(스냅 60%+) | ★주전 Out/Doubtful {miss[0]}명 | ★주전 Out/Doubtful {miss[1]}명 | 0 |\n"
+                f"- 🔎 관찰 각도(페이퍼): A6 LA +3.5 — 이동{ang}\n- 📏 스프레드 픽: {sp}\n")
+    wd = str(tmp_path)
+    open(os.path.join(wd, "DIGEST-1225-1619.md"), "w", encoding="utf-8").write("# 머리\n\n" + sec(64, "★★", "**LA +3.5** — 이동", (1, 1)))
+    open(os.path.join(wd, "발행-1225-1626-LASEA.md"), "w", encoding="utf-8").write(
+        "🏈 LA@SEA · 킥오프 금 17:15 PT · 판 16:19\n- 예측: 승자 SEA 64% ★★ · 근거 시장 그대로\n- 판단: 패스\n- 스프레드 픽: LA +3.5 — 이동\n")
+    same = sec(65, "★★", "**LA +3.5** — 이동", (1, 1))          # 배당만 1%p
+    assert "불필요" in RC.line(wd, "LA@SEA", same)
+    assert "**필요** — 별" in RC.line(wd, "LA@SEA", sec(70, "★★★", "**LA +3.5** — 이동", (1, 1)))
+    assert "스프레드 픽 LA +3.5 → 없음" in RC.line(wd, "LA@SEA", sec(64, "★★", "없음(걸린 조건 없음)", (1, 1)))
+    assert "주전 결장 수 LA 1 / SEA 1 → LA 2 / SEA 1" in RC.line(wd, "LA@SEA", sec(64, "★★", "**LA +3.5** — 이동", (2, 1)))
+    assert "SEA 예상 QB Sam Darnold → Drew Lock" in RC.line(wd, "LA@SEA", sec(64, "★★", "**LA +3.5** — 이동", (1, 1), qb="Drew Lock"))
+    assert "새로 생김(A8)" in RC.line(wd, "LA@SEA", sec(64, "★★", "**LA +3.5** — 이동", (1, 1), ang=" / A8 SEA ML(-203) — 접전"))
+    assert "불필요" in RC.line(wd, "LA@SEA", sec(64, "★★", "**LA +3.5** — 이동", (1, 1), ang=" / A8 LA ML(+168) — 접전"))   # 반대쪽 각도는 근거 아님
+    assert "첫 발행" in RC.line(wd, "GB@CHI", sec(64, "★★", "없음", (0, 0)).replace("LA@SEA", "GB@CHI"))
+    L = same.split("\n")
+    out = RC.annotate(L, wd)
+    assert out[out.index(next(x for x in out if x.startswith("- 🆕"))) + 1].startswith("- 🔁 재발행 판정")
+    assert RC.annotate(L, wd, {"LA@SEA"}) == L                    # 시작한 경기는 줄 없음
+
+def _gen_pub_funcs():
+    import ast
+    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "gen_pub.py"), encoding="utf-8").read()
+    body = [n for n in ast.parse(src).body if isinstance(n, (ast.FunctionDef, ast.Import))]
+    ns = {}
+    exec(compile(ast.Module(body=body, type_ignores=[]), "gen_pub", "exec"), ns)
+    return ns
+
+
+def test_gen_pub_roster_short_splits_doubtful_and_keeps_no_snap_out():
+    # 2026-12-26: Doubtful 은 「주전급 결장」 수에 안 섞고 따로 · 스냅 표시 없는 Out 도 적는다(CAR Waller · TB Winfield)
+    G = _gen_pub_funcs()
+    car = ("예상 QB Bryce Young(시즌 주전 B.Young) · Out 2 / Doubtful 1 / Questionable 1 — Out: Feleipe Franks(TE · 스냅 1% · IR) · Patrick Jones II(LB · 스냅 47%)"
+           " — Doubtful: Darren Waller(TE · ★스냅 60%) — Questionable: Jalen Coker(WR · ★스냅 86%) · ★주전급(스냅 60%+) Out/Doubtful 1명")
+    s = G["roster_short"]("CAR", car)
+    assert "주전급 결장 0명." in s and "Doubtful Darren Waller(TE · 주전급)." in s and "그 밖 Out(스냅 40%+): Jones(LB)." in s
+    assert "Questionable Jalen Coker(WR · 주전급)." in s
+    tb = ("예상 QB Baker Mayfield(시즌 주전 B.Mayfield) · Out 3 / Doubtful 0 / Questionable 0 — Out: Vita Vea(DL · ★스냅 71% · IR) · Antoine Winfield Jr.(S)"
+          " · Bucky Irving(RB · ★스냅 77%) · ★주전급(스냅 60%+) Out/Doubtful 2명")
+    s = G["roster_short"]("TB", tb)
+    assert "주전급 결장 2명 — Vea(DL) · Irving(RB)." in s and "그 밖 Out(최근 3경기 출전 없음): Winfield(S)." in s

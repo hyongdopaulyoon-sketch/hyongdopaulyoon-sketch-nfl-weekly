@@ -797,7 +797,7 @@ def watch_obs():
                 if len(ks) >= 2:
                     won = x["result"] == "L"; w += won; l += (not won); ex.append(f'{x["week"]}주 {x["game"]} {opp}({"·".join(ks)}) {"승" if won else "패"}')
     print(f"■ 관찰(값만): 동전 경기(시장 <52%)에서 각도 2개+ 가 반대 팀 — {w + l}/20경기 반대 팀 {w}-{l}" + (" · 📣 20경기 도달 — Paul 에게 보고" if w + l >= 20 else "") + (f" · {' / '.join(ex[-4:])}" if ex else ""))
-    print(f"■ 관찰(값만): 시장 ★★★★(75%+) {s4w}-{s4l}" + (f" {100 * s4w / (s4w + s4l):.0f}%" if s4w + s4l else "") + f" · {s4w + s4l}/30경기(기대 82%)" + (" · 📣 30경기 도달 — Paul 에게 보고" if s4w + s4l >= 30 else ""))
+    print(f"■ 관찰(값만): 시장 ★★★★(75%+) {s4w}-{s4l}" + (f" {100 * s4w / (s4w + s4l):.0f}%" if s4w + s4l else "") + f" · {s4w + s4l}/30경기(기대 82%)" + (" · 30경기 보고 끝(12/25 Paul — 43경기 32-11 74% · 표본 작아 판단 없음 · 값만 계속)" if s4w + s4l >= 30 else ""))
 
 
 def main():

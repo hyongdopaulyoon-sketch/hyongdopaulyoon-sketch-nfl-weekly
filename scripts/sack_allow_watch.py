@@ -8,6 +8,7 @@
   · 첫 숫자 = 낮은 쪽 승-패와 시장 기대 승률(무비그 ML) · 스프레드 승-패는 참고
 값만 — 예측·★·판단·스프레드 픽·각도를 바꾸지 않는다. 다이제스트 「🧱 색 맥락」 줄 꼬리(해당 경기만)와 이 스크립트 출력으로만 본다.
 재보고: 등록(12주차) 뒤 해당 30경기 또는 정규시즌 끝 중 먼저 — 그때 Paul 이 정한다.
+판정(2026-12-26 Paul 「진행해」 — 수정 세션 권고 「종료」): 등록 뒤 30경기 낮은 쪽 18승 12패(60% · 시장 기대 61% · −0.8%p) · 스프레드 13-16-1 → 지켜보기 종료(시장이 이미 반영 · A10 폐기 유지). 값은 「🧱 색 맥락」 줄에 그대로 남고 재보고는 없다.
 
     python scripts/sack_allow_watch.py            # 올해 + 2018~작년 기준선 다시 계산
 """
@@ -149,7 +150,7 @@ def report():
     print("  2.0%p 이상 낮은 쪽:", fmt(summ(cur)))
     print("  3.0%p 이상 낮은 쪽:", fmt(summ(cur, CUT2)))
     post = summ(cur, CUT, lambda r: r["week"] >= REG_WK)
-    print(f"  등록 뒤({REG_WK}주차~) 2.0%p 이상:", fmt(post), f"· 재보고 = {TARGET}경기 또는 정규시즌 끝(지금 {post['w'] + post['l']}경기)")
+    print(f"  등록 뒤({REG_WK}주차~) 2.0%p 이상:", fmt(post), f"· 지켜보기 종료(12/26 Paul — 30경기 18-12 · 시장 기대와 같음 · 값만 · 지금 {post['w'] + post['l']}경기)")
     for r in cur:
         if r["gap"] >= CUT and r["week"] >= REG_WK - 1:
             low, oth = (r["h"], r["a"]) if r["low_home"] else (r["a"], r["h"])

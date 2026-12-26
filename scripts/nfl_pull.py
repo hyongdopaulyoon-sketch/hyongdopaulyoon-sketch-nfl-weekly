@@ -2243,6 +2243,11 @@ def ph_digest(week, force=False):
         if g["roof"] in ("outdoors", "open", "") and re.search(r"rain|snow|storm|shower", g["weather"], re.I): risks.append(f'실외 강수 예보({g["weather"]}) — 총점 쪽 참고')
         L.append("- 리스크: " + (" · ".join(risks) if risks else "자동 항목 없음") + " · 〔직접 서술 — 값만, 단정 금지〕")
         L.append("")
+    try:   # 2026-12-26 Paul 「진행해」: 경기 절 🔁 재발행 판정 줄(직전 발행 대비 이길 팀·별·판단 근거 각도·스프레드 픽·주전 결장 수/QB — 값만 · 시작한 경기는 없음)
+        import repub_check as _RC
+        L = _RC.annotate(L, wd, {f'{g["away"]}@{g["home"]}' for g in games if _started(g)})
+    except Exception as e:
+        log(f"  재발행 판정 줄 실패: {type(e).__name__}")
     out = os.path.join(wd, "DIGEST.md")
     txt = "\n".join(L)
     open(out + ".tmp", "w", encoding="utf-8").write(txt); os.replace(out + ".tmp", out)
