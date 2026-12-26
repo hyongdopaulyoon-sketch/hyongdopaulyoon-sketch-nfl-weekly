@@ -177,7 +177,7 @@ def test_sack_allow_watch(monkeypatch):
     assert AW.summ(R, AW.CUT2)["w"] == 0 and AW.summ(R, AW.CUT, lambda r: r["week"] >= 12)["w"] == 1 and AW.fmt(AW.summ([])) == "0경기"
     monkeypatch.setattr(AW, "season_now", lambda before_week=None: (s, s, s))
     t = AW.digest_tail("GB", "LA", 12, off)
-    assert t.startswith(" · 지켜보는 중(2026-11-25 Paul · 값만 · 방향 근거 아님): 공격 색 허용률 차 2.0%p 이상 — GB 6.2% / LA 3.8% · 차 2.5%p · 낮은 쪽 LA · 올해 낮은 쪽 2승 0패") and "2018~2025 낮은 쪽 499승 292패" in t
+    assert t.startswith(" · 지켜보기 종료(2026-12-26 Paul — 등록 뒤 30경기 18승 12패 · 시장 기대와 같음 · 값만 · 방향 근거 아님): 공격 색 허용률 차 2.0%p 이상 — GB 6.2% / LA 3.8% · 차 2.5%p · 낮은 쪽 LA · 올해 낮은 쪽 2승 0패") and "2018~2025 낮은 쪽 499승 292패" in t
     assert AW.digest_tail("DET", "GB", 12, off) == "" and AW.digest_tail("NEW", "GB", 12, off) == ""
     assert AW.game_values("GB", "LA", 12, off) == {"a": 6.2, "h": 3.8, "gap": 2.5, "low": "LA", "watch": True, "big": False}   # 보드용 값(2026-11-26)
     assert AW.game_values("DET", "GB", 12, off)["watch"] is False and AW.game_values("NEW", "GB", 12, off) is None

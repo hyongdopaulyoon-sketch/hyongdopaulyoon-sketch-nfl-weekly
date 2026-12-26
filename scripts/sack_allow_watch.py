@@ -103,7 +103,7 @@ def digest_tail(a, h, wk, off):
         cur = "올해 낮은 쪽 " + fmt(season_now(before_week=wk)[0])
     except Exception as e:
         cur = f"올해 값 계산 실패({type(e).__name__})"
-    return (f" · 지켜보는 중(2026-11-25 Paul · 값만 · 방향 근거 아님): 공격 색 허용률 차 2.0%p 이상 — {a} {100 * oa:.1f}% / {h} {100 * oh:.1f}% · 차 {100 * abs(oa - oh):.1f}%p"
+    return (f" · 지켜보기 종료(2026-12-26 Paul — 등록 뒤 30경기 18승 12패 · 시장 기대와 같음 · 값만 · 방향 근거 아님): 공격 색 허용률 차 2.0%p 이상 — {a} {100 * oa:.1f}% / {h} {100 * oh:.1f}% · 차 {100 * abs(oa - oh):.1f}%p"
             + (" (3.0%p 이상)" if abs(oa - oh) >= CUT2 else "") + f" · 낮은 쪽 {low} · {cur}" + (f" · {BASE}" if BASE else ""))
 
 
