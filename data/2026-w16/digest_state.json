@@ -47,7 +47,7 @@
 "CLE@BAL": {
 "spread_home": "-3.0",
 "total": "41.5",
-"ml": "+132/-157",
+"ml": "+135/-160",
 "qb": {
 "CLE": "Shedeur Sanders",
 "BAL": "Jacoby Brissett"
@@ -93,7 +93,7 @@
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "41.5",
-"ml": "+264/-326",
+"ml": "+261/-322",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -132,30 +132,6 @@
 "DEN": [
 "Alex Singleton",
 "Jonathon Cooper"
-]
-}
-},
-"TB@ATL": {
-"spread_home": "3.0",
-"total": "41.5",
-"ml": "-172/+145",
-"qb": {
-"TB": "Baker Mayfield",
-"ATL": "Daniel Jones"
-},
-"out": {
-"TB": [
-"Antoine Winfield Jr.",
-"Bucky Irving",
-"Kameron Johnson",
-"Tristan Wirfs",
-"Vita Vea"
-],
-"ATL": [
-"Bijan Robinson",
-"Billy Bowman Jr.",
-"Drake London",
-"Michael Penix Jr."
 ]
 }
 },
@@ -253,17 +229,45 @@
 ]
 }
 },
+"TB@ATL": {
+"spread_home": "3.5",
+"total": "41.5",
+"ml": "-172/+144",
+"qb": {
+"TB": "Baker Mayfield",
+"ATL": "Daniel Jones"
+},
+"out": {
+"TB": [
+"Antoine Winfield Jr.",
+"Bucky Irving",
+"Kameron Johnson",
+"Tristan Wirfs",
+"Vita Vea"
+],
+"ATL": [
+"Bijan Robinson",
+"Billy Bowman Jr.",
+"Drake London",
+"Michael Penix Jr."
+]
+}
+},
 "NYG@DET": {
 "spread_home": "-6.0",
 "total": "50.5",
-"ml": "+223/-272",
+"ml": "+224/-273",
 "qb": {
 "NYG": "J.J. McCarthy",
 "DET": "Jared Goff"
 },
 "out": {
 "NYG": [
-"Bryan Hudson"
+"Bryan Hudson",
+"Darnell Mooney",
+"Deonte Banks",
+"Jon Runyan",
+"Paulson Adebo"
 ],
 "DET": [
 "Blake Miller",
@@ -274,7 +278,7 @@
 "LAC@MIA": {
 "spread_home": "4.5",
 "total": "42.5",
-"ml": "-205/+172",
+"ml": "-209/+175",
 "qb": {
 "LAC": "Justin Herbert",
 "MIA": "Malik Willis"
@@ -330,7 +334,7 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "45.5",
-"ml": "+234/-286",
+"ml": "+232/-284",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -356,7 +360,7 @@
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-153/+129",
+"ml": "-152/+128",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
@@ -376,5 +380,5 @@
 ]
 }
 },
-"_stamp": "12-26 12:34"
+"_stamp": "12-26 14:06"
 }
