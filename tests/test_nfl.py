@@ -595,6 +595,26 @@ def test_repub_check_needs_only_on_five_changes(tmp_path):
     assert out[out.index(next(x for x in out if x.startswith("- 🆕"))) + 1].startswith("- 🔁 재발행 판정")
     assert RC.annotate(L, wd, {"LA@SEA"}) == L                    # 시작한 경기는 줄 없음
 
+def test_repub_check_star_edge_under_one_point(tmp_path):
+    # 2026-12-26 Paul 「둘 다 이대로 진행해」: 별만 바뀌고 확률 변화가 1%p 미만(경계 걸침)이면 불필요 · 다른 사유가 있으면 같이 적는다 · 1%p 이상이면 필요
+    import repub_check as RC
+    def sec(pct, stars, raw, sp="없음(걸린 조건 없음)"):
+        return (f"## JAX@DAL  Sun\n\n- 🔮 **예측**: 이길 팀 **JAX {pct}% {stars}**(2018~25)\n- 🆕 직전 판 대비 변동: 없음\n"
+                f"    ↳ 무비그 확률(수수료 뺀 시장 확률): 승리 JAX {raw}% / DAL {100 - raw:.1f}%\n- 🔎 관찰 각도(페이퍼): 없음\n- 📏 스프레드 픽: {sp}\n")
+    wd = str(tmp_path)
+    open(os.path.join(wd, "DIGEST-1226-0912.md"), "w", encoding="utf-8").write("# 머리\n\n" + sec(65, "★★★", 65.2))
+    open(os.path.join(wd, "발행-1226-0920-JAXDAL.md"), "w", encoding="utf-8").write(
+        "🏈 JAX@DAL · 킥오프 일 17:20 PT · 판 09:12\n- 예측: 승자 JAX 65% ★★★ · 근거 시장 그대로\n- 판단: 패스\n- 스프레드 픽: 없음\n")
+    ln = RC.line(wd, "JAX@DAL", sec(65, "★★", 64.9))
+    assert "불필요" in ln and "경계 걸침(확률 65.2 → 64.9%" in ln and "재발행 사유 아님" in ln
+    assert "**필요** — 별 ★★★(65%) → ★★(64%)" in RC.line(wd, "JAX@DAL", sec(64, "★★", 64.1))          # 1.1%p — 필요
+    ln = RC.line(wd, "JAX@DAL", sec(65, "★★", 64.9, sp="**DAL +3.5** — 이동"))
+    assert "**필요**" in ln and "경계 걸침" in ln and "스프레드 픽 없음 → DAL +3.5" in ln                     # 다른 사유가 있으면 별 변화도 같이
+    # 소수 값을 못 읽으면 표시 정수 % 끼리(같은 정수 = 걸침)
+    nor = sec(65, "★★", 64.9).replace("    ↳ 무비그 확률(수수료 뺀 시장 확률): 승리 JAX 64.9% / DAL 35.1%\n", "")
+    assert "불필요" in RC.line(wd, "JAX@DAL", nor) and "확률 65 → 65%" in RC.line(wd, "JAX@DAL", nor)
+
+
 def _gen_pub_funcs():
     import ast
     src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "gen_pub.py"), encoding="utf-8").read()

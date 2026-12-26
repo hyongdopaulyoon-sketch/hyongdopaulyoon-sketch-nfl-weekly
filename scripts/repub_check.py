@@ -46,6 +46,12 @@ def digest_values(sec):
     m = re.search(r"🔮 \*\*예측\*\*: 이길 팀 \*\*([A-Z]{2,3}) (\d+)% (★+)\*\*", sec)
     if m:
         out.update(winner=m.group(1), pct=int(m.group(2)), stars=m.group(3))
+        # 소수 확률(💵 무비그 줄 「승리 JAX 64.9% / DAL 35.1%」) — 표시 정수 % 와 0.6 안에서 맞을 때만(시장 그대로인 예측). 별 경계 걸침 판정용(verdict).
+        r = re.search(r"승리 ([A-Z]{2,3}) (\d+(?:\.\d+)?)% / ([A-Z]{2,3}) (\d+(?:\.\d+)?)%", sec)
+        if r:
+            pr = {r.group(1): float(r.group(2)), r.group(3): float(r.group(4))}.get(out["winner"])
+            if pr is not None and abs(pr - out["pct"]) <= 0.6:
+                out["raw"] = pr
     m = re.search(r"(?m)^- 📏 스프레드 픽: (?:\*\*([A-Z]{2,3}) ([+-]?\d+(?:\.\d+)?)\*\*|(없음))", sec)
     if m:
         out["sp"] = "없음" if m.group(3) else _sp(m.group(1), m.group(2))
@@ -144,16 +150,29 @@ def verdict(wd, game, cur):
     if not pub:
         return True, ["발행 기록 없음 — 첫 발행"], None
     why = []
+    star = None      # 별 등급이 달라졌을 때의 사유 글 — 경계 걸침이면 다른 사유가 있을 때만 붙인다(아래)
     if cur["winner"] and cur["winner"] != pub["winner"]:
         why.append(f'이길 팀 {pub["winner"]} → {cur["winner"]}')
     elif cur["stars"] and cur["stars"] != pub["stars"]:
-        why.append(f'별 {pub["stars"]}({pub["pct"]}%) → {cur["stars"]}({cur["pct"]}%)')
+        star = f'별 {pub["stars"]}({pub["pct"]}%) → {cur["stars"]}({cur["pct"]}%)'
     if cur["sp"] is not None and pub["sp"] is not None and cur["sp"] != pub["sp"]:
         why.append(f'스프레드 픽 {pub["sp"]} → {cur["sp"]}')
     then = None
     if pub.get("snap"):
         sec = digest_section(os.path.join(wd, pub["snap"]), game)
         then = digest_values(sec) if sec else None
+    edge = None
+    if star:
+        # 2026-12-26 Paul 「둘 다 이대로 진행해」(수집·보드 세션 값 보고 — LAC@MIA 64.8 → 65.0 · JAX@DAL 65.2 → 64.9 가 배당 1~4 로 별만 바뀌어 재발행):
+        # 별 등급이 달라도 직전 발행 대비 확률 변화가 1%p 미만이면 그것만으로는 사유가 아니다(나머지 네 조건이 같으면 불필요 · 다른 사유가 있으면 같이 적는다).
+        # 확률 = 소수 값(지금 판 · 발행 기준판의 무비그 줄) — 둘 중 하나라도 못 읽으면 표시 정수 % 끼리.
+        a, b = cur.get("raw"), (then or {}).get("raw")
+        d = abs(a - b) if (a is not None and b is not None and then.get("winner") == cur["winner"]) else abs(cur["pct"] - pub["pct"])
+        if d < 1.0:
+            edge = (f'별 {pub["stars"]} → {cur["stars"]} 는 경계 걸침(확률 ' + (f"{b:.1f} → {a:.1f}%" if (a is not None and b is not None and then.get("winner") == cur["winner"]) else f'{pub["pct"]} → {cur["pct"]}%')
+                    + " · 변화 1%p 미만)")
+        else:
+            why.append(star)
     if then:
         if cur["miss"] is not None and then["miss"] is not None:
             # 2026-12-26 수집 세션 값 보고(NYG@DET · JAX@DAL): 단계가 다른 값을 맞대던 것 — 지금 최종 지정(Out/Doubtful)이 나온 팀만 비교한다.
@@ -188,6 +207,11 @@ def verdict(wd, game, cur):
             why.append("소액 관심 근거 ML 각도 사라짐")
         elif pub["judge"] == "패스" and cur["angles"] and then is not None and not (then["angles"] or []):
             why.append(f'소액 관심 근거 ML 각도 새로 생김({"·".join(cur["angles"])})')
+    if edge:
+        if why:
+            why.insert(0, star + " — 경계 걸침(확률 변화 1%p 미만)이라 이것만으로는 사유 아님")
+        else:
+            pub["edge"] = edge
     return bool(why), why, pub
 
 
@@ -196,7 +220,7 @@ def line(wd, game, sec):
     if not cur["winner"]:
         return None
     need, why, pub = verdict(wd, game, cur)
-    head = "- 🔁 재발행 판정(값만 — 이길 팀·별 등급·판단 근거 각도·스프레드 픽·주전 결장 수와 예상 QB 중 하나라도 직전 발행과 다를 때만 다시 쓴다 · 배당만 움직인 것은 다시 쓰지 않음): "
+    head = "- 🔁 재발행 판정(값만 — 이길 팀·별 등급·판단 근거 각도·스프레드 픽·주전 결장 수와 예상 QB 중 하나라도 직전 발행과 다를 때만 다시 쓴다 · 배당만 움직인 것은 다시 쓰지 않음 · 별만 바뀌고 확률 변화가 1%p 미만이면 다시 쓰지 않음): "
     if not pub:
         return head + "**필요** — " + why[0]
     m = re.search(r"발행-(\d{2})(\d{2})-(\d{2})(\d{2})", pub["file"])
@@ -204,7 +228,7 @@ def line(wd, game, sec):
     base = f'직전 발행 {when}({pub["winner"]} {pub["pct"]}% {pub["stars"]} · 판단 {pub["judge"] or "?"} · 스프레드 픽 {pub["sp"] or "?"})'
     if need:
         return head + "**필요** — " + " · ".join(why) + f" · {base}"
-    return head + f'불필요 — {base} 대비 다섯 가지 같음(지금 {cur["winner"]} {cur["pct"]}% {cur["stars"]}) · 발행 세션은 「{game} 는 {when} 발행 그대로」 한 줄만'
+    return head + f'불필요 — {base} 대비 다섯 가지 같음(지금 {cur["winner"]} {cur["pct"]}% {cur["stars"]}{" · " + pub["edge"] + " — 재발행 사유 아님" if pub.get("edge") else ""}) · 발행 세션은 「{game} 는 {when} 발행 그대로」 한 줄만'
 
 
 def annotate(L, wd, started=()):
