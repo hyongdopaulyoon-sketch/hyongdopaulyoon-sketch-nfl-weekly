@@ -657,3 +657,22 @@ def test_repub_check_miss_names_not_counts(tmp_path):
     assert pub and not need, why
     need, why, pub = RC.verdict(wd, "CLE@BAL", RC.digest_values(sec(4, ["A Green", "B Bateman", "C Wiggins", "E New"])))
     assert need and "새로 E New" in " ".join(why) and "빠짐 D Hend" in " ".join(why)
+
+
+def test_overlay_keeps_club_designation_when_espn_out_is_older(tmp_path):
+    # 2026-12-26(16주차 CAR Ekwonu): ESPN Out 발표가 구단 최종 보고보다 앞서면 구단 지정(Questionable)을 따르고, 최종 보고 뒤의 ESPN Out 은 종전대로 Out 으로 옮긴다
+    wd = str(tmp_path / "2026-w16"); os.makedirs(wd)
+    N.wcsv(os.path.join(wd, "games.csv"), ["kickoff_utc", "kickoff_et", "away", "home", "away_rest", "home_rest"],
+           [["2026-12-27T18:00Z", "Sun 12-27 13:00", "CAR", "PIT", "7", "7"]])
+    hdr = ["team", "report_week", "expected_qb", "depth_qb1", "season_main_qb", "qb_report", "qb_flag", "qb_note", "n_out", "n_doubtful", "n_questionable",
+           "out", "doubtful", "questionable", "final_pending", "n_dnp", "n_limited", "dnp", "limited", "n_starters_missing", "espn_only_out"]
+    def row(t, q):
+        return [t, "16", "QB One", "QB One", "Q.One", "", "", "", 0, 0, 2, "", "", q, "", 0, 0, "", "", 0, ""]
+    N.wcsv(os.path.join(wd, "injuries.csv"), hdr, [row("CAR", "Old Out(T · ★스냅 90%) · New Out(WR · ★스냅 80%)"), row("PIT", "")])
+    N.wcsv(os.path.join(wd, "inactives.csv"), ["game", "team", "player", "pos", "status", "reason", "detail", "announced_utc", "official", "star", "snap_pct"],
+           [["CAR@PIT", "CAR", "Old Out", "OT", "Out", "Knee", "", "2026-12-22T01:42", "0", "1", "90"],      # 최종 보고(12-25 16:00Z) 앞 = 옛 값
+            ["CAR@PIT", "CAR", "New Out", "WR", "Out", "Ankle", "", "2026-12-26T20:00", "0", "1", "80"]])    # 최종 보고 뒤 강등 = 옮김
+    assert N._overlay_official_out(wd) == 1
+    x = next(r for r in N.rd(os.path.join(wd, "injuries.csv")) if r["team"] == "CAR")
+    assert x["questionable"] == "Old Out(T · ★스냅 90%)" and x["out"] == "New Out(WR · ★스냅 80% · ESPN Out)"
+    assert str(x["n_starters_missing"]) == "1" and "Old Out(Questionable · ESPN Out 발표 12-22)" in x["qb_note"]

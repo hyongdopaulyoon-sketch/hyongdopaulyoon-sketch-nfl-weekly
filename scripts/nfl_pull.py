@@ -1682,8 +1682,23 @@ def _overlay_official_out(wd):
     except Exception as e:
         print(f"  ESPN 최종 지정 채우기 실패({type(e).__name__}: {e})")
     offs = defaultdict(set); _irn = set(); _espn = set(); _epos = defaultdict(dict)
+    # 2026-12-26(수집·재발행 값 보고 · 16주차 CAR Ekwonu·Horn · SF Guerendo): ESPN Out 행의 발표 시각이 구단 최종 부상 보고보다 앞서면 그 Out 은 옛 값이다 —
+    # 이번 주 최종 지정(Questionable/Doubtful)이 와 있는 팀은 구단 지정을 따른다(Out 으로 옮기지 않음). 최종 보고 뒤에 내려진 ESPN Out(토요일 강등)·당일 공식 비활성은 종전대로 옮긴다.
+    _fst = {}; _stale = {}
+    for g in rd(os.path.join(wd, "games.csv")):
+        _s0 = _final_report_start(g)
+        if _s0:
+            _fst[g["away"]] = _fst[g["home"]] = _s0
+    _wkm = re.search(r"w(\d+)$", os.path.basename(os.path.normpath(wd)))
     for r in rd(os.path.join(wd, "inactives.csv")):
         _ir = str(r.get("reason") or "").startswith("IR")
+        if r.get("status") == "Out" and r.get("official") != "1" and r.get("team") in _fst:
+            try:
+                _w0 = datetime.strptime(r.get("announced_utc") or "", "%Y-%m-%dT%H:%M")
+                if _w0 < _fst[r["team"]]:
+                    _stale[(r["team"], _norm_name(r["player"]))] = _w0
+            except Exception:
+                pass
         if r.get("status") == "Out":
             _epos[r["team"]][_norm_name(r["player"])] = r.get("pos") or ""
         if r.get("status") == "Out":   # 2026-11-16(보드 제보 · LAC McConkey 주간 Q vs ESPN Out): ESPN 이 Out 으로 내린 선수는 당일 명단 발표 전에도 Out(주간 보고보다 새 지정)
@@ -1702,12 +1717,21 @@ def _overlay_official_out(wd):
             continue
         out, moved = _split(x.get("out")), []
         _al = _espn_name_map([y for col in ("out", "doubtful", "questionable") for y in _split(x.get(col))], _epos.get(x["team"]) or {})
+        _final_here = (not x.get("final_pending")) and bool(_wkm) and str(x.get("report_week") or "") == str(int(_wkm.group(1)))   # 이번 주 최종 지정이 와 있는 팀
+        _old = []
         for col in ("questionable", "doubtful"):
             keep = []
             for y in _split(x.get(col)):
-                _hit = _norm_name(y.split("(")[0]) in _al
+                _k0 = _norm_name(y.split("(")[0])
+                _hit = _k0 in _al
+                if _hit and _final_here and (x["team"], _al.get(_k0, _k0)) in _stale:
+                    _hit = False
+                    _old.append(f'{y.split("(")[0].strip()}({"Questionable" if col == "questionable" else "Doubtful"} · ESPN Out 발표 {_stale[(x["team"], _al.get(_k0, _k0))]:%m-%d})')
                 (moved if _hit else keep).append((col, y) if _hit else y)
             x[col] = " · ".join(keep); x["n_" + col] = len(keep)
+        if _old:
+            x["qb_note"] = ((x.get("qb_note") or "") + " · " if x.get("qb_note") else "") + (
+                "ESPN 은 Out 으로 남아 있으나 발표가 구단 최종 부상 보고보다 앞선 옛 값 — 구단 지정을 따름: " + ", ".join(_old))
         if not moved:
             continue
         for col, y in moved:
