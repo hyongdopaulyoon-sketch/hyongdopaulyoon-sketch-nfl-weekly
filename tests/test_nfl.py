@@ -616,3 +616,14 @@ def test_gen_pub_roster_short_splits_doubtful_and_keeps_no_snap_out():
           " · Bucky Irving(RB · ★스냅 77%) · ★주전급(스냅 60%+) Out/Doubtful 2명")
     s = G["roster_short"]("TB", tb)
     assert "주전급 결장 2명 — Vea(DL) · Irving(RB)." in s and "그 밖 Out(최근 3경기 출전 없음): Winfield(S)." in s
+
+
+def test_snap_map_nickname_fallback():
+    # 2026-12-26: ESPN 별명(JuJu·Mike·Irv) ↔ PFR 본명(Julius·Michael·Irvin) — 같은 팀·같은 성·앞 두 글자, 후보 하나일 때만
+    m = N._SnapMap({("MIA", "julius brents"): 1.0, ("BUF", "michael danna"): 0.29, ("CHI", "jaylon johnson"): 1.0, ("CHI", "roschon johnson"): 0.03,
+                    ("KC", "trey smith"): 1.0, ("NYG", "jalen smith"): 0.5, ("NYG", "jaylon smith"): 0.7})
+    assert m.get(("MIA", "juju brents")) == 1.0 and m.get(("BUF", "mike danna")) == 0.29
+    assert m.get(("CHI", "buddy johnson")) is None and m.get(("KC", "melvin smith")) is None      # 앞 두 글자 다름 → 다른 선수
+    assert m.get(("NYG", "ja smith")) is None                                                      # 후보 둘 → 값 없음
+    assert m.get(("DAL", "juju brents")) is None and (m.get(("MIA", "brents")) or 0) == 0          # 다른 팀 · 성만
+    assert m.get(("CHI", "jaylon johnson")) == 1.0 and m.get(("X", "y z"), 0) == 0

@@ -601,6 +601,30 @@ def _norm_name(n):
 STARTER_SNAP = 0.60   # 최근 3경기 출전 경기 평균 스냅 비율 60%+ = 주전급
 
 
+class _SnapMap(dict):
+    """{(team, 정규화 이름): 스냅 비율} — 이름이 정확히 없으면 같은 팀·같은 성·이름 앞 두 글자가 같은 선수가 딱 한 명일 때 그 값.
+    2026-12-26: ESPN 은 별명(Mike Danna · JuJu Brents · Irv Charles), PFR 스냅 표는 본명(Michael · Julius · Irvin)이라 스냅·★ 표시가 빠지던 것
+    (16주차 MIA Brents 스냅 100% 가 표시 없이 Questionable 로만 나옴). 후보가 둘 이상이거나 앞 두 글자가 다르면 종전대로 값 없음."""
+    def get(self, key, default=None):
+        if key in self:
+            return dict.get(self, key)
+        try:
+            t, n = key
+            w = n.split()
+            if len(w) < 2:
+                return default
+            if getattr(self, "_idx", None) is None:
+                self._idx = {}
+                for (t2, n2) in self:
+                    w2 = n2.split()
+                    if len(w2) >= 2:
+                        self._idx.setdefault((t2, w2[-1]), []).append(n2)
+            c = [n2 for n2 in self._idx.get((t, w[-1]), []) if n2[:2] == n[:2]]
+            return dict.get(self, (t, c[0])) if len(c) == 1 else default
+        except Exception:
+            return default
+
+
 def _snap_pct():
     """{(team, 정규화 이름): 최근 팀 3경기 중 출전 경기의 평균 max(공격, 수비) 스냅 비율} — 결장자가 「얼마나 뛰던 선수」인지."""
     rows = [r for r in rd(os.path.join(CACHE, f"snap_counts_{SEASON}.csv")) if r.get("game_type", "REG") == "REG"]
@@ -613,7 +637,7 @@ def _snap_pct():
             v = max(fnum(r.get("offense_pct")) or 0, fnum(r.get("defense_pct")) or 0)
             if v > 0:
                 acc[(r["team"], _norm_name(r["player"]))].append(v)
-    return {k: sum(v) / len(v) for k, v in acc.items()}
+    return _SnapMap({k: sum(v) / len(v) for k, v in acc.items()})
 
 
 def _last_snap():
@@ -629,7 +653,7 @@ def _last_snap():
             v = max(fnum(r.get("offense_pct")) or 0, fnum(r.get("defense_pct")) or 0)
             if v > 0:
                 out[(r["team"], _norm_name(r["player"]))] = v
-    return out
+    return _SnapMap(out)
 
 
 def _press_by_team(season):
