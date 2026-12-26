@@ -687,3 +687,22 @@ def test_odds_stamp_is_scoreboard_fetch_time(tmp_path, monkeypatch):
     f = tmp_path / "espn_scoreboard.json"; f.write_text("{}")
     ts = datetime(2026, 12, 26, 12, 1, 25).timestamp(); os.utime(str(f), (ts, ts))
     assert N._odds_stamp({}).strftime("%m-%d %H:%M") == "12-26 12:01"
+
+
+def test_repub_check_counts_espn_only_starter_out(tmp_path):
+    # 2026-12-26(CLE@BAL — BAL Hawkins ★75% 가 발행 뒤 ESPN Out · 주간 보고 밖): 🏥 줄의 ★ 이름도 합쳐 비교 · 별칭(Mike Hall Jr. = Michael Hall)은 같은 선수
+    import repub_check as RC
+    def sec(hosp):
+        return ("## CLE@BAL  x\n- 🔮 **예측**: 이길 팀 **BAL 59% ★★**\n- 📏 스프레드 픽: **BAL -3** — x\n"
+                "| 주전 결장(스냅 60%+) | ★주전 Out/Doubtful 1명 | ★주전 Out/Doubtful 1명 | 0 |\n"
+                "- 부상·QB CLE: 예상 QB S Sanders(시즌 주전 D.Watson) · Out 1 — Out: Michael Hall(DT · ★스냅 62%) · ★주전급(스냅 60%+) Out/Doubtful 1명\n"
+                "- 부상·QB BAL: 예상 QB J Brissett(시즌 주전 J.Brissett) · Out 1 — Out: Mike Green(LB · ★스냅 60%) · ★주전급(스냅 60%+) Out/Doubtful 1명\n"
+                f"- 🏥 결장 명단(ESPN): 공식 비활성 미발표 · 주간 보고 Out 기준 CLE Out 1 — ★Mike Hall Jr.(DT · 스냅 62% · Concussion) / BAL Out 2 — {hosp}★Mike Green(LB · 스냅 60% · Foot) · ★주전 결장(ESPN 명단 Out ∪ 주간 보고 Out) CLE 1 / BAL 2 — 값만\n")
+    wd = str(tmp_path)
+    open(os.path.join(wd, "DIGEST-1226-0912.md"), "w", encoding="utf-8").write(sec(""))
+    open(os.path.join(wd, "발행-1226-0920-x.md"), "w", encoding="utf-8").write(
+        "🏈 CLE@BAL · 킥오프 일 10:00 PT · 판 09:12\n- 예측: 승자 BAL 59% ★★\n- 판단: 패스\n- 스프레드 픽: BAL -3 — x\n")
+    need, why, pub = RC.verdict(wd, "CLE@BAL", RC.digest_values(sec("")))
+    assert pub and not need, why
+    need, why, pub = RC.verdict(wd, "CLE@BAL", RC.digest_values(sec("★Jaylinn Hawkins(S · 스냅 75% · Back) · ")))
+    assert need and "BAL 새로 Jaylinn Hawkins" in " ".join(why) and "CLE 1 / BAL 1 → CLE 1 / BAL 2" in " ".join(why), why

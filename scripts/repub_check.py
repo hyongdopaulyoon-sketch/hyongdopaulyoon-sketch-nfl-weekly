@@ -34,6 +34,12 @@ def _sp(team, line):
     return f"{team} {v:+g}" if team and v is not None else "없음"
 
 
+def _nk(name):
+    """이름 비교 열쇠 — 성 + 이름 첫 글자(접미사 Jr./Sr./II… 뺌). ESPN 별칭(Mike Hall Jr.)과 주간 보고 본명(Michael Hall)을 같은 선수로 본다."""
+    t = [x for x in re.sub(r"[.']", "", str(name)).lower().split() if x not in ("jr", "sr", "ii", "iii", "iv", "v")]
+    return (t[0][:1] + " " + " ".join(t[1:])) if len(t) > 1 else " ".join(t)
+
+
 def digest_values(sec):
     """다이제스트 경기 절 글 → dict(winner, pct, stars, sp, angles, miss(원정, 홈), qb(원정, 홈)). 못 읽은 칸은 None."""
     out = dict(winner=None, pct=None, stars=None, sp=None, angles=None, miss=None, qb=None)
@@ -55,15 +61,30 @@ def digest_values(sec):
     if len(qb) == 2:
         out["qb"] = (qb[0][1].strip(), qb[1][1].strip())
     # ★주전 Out/Doubtful 이름(부상·QB 줄의 Out: · Doubtful: 토막에서 「★스냅」 이 붙은 선수) — 수 대신 이름으로 비교한다(세는 방식이 바뀌어도 같은 명단이면 같음)
-    nm = []
-    for line in re.findall(r"(?m)^- 부상·QB [A-Z]{2,3}: [^\n]*", sec):
+    nm = []; tms = []
+    for tm, line in re.findall(r"(?m)^- 부상·QB ([A-Z]{2,3}): ([^\n]*)", sec):
         s_ = set()
         for seg in line.split(" — "):
             if seg.startswith(("Out: ", "Doubtful: ")):
                 for it in re.split(r"(?<=\))\s*·\s*", seg.split(": ", 1)[1]):
                     if "★스냅" in it:
                         s_.add(it.split("(")[0].strip())
-        nm.append(s_)
+        nm.append(s_); tms.append(tm)
+    # 2026-12-26 수집 세션 값 보고(CLE@BAL — BAL Hawkins ★75% 가 발행 뒤 ESPN Out 인데 주간 보고 밖이라 「불필요」): 🏥 결장 명단 줄의 ★ 이름(ESPN 명단 Out ∪ 주간 보고 Out)도 합친다.
+    m = re.search(r"(?m)^- 🏥 결장 명단[^\n]*", sec)
+    if m and len(nm) == 2:
+        hosp = m.group(0)
+        for i, tm in enumerate(tms):
+            sg = re.search(rf"(?:: |/ | ){tm} Out \d+ — (.*?)(?= / [A-Z]{{2,3}} Out \d+ —| · 주중 Q/D| · ★주전 결장| · [A-Z]{{2,3}} ★주전 결장|$)", hosp)
+            if not sg:
+                continue
+            have = {_nk(x) for x in nm[i]}
+            for it in re.split(r"(?<=\))\s*·\s*", sg.group(1)):
+                it = it.strip()
+                if it.startswith("★") or "★스냅" in it:
+                    name = it.lstrip("★").split("(")[0].strip()
+                    if name and _nk(name) not in have:
+                        nm[i].add(name); have.add(_nk(name))
     out["miss_names"] = tuple(nm) if len(nm) == 2 else None
     return out
 
@@ -140,19 +161,24 @@ def verdict(wd, game, cur):
             cf = cur.get("miss_final") or (True, True); tf = then.get("miss_final") or (True, True)
             # 2026-12-26 보드 세션 값 보고(CLE@BAL — 세는 방식 수정 e9d32e3 뒤 같은 명단이 「3 → 4」 로 헛 「필요」): 두 판 모두 ★ 이름을 읽었으면 이름으로 비교, 못 읽었으면 수로.
             cn, tn = cur.get("miss_names"), then.get("miss_names")
-            diff = lambda i: (cn[i] != tn[i]) if (cn and tn and (cn[i] or tn[i])) else (cur["miss"][i] != then["miss"][i])   # 이름을 하나도 못 읽은 팀은 수로
-            ch = [i for i in (0, 1) if cf[i] and diff(i)]
+            byname = lambda i: bool(cn and tn and (cn[i] or tn[i]))   # 이름을 하나도 못 읽은 팀은 수로
+            ck, tk = (lambda i: {_nk(x) for x in cn[i]}), (lambda i: {_nk(x) for x in tn[i]})
+            # 이름 비교는 단계와 무관(Out·Doubtful·ESPN Out 이름은 연습 불참 수가 아니라 실제 결장) · 수 비교만 「지금 최종 지정」 인 팀으로 제한
+            diff = lambda i: (ck(i) != tk(i)) if byname(i) else (cf[i] and cur["miss"][i] != then["miss"][i])
+            ch = [i for i in (0, 1) if diff(i)]
             if ch:
                 a, h = game.split("@")
-                tail = " (최종 지정 발표 — 직전 발행은 지정 전 값)" if any(not tf[i] for i in ch) else ""
+                tail = " (최종 지정 발표 — 직전 발행은 지정 전 값)" if any(not tf[i] and cf[i] for i in ch) else ""
                 det = ""
-                if cn and tn and any(cn[i] or tn[i] for i in ch):
+                nc = lambda v, i, src: len(src[i]) if byname(i) else v[i]
+                if any(byname(i) for i in ch):
                     bits = []
                     for i in ch:
-                        add, rem = sorted(cn[i] - tn[i]), sorted(tn[i] - cn[i])
-                        bits.append((a, h)[i] + (" 새로 " + "·".join(add) if add else "") + (" 빠짐 " + "·".join(rem) if rem else ""))
+                        if byname(i):
+                            add = sorted(x for x in cn[i] if _nk(x) not in tk(i)); rem = sorted(x for x in tn[i] if _nk(x) not in ck(i))
+                            bits.append((a, h)[i] + (" 새로 " + "·".join(add) if add else "") + (" 빠짐 " + "·".join(rem) if rem else ""))
                     det = " — " + " / ".join(bits)
-                why.append(f'주전 결장 수 {a} {then["miss"][0]} / {h} {then["miss"][1]} → {a} {cur["miss"][0]} / {h} {cur["miss"][1]}{det}{tail}')
+                why.append(f'주전 결장 수 {a} {nc(then["miss"], 0, tn)} / {h} {nc(then["miss"], 1, tn)} → {a} {nc(cur["miss"], 0, cn)} / {h} {nc(cur["miss"], 1, cn)}{det}{tail}')
         if cur["qb"] and then["qb"] and cur["qb"] != then["qb"]:
             for t, o, n in zip(game.split("@"), then["qb"], cur["qb"]):
                 if o != n:
