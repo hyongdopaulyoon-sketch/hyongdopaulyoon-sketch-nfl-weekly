@@ -48,7 +48,7 @@
 "JAX@DAL": {
 "spread_home": "3.0",
 "total": "56.5",
-"ml": "-176/+148",
+"ml": "-174/+147",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -395,5 +395,5 @@
 ]
 }
 },
-"_stamp": "12-27 14:24"
+"_stamp": "12-27 15:23"
 }
