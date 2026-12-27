@@ -48,7 +48,7 @@
 "JAX@DAL": {
 "spread_home": "3.0",
 "total": "56.5",
-"ml": "-179/+150",
+"ml": "-180/+151",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -194,7 +194,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "52.5",
-"ml": "+134/-159",
+"ml": "+133/-157",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -394,5 +394,5 @@
 ]
 }
 },
-"_stamp": "12-27 10:08"
+"_stamp": "12-27 11:08"
 }
