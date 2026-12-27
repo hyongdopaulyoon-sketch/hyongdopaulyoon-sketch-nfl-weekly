@@ -544,9 +544,14 @@ def _last_starter_by_team():
     """pbp 2026 팀별 **가장 최근 주차**에 드롭백이 가장 많은 QB {team: (week, 짧은 이름)} — 일정표 예상 QB(nflverse home/away_qb_name)가 묵을 때의 정본
     (10/11 SEA: 일정표 3~5주 Drew Lock, 실제 3·4주 Darnold 선발 → 모델 −4.5 오적용)."""
     db = defaultdict(lambda: defaultdict(int))
+    first = {}   # {(team, week): {passer: 그 경기 첫 드롭백 play_id}} — 실제 선발(_TRUE_STARTS) 판정용
     for r in rd(os.path.join(CACHE, f"play_by_play_{SEASON}.csv.gz")):
         if r.get("season_type", "REG") == "REG" and r.get("qb_dropback") == "1" and r.get("passer_player_name") and r.get("posteam") and _asof_ok(r.get("week")):
             db[(r["posteam"], int(r["week"]))][r["passer_player_name"]] += 1
+            _pid = fnum(r.get("play_id")) or 0
+            _f = first.setdefault((r["posteam"], int(r["week"])), {})
+            if r["passer_player_name"] not in _f or _pid < _f[r["passer_player_name"]]:
+                _f[r["passer_player_name"]] = _pid
     out = {}
     for (t, wk), v in db.items():
         if t not in out or wk > out[t][0]:
@@ -554,7 +559,39 @@ def _last_starter_by_team():
     _STARTS.clear()
     for (t, wk), v in db.items():
         _STARTS.setdefault(t, {})[wk] = max(v, key=v.get)
+    _fill_true_starts(first, db)
     return out
+
+
+def _fill_true_starts(first, db, snaps=None):
+    """실제 선발 {team: {week: 이름}} = 그 경기에서 **가장 먼저 드롭백한 QB**(스냅 기록 포지션 QB · 이름은 스냅 기록의 전체 이름).
+    2026-12-27(발행·수집 세션 제보 · 16주차 ARI Carson Beck): 「드롭백 최다」(_STARTS)는 교체로 들어와 더 많이 던진 경기를 선발로 세고(15주차 Beck),
+    일정표 qb_name 은 올 시즌 460팀-경기 중 16건이 틀렸다(10주차 ARI 는 Minshew 로 적혀 있지만 Beck 이 35스냅 100% · SEA 3~6주 Lock ← 실제 Darnold).
+    스냅 기록에 그 경기 QB 가 없으면 드롭백 2회+ 인 선수 중 첫 드롭백(트릭 플레이 한 번 던진 RB·WR 제외), 그것도 없으면 첫 드롭백 선수."""
+    if snaps is None:
+        snaps = defaultdict(list)
+        _sp = os.path.join(CACHE, f"snap_counts_{SEASON}.csv")
+        for r in (rd(_sp) if os.path.exists(_sp) else []):
+            if r.get("game_type", "REG") == "REG" and r.get("position") == "QB" and (fnum(r.get("offense_snaps")) or 0) > 0:
+                try:
+                    snaps[(r["team"], int(r["week"]))].append(r["player"])
+                except (KeyError, ValueError):
+                    pass
+    _TRUE_STARTS.clear()
+    for (t, wk), f in first.items():
+        order = sorted(f, key=f.get)
+        pick = ""
+        for nm in order:
+            full = next((q for q in snaps.get((t, wk), []) if _same_person(nm, q)), "")
+            if full:
+                pick = full
+                break
+        if not pick:
+            pick = next((nm for nm in order if db[(t, wk)].get(nm, 0) >= 2), order[0])
+        _TRUE_STARTS.setdefault(t, {})[wk] = pick
+
+
+_TRUE_STARTS = {}   # {team: {week: 실제 선발 QB(스냅 기록 전체 이름 · 없으면 pbp 짧은 이름)}} — _fill_true_starts 가 채운다
 
 
 _STARTS = {}   # {team: {week: 그 주 드롭백 최다 QB(pbp 짧은 이름)}} — _last_starter_by_team 이 채운다
@@ -574,21 +611,13 @@ def _recent_start_run(team, exp):
     return run
 
 
-def _sched_starts(team, exp, rows=None):
-    """일정표(nflverse games.csv home/away_qb_name = 그 경기 실제 선발) 기준 올해 이 팀에서 exp 가 선발한 경기 수. 끝난 경기에 선발 이름이 하나도 없으면 None.
-    2026-12-27(수집 세션 제보 · 16주차 ARI Carson Beck): _STARTS 는 「그 주 드롭백 최다 QB」 라 교체로 들어와 더 많이 던진 경기도 선발로 세어
-    부상·QB 줄이 「올해 이 팀에서 선발 2경기」, A12 줄(일정표 기준)은 「첫 선발」 로 서로 달랐다."""
-    if rows is None:
-        rows = rd(os.path.join(CACHE, "games.csv"))
-    n, known = 0, False
-    for g in rows:
-        if g.get("season") != str(SEASON) or g.get("game_type") != "REG" or not g.get("home_score") or not _asof_ok(g.get("week")):
-            continue
-        for sd in ("away", "home"):
-            if g.get(f"{sd}_team") == team and g.get(f"{sd}_qb_name"):
-                known = True
-                n += int(_same_person(g[f"{sd}_qb_name"], exp))
-    return n if known else None
+def _true_start_count(team, exp):
+    """올해 이 팀에서 exp 가 실제로 선발한 경기 수(_TRUE_STARTS · 첫 드롭백 QB). 그 팀 기록이 없으면 None.
+    2026-12-27: 처음엔 일정표 qb_name 으로 셌다가(3266840) 일정표가 틀린 경기가 있어(10주차 ARI) 같은 날 pbp·스냅 기준으로 바꿈."""
+    st = _TRUE_STARTS.get(team)
+    if not st:
+        return None
+    return sum(1 for n_ in st.values() if _same_person(n_, exp) or _same_person(exp, n_) or n_ == exp)
 
 
 def _starts_phrase(n_db, n_true):
@@ -1323,7 +1352,7 @@ def ph_injuries(week, force=False):
                     # 교체된 QB 가 최근 3경기 연속 선발이면 새 주전으로 본다 — 팀 평점에 그 QB 경기가 이미 섞여 있어 −4.5 는 과하다. 주전이 결장 중이면 그대로 백업 선발(감점).
                     note = f"QB 교체 정착 — 시즌 드롭백 최다 {main_qb[t]}(결장 아님) 대신 {exp} 가 최근 {_run}경기 연속 선발 · 새 주전으로 봄 · 감점 없음"
                 else:
-                    flag = f"백업 QB 선발 — 시즌 주전 {main_qb[t]}{(' ' + _mst) if _mst else ''} 대신 예상 선발 {exp}(뎁스차트 QB1 · {_starts_phrase(_n_st, _sched_starts(t, exp))})"
+                    flag = f"백업 QB 선발 — 시즌 주전 {main_qb[t]}{(' ' + _mst) if _mst else ''} 대신 예상 선발 {exp}(뎁스차트 QB1 · {_starts_phrase(_n_st, _true_start_count(t, exp))})"
         if qb_rep and ("Out" in qb_rep or "Doubtful" in qb_rep):
             flag = (flag + " · " if flag else "") + f"QB 보고 {qb_rep}" + (f"({use}주차 보고 — 잠정)" if use and int(use) != int(week) else "")
         # 최종 지정(Out/Q) 전엔 nflverse 가 연습 보고만 올린다 → 「Out 0」이 아니라 「미발표」(2026-10-01 PIT@CLE: 다이제스트 0, 실제 C·G·WR Out)

@@ -732,14 +732,38 @@ def test_repub_check_counts_espn_only_starter_out(tmp_path):
     assert need and "BAL 새로 Jaylinn Hawkins" in " ".join(why) and "CLE 1 / BAL 1 → CLE 1 / BAL 2" in " ".join(why), why
 
 
-def test_starts_phrase_uses_schedule_starter_not_dropback_leader():
-    """2026-12-27: 교체로 들어와 더 많이 던진 경기는 선발이 아니다(16주차 ARI Carson Beck — 부상·QB 줄 「선발 2경기」 vs A12 「첫 선발」)."""
+def test_true_starts_first_dropback_qb_not_schedule_or_dropback_leader():
+    """2026-12-27: 실제 선발 = 그 경기 첫 드롭백 QB(스냅 기록 포지션 QB). 일정표 qb_name 은 틀릴 수 있고(10주차 ARI Minshew ← 실제 Beck),
+    드롭백 최다는 교체 출전을 선발로 센다(15주차 Beck)."""
     import nfl_pull as NP
-    rows = [{"season": str(NP.SEASON), "game_type": "REG", "week": str(w), "home_score": "20", "away_team": "ARI", "home_team": "XX", "away_qb_name": q, "home_qb_name": "Someone Else"}
-            for w, q in ((11, "Josh Johnson"), (12, "Josh Johnson"), (13, "Kedon Slovis"), (15, "Kedon Slovis"))]
-    rows.append({"season": str(NP.SEASON), "game_type": "REG", "week": "16", "home_score": "", "away_team": "ARI", "home_team": "NO", "away_qb_name": "Kedon Slovis", "home_qb_name": "x"})   # 아직 안 한 경기는 세지 않는다
-    assert NP._sched_starts("ARI", "Carson Beck", rows) == 0 and NP._sched_starts("ARI", "Kedon Slovis", rows) == 2
-    assert NP._sched_starts("SEA", "Anyone", rows) is None
+    from collections import defaultdict
+    first = {("ARI", 10): {"C.Beck": 40.0}, ("ARI", 15): {"K.Slovis": 55.0, "C.Beck": 2100.0, "B.Gillikin": 900.0},
+             ("BAL", 9): {"D.Henry": 30.0, "J.Fagnano": 80.0}, ("BAL", 8): {"L.Jackson": 44.0, "T.Huntley": 300.0, "J.Fagnano": 900.0}, ("XX", 1): {"A.Trick": 10.0, "B.Real": 20.0}}
+    db = defaultdict(dict, {("ARI", 10): {"C.Beck": 23}, ("ARI", 15): {"K.Slovis": 19, "C.Beck": 22, "B.Gillikin": 1}, ("BAL", 9): {"D.Henry": 1, "J.Fagnano": 19},
+                            ("BAL", 8): {"L.Jackson": 1, "T.Huntley": 5, "J.Fagnano": 24}, ("XX", 1): {"A.Trick": 1, "B.Real": 30}})
+    snaps = {("ARI", 10): ["Carson Beck"], ("ARI", 15): ["Kedon Slovis", "Carson Beck"], ("BAL", 9): ["Joe Fagnano"], ("BAL", 8): ["Lamar Jackson", "Tyler Huntley", "Joe Fagnano"]}
+    old = {t: dict(v) for t, v in NP._TRUE_STARTS.items()}
+    try:
+        NP._fill_true_starts(first, db, snaps)
+        assert NP._TRUE_STARTS["ARI"] == {10: "Carson Beck", 15: "Kedon Slovis"}
+        assert NP._TRUE_STARTS["BAL"] == {9: "Joe Fagnano", 8: "Lamar Jackson"}      # 트릭 플레이 RB 제외 · 첫 드롭백에 다친 주전은 선발
+        assert NP._TRUE_STARTS["XX"] == {1: "B.Real"}                                 # 스냅 기록 없으면 드롭백 2회+ 중 첫 선수
+        assert NP._true_start_count("ARI", "Carson Beck") == 1 and NP._true_start_count("ARI", "Kedon Slovis") == 1
+        assert NP._true_start_count("SEA", "Anyone") is None
+    finally:
+        NP._TRUE_STARTS.clear(); NP._TRUE_STARTS.update(old)
+    assert NP._starts_phrase(2, 1) == "올해 이 팀에서 선발 1경기 · 주로 던진 2경기(교체 출전 포함)"
     assert NP._starts_phrase(2, 0) == "올해 이 팀에서 선발 0경기 — 첫 선발 · 주로 던진 2경기(교체 출전 포함)"
     assert NP._starts_phrase(3, 3) == "올해 이 팀에서 선발 3경기" and NP._starts_phrase(2, None) == "올해 이 팀에서 선발 2경기"
-    assert NP._starts_phrase(3, 2) == "올해 이 팀에서 선발 2경기 · 주로 던진 3경기(교체 출전 포함)"
+
+
+def test_a12_first_start_uses_true_starters():
+    """2026-12-27: 일정표에 없는 QB 라도 올 시즌 실제 선발 기록에 있으면 A12 「첫 선발」 이 아니다(16주차 ARI@NO Carson Beck — 10주차에 이미 선발)."""
+    seen, last = {"kedon slovis", "josh johnson", "gardner minshew"}, {"ARI": "kedon slovis"}
+    true_st = {"ARI": {10: "Carson Beck", 13: "Kedon Slovis", 15: "Kedon Slovis"}}
+    assert P.a12_first_start("ARI", "Carson Beck", 16, seen, last, true_st) is False
+    assert P.a12_first_start("ARI", "Brand New", 16, seen, last, true_st) is True           # 진짜 첫 선발
+    assert P.a12_first_start("ARI", "Kedon Slovis", 16, seen, last, true_st) is False
+    assert P.a12_first_start("ARI", "Brand New", 16, seen, last, {}) is True                # 실제 선발 기록을 못 읽으면 일정표 기준 그대로
+    assert P.a12_first_start("ARI", "Brand New", 16, seen, {}, {}) is False                 # 직전 선발을 모르면 잡지 않는다
+    assert P.a12_first_start("NO", "Brand New", 16, seen, last, {"NO": {15: "Brand New"}}) is False

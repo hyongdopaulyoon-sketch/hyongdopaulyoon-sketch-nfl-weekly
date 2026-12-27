@@ -420,7 +420,38 @@ def _qb_history(week):
                     if int(g["season"]) == SEASON:
                         last[g[f"{sd}_team"]] = k
         _QBHIST = (seen, last)
-    return _QBHIST   # 사전 등록 판정 픽 수(pending_rules)
+    return _QBHIST
+
+
+_TRUE_ST = None
+
+
+def _true_starters(week):
+    """올 시즌 이번 주 전까지 실제 선발 {팀: {주: 이름}}(nfl_pull._TRUE_STARTS — 그 경기 첫 드롭백 QB · pbp+스냅 기록). 못 읽으면 {}.
+    2026-12-27(발행·수집 세션 제보): 일정표 qb_name 이 올 시즌 16팀-경기 틀려 A12 가 이미 선발한 QB 를 「첫 선발」 로 다시 잡았다
+    (10주차 LA@ARI 에 선발한 Carson Beck 이 일정표엔 Minshew → 16주차 ARI@NO 에 A12 NO ML 재발생)."""
+    global _TRUE_ST
+    if _TRUE_ST is None:
+        try:
+            import nfl_pull as _NP
+            _NP._last_starter_by_team()
+            _TRUE_ST = {t: dict(v) for t, v in _NP._TRUE_STARTS.items()}
+        except Exception as _e:
+            print(f"  A12 실제 선발 기록 실패({type(_e).__name__}) — 일정표 기준만")
+            _TRUE_ST = {}
+    return {t: {w: n for w, n in v.items() if w < week} for t, v in _TRUE_ST.items()}
+
+
+def a12_first_start(dog, exp, week, seen, last, true_st):
+    """A12 「첫 선발(직전 선발과 다름)」 판정 — 일정표(2010~ 선발 이름)에 없고, 올 시즌 실제 선발 기록(어느 팀이든)에도 없고, 그 팀 직전 선발과 다른 QB."""
+    eq = _qkey(exp)
+    if not eq or eq in seen:
+        return False
+    if any(_qkey(n) == eq for v in true_st.values() for n in v.values()):
+        return False
+    tl = true_st.get(dog) or {}
+    prev = _qkey(tl[max(tl)]) if tl else last.get(dog)
+    return prev not in (None, eq)   # 사전 등록 판정 픽 수(pending_rules)
 # A4(2026-10-16 사전 등록 · 조정 금지): 작년 플레이오프 팀이 비플옵 팀 상대로 ML 언더독(무비그 <50%)인 1~8주 경기 → 그 팀 ML(현재 DK 배당).
 # 근거 2018~25 정규시즌(16개 각도 탐색 중 선택 — 사후 선택 위험): 1~4주 24-14 실제 63% vs 시장 40% 수익 +50%(z +3.0) · 5~8주 19-23 +6% · 9주~ 소멸(−6%)
 # · 시즌별 1~8주 6/8 플러스 · 2026 1~4주 3-2 +52%. 판정: 20픽에서 ≥50% & 수익 플러스면 유지, 아니면 폐기. 10판부터 A1·A2 는 생성 중단(기록만 남김).
@@ -585,8 +616,7 @@ def angles(week):
         if abs(hl) >= 7:                                                         # A12 — 첫 선발 백업 QB 상대 7+ 페이버릿 ML
             seen_, last_ = _qb_history(week)
             dog, fav, fo = (h, a, g.get("ml_away")) if hl > 0 else (a, h, g.get("ml_home"))
-            eq = _qkey((inj.get(dog) or {}).get("expected_qb"))
-            if eq and eq not in seen_ and last_.get(dog) not in (None, eq):
+            if a12_first_start(dog, (inj.get(dog) or {}).get("expected_qb"), week, seen_, last_, _true_starters(week)):
                 cand[f'{m["game_id"]}:ml:A12'] = (f"{a}@{h}", f"{fav} ML", "A12", f"{dog} 예상 선발 {(inj.get(dog) or {}).get('expected_qb')} 첫 선발(직전 선발과 다름) · {fav} {-abs(hl):+g} 페이버릿", "ml", "", fo or "-300")
         if hl >= A7_LINE:                                       # A7 — 홈 언더독 +7 이상(홈 ATS)
             cand[f'{m["game_id"]}:spread:A7'] = (f"{a}@{h}", f"{h} {hl:+g}", "A7", f"홈 {h} 언더독 {hl:+g}", "spread", f"{hl:+g}", "-110")
