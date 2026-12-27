@@ -859,3 +859,10 @@ def test_repub_check_skips_substitute_sample_names():
            "★Carnell Tate(WR · 스냅 71% · 직전 경기 24% · Ankle · 발표 11:40) · Truman Jones(DE · 스냅 2% · 직전 경기 0% · Hamstring) / LV Out 1 — ★Maxx Crosby(DE · 스냅 90% · 직전 경기 80% · Knee · 발표 11:38) · ★주전 결장 TEN 1 / LV 1 — 값만\n")
     out = RC.digest_values(sec)
     assert out["miss_names"] == ({"Carnell Tate"}, {"Maxx Crosby"})
+
+
+def test_gen_pub_rules_line_without_entries_does_not_crash():
+    """2026-12-27(발행 세션 제보): 「🗒️ 규칙 풀이: 이 경기에 걸린 관찰 각도·규칙 없음」 줄은 「풀어 쓴다): 」 토막이 없다 — 두 곳 모두 그 토막이 있을 때만 읽는다."""
+    import io, os
+    src = io.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "gen_pub.py"), encoding="utf-8").read()
+    assert src.count("rules.index('풀어 쓴다): ')") == src.count("if rules and '풀어 쓴다): ' in rules:") == 2

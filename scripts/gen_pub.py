@@ -366,7 +366,7 @@ def props_text(sec):
 def short_block(key, A, H, day, pt, W, P, ST, nv, sp, tot, mlA, mlH, judge, tr, spk, inj, h2h, st, pm, kick, sec,
                 rules, mlsame, mlo, tto, dmT, dmP, dm, ctx, rk, jl):
     var, conflict, desc_only = [], [], []
-    if rules:
+    if rules and '풀어 쓴다): ' in rules:   # 2026-12-27(발행 세션 제보 · TEN@LV): 「걸린 관찰 각도·규칙 없음」 줄엔 이 토막이 없어 ValueError 로 멈췄다
         body = rules[rules.index('풀어 쓴다): ') + len('풀어 쓴다): '):]
         for ent in body.split(' / '):
             cm = re.match(r'(.*?)\((\w\d+)\) — (.*?) · 이 경기 (.*?)(?: · 지금 성적 (올해 [\d-]+)[^·]*)?(?: · (.*))?$', ent)
@@ -540,7 +540,7 @@ for key in ORDER:
     sack = clean(get(sec, '- 🧱')[len('- 🧱 색 맥락(값만 — 방향 근거 아님): '):])
     var, mlsame = [], []
     rules = get(sec, '- 🗒️')
-    if rules:
+    if rules and '풀어 쓴다): ' in rules:   # 2026-12-27(발행 세션 제보 · TEN@LV): 「걸린 관찰 각도·규칙 없음」 줄엔 이 토막이 없어 ValueError 로 멈췄다
         body = rules[rules.index('풀어 쓴다): ') + len('풀어 쓴다): '):]
         for ent in body.split(' / '):
             cm = re.match(r'(.*?)\((\w\d+)\) — (.*?) · 이 경기 (.*?)(?: · 지금 성적 (올해 [\d-]+)[^·]*)?(?: · (.*))?$', ent)
