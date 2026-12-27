@@ -1918,12 +1918,15 @@ def _espn_only_out(wd, t, x):
     """부상·QB 줄 꼬리 — ESPN 명단엔 Out 인데 주간 보고·IR(올해 스냅 있는 선수) 목록엔 없는 선수 이름들(2026-11-15 보드 제보 · SF Brandon Aiyuk Personal:
     🏥 줄 Out 4 vs 부상·QB 줄 Out 3). 표시만 — 결장 수·모델·각도 입력은 안 바꾼다."""
     if wd not in _ESPN_ONLY:
-        d = defaultdict(list)
+        d = defaultdict(list); dp = defaultdict(dict)
         for r in rd(os.path.join(wd, "inactives.csv")):
             if r.get("status") == "Out" and r["player"] not in d[r["team"]]:
-                d[r["team"]].append(r["player"])
-        _ESPN_ONLY[wd] = d
-    have = {_norm_name(y.split("(")[0]) for col in ("out", "doubtful", "questionable") for y in re.split(r"(?<=\))\s*·\s*", str(x.get(col) or "")) if y.strip()}
+                d[r["team"]].append(r["player"]); dp[r["team"]][_norm_name(r["player"])] = r.get("pos") or ""
+        _ESPN_ONLY[wd] = d; _ESPN_ONLY[(wd, "pos")] = dp
+    _cells = [y.strip() for col in ("out", "doubtful", "questionable") for y in re.split(r"(?<=\))\s*·\s*", str(x.get(col) or "")) if y.strip()]
+    # 2026-12-27(수집 제보 · 16주차 MIA 「Julius Brents」 주간 보고 ↔ ESPN 「JuJu Brents」): 별명 대응표(_espn_name_map)를 이 줄에도 — 같은 선수가 Out 목록과 「ESPN 명단에만 Out」 에 두 번 나옴
+    _al = _espn_name_map(_cells, (_ESPN_ONLY.get((wd, "pos")) or {}).get(t) or {})
+    have = {_al.get(_norm_name(y.split("(")[0]), _norm_name(y.split("(")[0])) for y in _cells}
     return [n for n in _ESPN_ONLY[wd].get(t, []) if _norm_name(n) not in have]
 
 
@@ -2085,7 +2088,11 @@ def _inactives_line(wd, g, a, h):
                     act[t][nk] = act[t][c_[0]]
     for t in (a, h):
         seen, names, n_star = set(), [], 0
-        rep_names = {_norm_name(y.split("(")[0].strip()) for col in ("out", "doubtful", "questionable")
+        # 2026-12-27(수집 제보 · MIA Julius/JuJu Brents 가 🏥 줄에 두 번 · ★주전 결장 4 ← 실제 3): 주간 보고 이름 → ESPN 명단 이름 대응표로 같은 선수를 한 번만 센다
+        _alh = _espn_name_map([y.strip() for col in ("out", "doubtful", "questionable") for y in re.split(r"\)\s*·\s*", str(inj.get(t, {}).get(col) or "")) if y.strip()],
+                              {_norm_name(r["player"]): (r.get("pos") or "") for r in rows if r["team"] == t and r["status"] == "Out"})
+        _nk = lambda nm_: _alh.get(_norm_name(nm_), _norm_name(nm_))   # noqa: E731
+        rep_names = {_nk(y.split("(")[0].strip()) for col in ("out", "doubtful", "questionable")
                      for y in re.split(r"\)\s*·\s*", str(inj.get(t, {}).get(col) or "")) if y.strip()}
         for r in rows:
             if r["team"] != t or r["status"] != "Out":
@@ -2104,9 +2111,9 @@ def _inactives_line(wd, g, a, h):
                          + (" · 대체 출전 표본(직전 경기 미출전·부상 보고 없음 — ★주전 결장 수·새 정보에서 제외)" if sub else "") + ")")
         for x in [y.strip() for y in re.split(r"\)\s*·\s*", str(inj.get(t, {}).get("out") or "")) if y.strip()]:
             nm = x.split("(")[0].strip()
-            if _norm_name(nm) in seen:
+            if _nk(nm) in seen:
                 continue
-            seen.add(_norm_name(nm))
+            seen.add(_nk(nm))
             n_star += "★" in x
             names.append((x.rstrip(")") + " · 주간 보고)") if "(" in x else x + "(주간 보고)")
         stars[t] = n_star
@@ -2114,7 +2121,7 @@ def _inactives_line(wd, g, a, h):
         for col in ("questionable", "doubtful"):
             for x in [y.strip() for y in re.split(r"\)\s*·\s*", str(inj.get(t, {}).get(col) or "")) if y.strip()]:
                 nm = x.split("(")[0].strip()
-                if _norm_name(nm) in seen:
+                if _nk(nm) in seen:
                     continue
                 if _norm_name(nm) in act[t]:   # 2026-11-15: ESPN 이 Active 로 표시한 주중 Q/D — 「미확인」 경고 대신 출전 표시(값만)
                     plays.append(("★" if "★" in x else "") + f'{nm}({"Q" if col == "questionable" else "D"} → Active {act[t][_norm_name(nm)]})')

@@ -767,3 +767,24 @@ def test_a12_first_start_uses_true_starters():
     assert P.a12_first_start("ARI", "Brand New", 16, seen, last, {}) is True                # 실제 선발 기록을 못 읽으면 일정표 기준 그대로
     assert P.a12_first_start("ARI", "Brand New", 16, seen, {}, {}) is False                 # 직전 선발을 모르면 잡지 않는다
     assert P.a12_first_start("NO", "Brand New", 16, seen, last, {"NO": {15: "Brand New"}}) is False
+
+
+def test_board_starters_counts_nickname_once():
+    """2026-12-27 16주차 MIA — 🏥 줄에 ESPN 「JuJu Brents」 와 주간 보고 「Julius Brents」 가 같이 있으면 주전 결장은 한 명."""
+    import nfl_board as B
+    ln = ("- 🏥 결장 명단(ESPN): LAC Out 1 — Tre' Harris(WR · 스냅 59% · Back) / MIA Out 3 — ★JuJu Brents(CB · 스냅 100% · Knee · 발표 08:35) · "
+          "Chris Johnson(DB · ★스냅 99% · IR · 주간 보고) · Julius Brents(CB · ★스냅 100% · 당일 비활성 · 주간 보고) · MIA ★주전 결장 3")
+    assert B._parse_starters(ln, "LAC", "MIA") == {"LAC": [], "MIA": ["JuJu Brents(CB)", "Chris Johnson(DB)"]}
+    two = ln.replace("Julius Brents(CB · ★스냅 100%", "Marcus Brents(CB · ★스냅 100%")
+    assert len(B._parse_starters(two, "LAC", "MIA")["MIA"]) == 3   # 같은 성·다른 이름은 다른 사람
+
+
+def test_espn_only_out_uses_nickname_map(tmp_path):
+    """2026-12-27: 주간 보고 「Julius Brents」 와 ESPN 「JuJu Brents」 는 같은 선수 — 「ESPN 명단에만 Out」 에 또 나오면 안 된다(16주차 MIA)."""
+    import nfl_pull as NP
+    wd = str(tmp_path)
+    NP.wcsv(os.path.join(wd, "inactives.csv"), ["game", "team", "player", "pos", "status", "reason", "detail", "announced_utc", "official", "star", "snap_pct"],
+            [["LAC@MIA", "MIA", "JuJu Brents", "CB", "Out", "Knee", "", "2026-12-27T16:35", "1", "1", "100"],
+             ["LAC@MIA", "MIA", "Alan Herron", "OT", "Out", "Coach's Decision", "", "2026-12-27T16:35", "1", "0", ""]])
+    x = {"out": "Jalen Reagor(WR · 스냅 27%) · Julius Brents(CB · ★스냅 100% · 당일 비활성)", "doubtful": "", "questionable": "Trey Moore(LB)"}
+    assert NP._espn_only_out(wd, "MIA", x) == ["Alan Herron"]
