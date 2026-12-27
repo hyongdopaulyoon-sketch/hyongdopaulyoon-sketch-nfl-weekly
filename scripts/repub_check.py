@@ -87,6 +87,8 @@ def digest_values(sec):
             have = {_nk(x) for x in nm[i]}
             for it in re.split(r"(?<=\))\s*·\s*", sg.group(1)):
                 it = it.strip()
+                if "대체 출전 표본" in it:   # 2026-12-27(수집·발행 세션 제보 · TEN@LV Zavala): 🏥 줄이 ★주전 결장 수·새 정보에서 뺀 선수는 여기서도 세지 않는다(줄마다 1 vs 2)
+                    continue
                 if it.startswith("★") or "★스냅" in it:
                     name = it.lstrip("★").split("(")[0].strip()
                     if name and _nk(name) not in have:

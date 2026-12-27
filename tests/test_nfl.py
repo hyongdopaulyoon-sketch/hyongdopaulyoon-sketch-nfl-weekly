@@ -813,3 +813,45 @@ def test_market_model_rows_store_four_decimals():
     src = io.open(os.path.join(os.path.dirname(__file__), "..", "scripts", "predictions.py"), encoding="utf-8").read()
     assert len(re.findall(r"p_pick=f.\{[^}]*:\.4f\}", src)) == 2 and len(re.findall(r"p_pick=f.\{[^}]*:\.3f\}", src)) == 1
     assert f"{100 * float(f'{0.56532:.4f}'):.0f}" == "57" and f"{100 * float(f'{0.56532:.3f}'):.0f}" == "56"
+
+
+def test_board_freezes_started_game_inputs(tmp_path):
+    """2026-12-27 NE@NYJ: 경기 중 다친 QB 가 킥오프 뒤 수집에서 「당일 비활성」 이 돼도 시작한 경기의 보드 값은 킥오프 전 그대로, 시작 전 경기는 새 값."""
+    from datetime import datetime, timezone
+    import nfl_board as B
+    gs = [{"away": "NE", "home": "NYJ", "kickoff_utc": "2026-12-27T18:00Z"}, {"away": "SF", "home": "KC", "kickoff_utc": "2026-12-27T21:25Z"}]
+    at = lambda h: datetime(2026, 12, 27, h, 0, tzinfo=timezone.utc)
+    act = lambda g, t, p, s: {"game": g, "team": t, "player": p, "status": s}
+    pre = ({"NYJ": {"expected_qb": "Geno Smith"}, "SF": {"expected_qb": "Purdy"}}, [act("NE@NYJ", "NYJ", "Geno Smith", "Active"), act("SF@KC", "SF", "Greenlaw", "Questionable")], {"NE@NYJ": {"QB": 26}, "SF@KC": {"QB": 98}})
+    post = ({"NYJ": {"expected_qb": "Cade Klubnik"}, "SF": {"expected_qb": "Purdy"}}, [act("NE@NYJ", "NYJ", "Geno Smith", "Out"), act("SF@KC", "SF", "Greenlaw", "Out")], {"NE@NYJ": {"QB": 36}, "SF@KC": {"QB": 97}})
+    assert B.freeze_started(str(tmp_path), gs, *post, now=at(19))[0]["NYJ"]["expected_qb"] == "Cade Klubnik"   # 적힌 값이 없으면 그대로
+    (tmp_path / "board_freeze.json").unlink()
+    assert B.freeze_started(str(tmp_path), gs, *pre, now=at(17)) == pre
+    inj, inact, hexv = B.freeze_started(str(tmp_path), gs, *post, now=at(19))
+    assert inj["NYJ"]["expected_qb"] == "Geno Smith" and hexv == {"NE@NYJ": {"QB": 26}, "SF@KC": {"QB": 97}}
+    assert {(r["player"], r["status"]) for r in inact} == {("Geno Smith", "Active"), ("Greenlaw", "Out")}
+
+
+def test_in_game_out_is_not_pregame_inactive():
+    """2026-12-27: 킥오프 뒤에 내려진 ESPN Out(NE@NYJ Geno Smith 10:45 PT)은 경기 중 이탈 — status 가 Out 이 아니게 돼 결장 수·QB 판정에서 빠진다. 킥오프 전 Out·IR·건강 제외는 그대로."""
+    from datetime import datetime
+    import nfl_pull as NP
+    ko = {"NE@NYJ": datetime(2026, 12, 27, 18, 0)}
+    rows = [["NE@NYJ", "NYJ", "Geno Smith", "QB", "Out", "Knee", "", "2026-12-27T18:45", 1, 1, "97"],
+            ["NE@NYJ", "NYJ", "A B", "CB", "Out", "Ankle", "", "2026-12-27T16:35", 1, 1, "80"],
+            ["NE@NYJ", "NYJ", "C D", "LB", "Out", "IR · Knee", "", "2026-12-27T19:00", 0, 0, ""],
+            ["NE@NYJ", "NE", "E F", "WR", "Out", "Coach's Decision", "", "2026-12-27T18:30", 1, 0, ""],
+            ["SF@KC", "KC", "G H", "S", "Out", "Hip", "", "2026-12-27T18:45", 0, 1, "90"]]
+    assert NP._mark_in_game(rows, ko) == 1
+    assert [r[4] for r in rows] == [NP.IN_GAME, "Out", "Out", "Out", "Out"]
+
+
+def test_repub_check_skips_substitute_sample_names():
+    """2026-12-27: 🏥 줄의 「대체 출전 표본」(★주전 결장 수에서 제외) 선수는 🔁 재발행 판정의 ★ 이름에도 넣지 않는다(TEN@LV Zavala — 줄마다 1 vs 2)."""
+    import repub_check as RC
+    sec = ("- 부상·QB TEN: 예상 QB Cam Ward(시즌 주전 C.Ward) · Out 2 / Doubtful 0 / Questionable 0 — Out: Carnell Tate(WR · ★스냅 71%) · Truman Jones(DE · 스냅 2%) · ★주전급(스냅 60%+) Out/Doubtful 1명\n"
+           "- 부상·QB LV: 예상 QB X Y(시즌 주전 X.Y) · Out 0 / Doubtful 0 / Questionable 0\n"
+           "- 🏥 결장 명단(ESPN 공식 비활성 · 발표 11:38~11:40 PT ∪ 주간 보고 Out): TEN Out 3 — ★Chandler Zavala(G · 스냅 100% · 직전 경기 0% · 건강 제외 · 발표 11:40 · 대체 출전 표본(직전 경기 미출전·부상 보고 없음 — ★주전 결장 수·새 정보에서 제외)) · "
+           "★Carnell Tate(WR · 스냅 71% · 직전 경기 24% · Ankle · 발표 11:40) · Truman Jones(DE · 스냅 2% · 직전 경기 0% · Hamstring) / LV Out 1 — ★Maxx Crosby(DE · 스냅 90% · 직전 경기 80% · Knee · 발표 11:38) · ★주전 결장 TEN 1 / LV 1 — 값만\n")
+    out = RC.digest_values(sec)
+    assert out["miss_names"] == ({"Carnell Tate"}, {"Maxx Crosby"})

@@ -1500,6 +1500,18 @@ def ph_inactives(week, games, snap):
                     r_[7] = o_
     except Exception as e:
         print(f"  inactives 발표 시각 보존 실패({type(e).__name__})")
+    try:   # 2026-12-27(수집 제보 · 16주차 NE@NYJ Geno Smith 무릎 — ESPN Out 10:45 PT, 킥오프 10:00 뒤): 킥오프 뒤에 내려진 Out 은 경기 중 이탈
+        _kos = {}
+        for g_ in games:
+            try:
+                _kos[f'{g_["away"]}@{g_["home"]}'] = datetime.strptime(g_["kickoff_utc"], "%Y-%m-%dT%H:%MZ")
+            except Exception:
+                pass
+        _ni = _mark_in_game(rows, _kos)
+        if _ni:
+            print(f"  inactives: 킥오프 뒤 Out {_ni}명 = 경기 중 이탈(결장 수·QB 판정·새 정보에서 제외)")
+    except Exception as e:
+        print(f"  inactives 경기 중 이탈 표시 실패({type(e).__name__})")
     try:
         _nc = _carry_ir_rows(rows, rd(os.path.join(wd, "inactives.csv")))
         if _nc:
@@ -2032,6 +2044,27 @@ def _mark_active(wd, game, t, s):
     return " · ".join(out)
 
 
+IN_GAME = "InGame"   # inactives.csv status — 킥오프 뒤에 내려진 Out(경기 중 부상). 「Out」 을 읽는 모든 곳(결장 수·★주전 결장·QB 결장 판정·새 정보·ESPN 명단에만 Out)이 건너뛴다
+
+
+def _mark_in_game(rows, kos):
+    """rows = inactives.csv 행 목록([game, team, player, pos, status, reason, detail, announced_utc, …]) · kos = {경기: 킥오프(UTC)}.
+    발표 시각이 킥오프 뒤인 Out(IR·건강 제외 아님)을 IN_GAME 으로 바꾼다 — 경기 전 결장이 아니라 경기 중 이탈이다(예측은 킥오프에 동결 · 복기에서 「경기 전 결장」 으로 읽히면 안 됨).
+    앞 판에서 킥오프 전 시각으로 이미 본 행은 발표 시각 보존(위)으로 그 시각을 지키므로 여기 안 걸린다. 바꾼 수를 돌려준다."""
+    n = 0
+    for r_ in rows:
+        ko = kos.get(r_[0])
+        if not ko or r_[4] != "Out" or not r_[7] or str(r_[5]).startswith(("IR", "Coach")):
+            continue
+        try:
+            when = datetime.strptime(r_[7], "%Y-%m-%dT%H:%M")
+        except Exception:
+            continue
+        if when > ko:
+            r_[4] = IN_GAME; n += 1
+    return n
+
+
 def _inactives_line(wd, g, a, h):
     """경기 절 「- 🏥 결장 명단」 — ESPN 당일 명단(건강 제외 등) ∪ 주간 보고 Out(injuries.csv out 열). ESPN 당일 명단은 주중에 이미 Out 인
     선수를 생략한다(10/15 SEA@DEN ESPN 5/5 vs 공식 7/7 — Thomas★·Surratt·Surtain 누락, 발행 세션 제보). 발표 시각 = 당일 행 중 가장 이른 것."""
@@ -2136,7 +2169,9 @@ def _inactives_line(wd, g, a, h):
                     continue
                 _shown.add(nk)
                 plays.append(("★" if "★" in x else "") + f'{nm}({lab} → Active {act[t][nk]})')
+        _ig = [f'{"★" if r["star"] == "1" else ""}{r["player"]}({r["pos"]}{" · " + r["reason"] if r["reason"] else ""})' for r in rows if r["team"] == t and r["status"] == IN_GAME]
         parts.append(f'{t} Out {len(names)}' + (f' — {" · ".join(names)}' if names else "")
+                     + (f' · 경기 중 이탈(킥오프 뒤 발표 — 결장 수·새 정보·QB 판정에서 제외): {", ".join(_ig)}' if _ig else "")
                      + (f' · 주중 Q/D → ESPN 출전 표시: {", ".join(plays)}' if plays else "")
                      + (f' · ⚠️ ★ 주중 Q/D 인데 ESPN 당일 명단에 없음: {", ".join(unk)} — 출전 여부 미확인(ESPN 이 생략하는 경로 있음 · 웹 확인 필수 · 「명단에 없으니 출전」으로 읽지 말 것)' if off_t[t] and unk else ""))
     if off:
