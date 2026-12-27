@@ -26,7 +26,7 @@
 "NE@NYJ": {
 "spread_home": "-2.5",
 "total": "40.5",
-"ml": "+114/-135",
+"ml": "+112/-133",
 "qb": {
 "NE": "Tommy DeVito",
 "NYJ": "Geno Smith"
@@ -47,7 +47,7 @@
 "JAX@DAL": {
 "spread_home": "3.0",
 "total": "55.5",
-"ml": "-175/+147",
+"ml": "-177/+149",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -69,7 +69,7 @@
 "CLE@BAL": {
 "spread_home": "-3.0",
 "total": "42.5",
-"ml": "+135/-160",
+"ml": "+136/-161",
 "qb": {
 "CLE": "Shedeur Sanders",
 "BAL": "Jacoby Brissett"
@@ -167,7 +167,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
-"ml": "+130/-153",
+"ml": "+131/-155",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -189,7 +189,7 @@
 "SF@KC": {
 "spread_home": "2.5",
 "total": "47.5",
-"ml": "-153/+129",
+"ml": "-152/+128",
 "qb": {
 "SF": "Brock Purdy",
 "KC": "Patrick Mahomes"
@@ -283,7 +283,7 @@
 "LAC@MIA": {
 "spread_home": "4.5",
 "total": "42.5",
-"ml": "-227/+189",
+"ml": "-232/+193",
 "qb": {
 "LAC": "Justin Herbert",
 "MIA": "Malik Willis"
@@ -302,6 +302,32 @@
 "Jonah Savaiinaea",
 "Rodney McGraw",
 "Zayne Anderson"
+]
+}
+},
+"ARI@NO": {
+"spread_home": "-7.5",
+"total": "44.5",
+"ml": "+287/-358",
+"qb": {
+"ARI": "Carson Beck",
+"NO": "Spencer Rattler"
+},
+"out": {
+"ARI": [
+"Hjalte Froholdt",
+"Jayden Williams",
+"Karson Sharar",
+"Kedon Slovis",
+"L.J. Collier",
+"Teagan Quitoriano"
+],
+"NO": [
+"Anfernee Jennings",
+"Barion Brown",
+"CJ Donaldson",
+"Martin Emerson",
+"Tyler Shough"
 ]
 }
 },
@@ -336,36 +362,10 @@
 ]
 }
 },
-"ARI@NO": {
-"spread_home": "-7.0",
-"total": "45.5",
-"ml": "+277/-344",
-"qb": {
-"ARI": "Carson Beck",
-"NO": "Spencer Rattler"
-},
-"out": {
-"ARI": [
-"Hjalte Froholdt",
-"Jayden Williams",
-"Karson Sharar",
-"Kedon Slovis",
-"L.J. Collier",
-"Teagan Quitoriano"
-],
-"NO": [
-"Anfernee Jennings",
-"Barion Brown",
-"CJ Donaldson",
-"Martin Emerson",
-"Tyler Shough"
-]
-}
-},
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-159/+134",
+"ml": "-177/+148",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
@@ -386,5 +386,5 @@
 ]
 }
 },
-"_stamp": "12-27 07:04"
+"_stamp": "12-27 08:04"
 }
