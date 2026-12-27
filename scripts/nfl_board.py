@@ -1620,8 +1620,17 @@ def _parse_starters(ln, A, H):
             continue
         end = nxt.start() if (nxt and nxt.start() > mt.end()) else len(ln)
         seg = re.split(r" · (?:주중 Q/D →|⚠️|★주전 결장)", ln[mt.end():end])[0]
-        out[t] = [f'{m.group(2).strip()}({m.group(3).split(" · ")[0].strip()})'
-                  for m in re.finditer(r"(★)?([A-Z][^()·/]*?)\(([^()]*)\)", seg) if m.group(1) or "★스냅" in m.group(3)]
+        out[t], seen = [], set()
+        for m in re.finditer(r"(★)?([A-Z][^()·/]*?)\(([^()]*)\)", seg):
+            if not (m.group(1) or "★스냅" in m.group(3)):
+                continue
+            nm, pos = m.group(2).strip(), m.group(3).split(" · ")[0].strip()
+            # 2026-12-27(16주차 MIA — ESPN 「JuJu Brents」 + 주간 보고 「Julius Brents」 가 두 명으로 세짐): 같은 포지션·같은 성·이름 앞 두 글자·같은 시즌 스냅이면 한 사람(nfl_pull._SnapMap 별명 기준)
+            w, sn = N._norm_name(nm).split(), re.search(r"스냅 (\d+)%", m.group(3))
+            k = (pos, w[-1], w[0][:2], sn.group(1)) if len(w) >= 2 and sn else (pos, nm)
+            if k in seen:
+                continue
+            seen.add(k); out[t].append(f"{nm}({pos})")
     return out
 
 
