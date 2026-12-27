@@ -635,7 +635,7 @@ _PT_HEAD = re.compile(r"([A-Z]{2,3})\s+(선수|수비)")
 # 두 팀 표를 나란히(원정 왼쪽 · 홈 오른쪽) · 포지션 묶음(QB/RB/WR·TE/K · 패스러시/커버리지)마다 열 머리(영어 약어 · 한국어 뜻은 툴팁·아래 풀이) ·
 # 숫자 = 색 없음(11/15 Paul 「색깔 없애버려 눈만 부시고」) · 두 팀 같은 포지션 열 1등만 굵게(INT·SK%·수비 Y/TGT·MISS 는 낮을수록 1등) ·
 # 다이제스트 「※ 얇음」(드롭백 150·캐리 40·타깃 30 미만)은 「표본 적음」 — 회색 기울임, 1등 비교 제외 · 포지션·경기·상태는 이름 칸 둘째 줄.
-STATUS_KR = {"Out": "결장", "IR": "결장(IR)", "Injured Reserve": "결장(IR)", "Doubtful": "결장 유력", "D": "결장 유력",
+STATUS_KR = {"InGame": "경기 중 이탈", "Out": "결장", "IR": "결장(IR)", "Injured Reserve": "결장(IR)", "Doubtful": "결장 유력", "D": "결장 유력",
              "Questionable": "출전 불투명", "Q": "출전 불투명", "Probable": "출전 유력", "Day-To-Day": "당일 결정",
              "Active(주중 Q)": "출전(주중 출전 불투명)", "Active(주중 Doubtful)": "출전(주중 결장 유력)"}   # 12/24 f16a6f7 — 공식 비활성 발표 뒤 출전 확정
 _GRP_OF = {"QB": "QB", "러셔": "RB", "리시버": "WR", "키커": "K", "패스러시": "PR", "커버리지": "CV", "합계": "TEAM"}
@@ -1675,7 +1675,9 @@ def freeze_started(wd, games, inj, inact, hexv, now=None):
         elif gk in fz:
             z = fz[gk]
             inj.update(z.get("inj") or {})
-            inact = [r for r in inact if r.get("game") != gk] + (z.get("inact") or [])
+            ig = [r for r in inact if r.get("game") == gk and r.get("status") == N.IN_GAME]   # 경기 중 이탈(수집 4853835)만 새 값으로 — 결장이 아니라 꼬리표만
+            nm = {(r.get("team"), r.get("player")) for r in ig}
+            inact = [r for r in inact if r.get("game") != gk] + [r for r in z.get("inact") or [] if (r.get("team"), r.get("player")) not in nm] + ig
             if z.get("hex"):
                 hexv[gk] = z["hex"]
     if json.dumps(fz, ensure_ascii=False, sort_keys=True) != old:

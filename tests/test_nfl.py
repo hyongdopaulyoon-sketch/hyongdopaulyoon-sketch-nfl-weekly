@@ -830,6 +830,10 @@ def test_board_freezes_started_game_inputs(tmp_path):
     inj, inact, hexv = B.freeze_started(str(tmp_path), gs, *post, now=at(19))
     assert inj["NYJ"]["expected_qb"] == "Geno Smith" and hexv == {"NE@NYJ": {"QB": 26}, "SF@KC": {"QB": 97}}
     assert {(r["player"], r["status"]) for r in inact} == {("Geno Smith", "Active"), ("Greenlaw", "Out")}
+    post[1][0]["status"] = B.N.IN_GAME   # 경기 중 이탈은 꼬리표만 새 값 · 예상 QB·육각형은 그대로
+    inj, inact, hexv = B.freeze_started(str(tmp_path), gs, *post, now=at(19))
+    assert inj["NYJ"]["expected_qb"] == "Geno Smith" and hexv["NE@NYJ"] == {"QB": 26} and len(inact) == 2
+    assert B.pos_maps([], inact, "NE", "NYJ")[0]["Geno Smith"].endswith("경기 중 이탈")
 
 
 def test_in_game_out_is_not_pregame_inactive():
