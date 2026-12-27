@@ -191,29 +191,6 @@
 ]
 }
 },
-"TEN@LV": {
-"spread_home": "-3.0",
-"total": "52.5",
-"ml": "+127/-151",
-"qb": {
-"TEN": "Cam Ward",
-"LV": "Fernando Mendoza"
-},
-"out": {
-"TEN": [
-"Carnell Tate",
-"James Williams",
-"John Franklin-Myers",
-"Tommy Townsend",
-"Truman Jones"
-],
-"LV": [
-"Jeremy Chinn",
-"Maxx Crosby",
-"Michael Mayer"
-]
-}
-},
 "SF@KC": {
 "spread_home": "2.5",
 "total": "47.5",
@@ -281,6 +258,29 @@
 "Giovanni Manu",
 "Penei Sewell",
 "Thomas Harper"
+]
+}
+},
+"TEN@LV": {
+"spread_home": "-2.5",
+"total": "51.5",
+"ml": "+126/-149",
+"qb": {
+"TEN": "Cam Ward",
+"LV": "Fernando Mendoza"
+},
+"out": {
+"TEN": [
+"Carnell Tate",
+"James Williams",
+"John Franklin-Myers",
+"Tommy Townsend",
+"Truman Jones"
+],
+"LV": [
+"Jeremy Chinn",
+"Maxx Crosby",
+"Michael Mayer"
 ]
 }
 },
@@ -395,5 +395,5 @@
 ]
 }
 },
-"_stamp": "12-27 12:04"
+"_stamp": "12-27 12:15"
 }
