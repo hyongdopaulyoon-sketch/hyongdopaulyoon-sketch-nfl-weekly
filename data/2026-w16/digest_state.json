@@ -26,7 +26,7 @@
 "NE@NYJ": {
 "spread_home": "-2.5",
 "total": "41.5",
-"ml": "+115/-136",
+"ml": "+116/-138",
 "qb": {
 "NE": "Tommy DeVito",
 "NYJ": "Geno Smith"
@@ -40,6 +40,7 @@
 ],
 "NYJ": [
 "Anez Cooper",
+"Dylan Parham",
 "Tyler Baron"
 ]
 }
@@ -69,7 +70,7 @@
 "CLE@BAL": {
 "spread_home": "-3.0",
 "total": "42.5",
-"ml": "+132/-157",
+"ml": "+133/-157",
 "qb": {
 "CLE": "Shedeur Sanders",
 "BAL": "Jacoby Brissett"
@@ -139,7 +140,7 @@
 "TB@ATL": {
 "spread_home": "3.0",
 "total": "40.5",
-"ml": "-175/+147",
+"ml": "-177/+149",
 "qb": {
 "TB": "Baker Mayfield",
 "ATL": "Daniel Jones"
@@ -155,6 +156,7 @@
 "ATL": [
 "Bijan Robinson",
 "Billy Bowman Jr.",
+"C.J. Henderson",
 "Drake London",
 "Michael Penix Jr."
 ]
@@ -192,7 +194,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "51.5",
-"ml": "+131/-156",
+"ml": "+133/-157",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -284,7 +286,7 @@
 "LAC@MIA": {
 "spread_home": "4.5",
 "total": "42.5",
-"ml": "-232/+193",
+"ml": "-223/+185",
 "qb": {
 "LAC": "Justin Herbert",
 "MIA": "Malik Willis"
@@ -294,6 +296,7 @@
 "Daiyan Henley",
 "Denzel Perryman",
 "Isaiah World",
+"R.J. Mickens",
 "Tre Harris"
 ],
 "MIA": [
@@ -310,7 +313,7 @@
 "ARI@NO": {
 "spread_home": "-7.5",
 "total": "44.5",
-"ml": "+283/-354",
+"ml": "+282/-351",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -322,7 +325,8 @@
 "Karson Sharar",
 "Kedon Slovis",
 "L.J. Collier",
-"Teagan Quitoriano"
+"Teagan Quitoriano",
+"Wydett Williams Jr."
 ],
 "NO": [
 "Anfernee Jennings",
@@ -367,14 +371,16 @@
 "CAR@PIT": {
 "spread_home": "3.0",
 "total": "42.5",
-"ml": "-174/+146",
+"ml": "-177/+148",
 "qb": {
 "CAR": "Bryce Young",
 "PIT": "Will Howard"
 },
 "out": {
 "CAR": [
+"Darren Waller",
 "Feleipe Franks",
+"Ikem Ekwonu",
 "Jaycee Horn",
 "Patrick Jones II"
 ],
@@ -388,5 +394,5 @@
 ]
 }
 },
-"_stamp": "12-27 08:38"
+"_stamp": "12-27 09:04"
 }
