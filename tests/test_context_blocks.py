@@ -46,3 +46,16 @@ def test_check_nfl_ml_side_pattern():
     assert "맞대결" in labels and "팀 비교" in labels and "정리" in labels
     assert re.search(CK.LINE_HEAD + "명단", "- **📋 명단**: CIN WR Chase") and re.search(CK.LINE_HEAD + "팀 비교", "**팀 비교** (2025 시즌 6-11 / 7-10)")
     assert CK.COVER_TALK.search("③ 위험 요소는 키 넘버 7입니다") and CK.COVER_TALK.search("8점 차 이상이면 틀린다") and not CK.COVER_TALK.search("득점 26.0점(12위·중간)")
+
+
+def test_h2h_neutral_site_is_not_home(monkeypatch):
+    """2026-12-27: 중립 구장 경기(슈퍼볼 등 · location Neutral)는 「홈에서」 전적에 넣지 않고 표에 「중립」 으로 적는다. 전체 전적·ATS 는 그대로."""
+    monkeypatch.setattr(CB, "_G", [
+        {"season": "2025", "week": "22", "game_type": "SB", "gameday": "2026-02-08", "stadium": "Allegiant Stadium", "location": "Neutral", "roof": "dome",
+         "away_team": "SF", "home_team": "KC", "away_score": "22", "home_score": "25", "result": "3", "total": "47", "spread_line": "-2", "total_line": "47.5"},
+        {"season": "2024", "week": "7", "game_type": "REG", "gameday": "2024-10-20", "stadium": "Levi's", "location": "Home", "roof": "outdoors",
+         "away_team": "KC", "home_team": "SF", "away_score": "28", "home_score": "18", "result": "-10", "total": "46", "spread_line": "1.5", "total_line": "47"},
+    ])
+    body = "\n".join(CB.h2h_block("SF", "KC"))
+    assert "전적 SF 0-2 KC(2경기)" in body and "KC 홈에서 SF 0-0 KC(0경기 · 중립 구장 1경기 제외)" in body
+    assert "Allegiant Stadium(중립 · 명목상 홈 KC · dome)" in body and "Levi's(SF 홈 · outdoors)" in body

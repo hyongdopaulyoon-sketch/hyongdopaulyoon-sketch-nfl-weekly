@@ -85,7 +85,10 @@ def h2h_block(a, h):
     if not rows:
         return hdr + [f"  ↳ {N.SEASON - H2H_SEASONS}~{N.SEASON - 1} 맞대결 없음", ""]
     wa, wl_, _ = _wl(rows, a)
-    here = [x for x in rows if x["home_team"] == h]
+    # 2026-12-27(보드 제보 · SF@KC 「KC 홈에서 SF 0-1 KC」 = 2023 슈퍼볼 Allegiant Stadium): 중립 구장(nflverse location Neutral — 슈퍼볼·해외 경기)은 명목상 홈일 뿐 → 「홈에서」 전적에서 빼고 표엔 「중립」
+    _neu = lambda x: str(x.get("location") or "").strip().lower() == "neutral"   # noqa: E731
+    here = [x for x in rows if x["home_team"] == h and not _neu(x)]
+    n_neu = sum(1 for x in rows if _neu(x))
     ha, hl_, _ = _wl(here, a)
     ats_a = [_ats(x, a) for x in rows]; ou = [_ou(x) for x in rows]
     margins = [(_f(x["result"]) if x["home_team"] == h else -_f(x["result"])) for x in rows]   # 홈(h) 기준 점수 차
@@ -104,11 +107,11 @@ def h2h_block(a, h):
         wk = {"WC": "WC", "DIV": "DIV", "CON": "CONF", "SB": "SB"}.get(x["game_type"], f"{x['week']}주")
         s = _f(x["spread_line"]); tl = _f(x["total_line"])
         ats_h = _ats(x, x["home_team"]); ou_ = _ou(x)
-        L.append(f"| {x['season']} {wk} | {x['gameday']} | {_place(x)}({x['home_team']} 홈{' · ' + x['roof'] if x.get('roof') else ''}) | "
+        L.append(f"| {x['season']} {wk} | {x['gameday']} | {_place(x)}({'중립 · 명목상 홈 ' + x['home_team'] if _neu(x) else x['home_team'] + ' 홈'}{' · ' + x['roof'] if x.get('roof') else ''}) | "
                  f"{x['away_team']} {_f(x['away_score']):g}–{_f(x['home_score']):g} {x['home_team']} | {win} {abs(r):g}점 | "
                  f"{'' if s is None else x['home_team'] + ' ' + format(-s, '+g')} → {('홈 커버' if ats_h == 'W' else '원정 커버' if ats_h == 'L' else '푸시') if ats_h else '—'} | "
                  f"{'' if tl is None else f'{tl:g}'} → {ou_ or '—'} |")
-    L += ["", f"  ↳ 요약: 전적 {a} {_rec_str(wa, wl_)} {h}({len(rows)}경기) · {h} 홈에서 {a} {_rec_str(ha, hl_)} {h}({len(here)}경기) · "
+    L += ["", f"  ↳ 요약: 전적 {a} {_rec_str(wa, wl_)} {h}({len(rows)}경기) · {h} 홈에서 {a} {_rec_str(ha, hl_)} {h}({len(here)}경기{f' · 중립 구장 {n_neu}경기 제외' if n_neu else ''}) · "
           f"{a} ATS {_cnt(ats_a, 'WLP')} · O/U {_cnt(ou, 'OUP')} · 평균 점수 차 {h} {sum(margins) / len(margins):+.1f} · 평균 총점 {sum(tots) / len(tots):.1f}"
           + (f" · 최근 3경기 총점 {' · '.join(f'{t:g}' for t in tots[-3:])}" if tots else ""), ""]
     return L
