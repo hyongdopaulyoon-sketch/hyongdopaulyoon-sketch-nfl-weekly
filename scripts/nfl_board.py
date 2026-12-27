@@ -1652,6 +1652,39 @@ def starters_out(wd, g):
     return None, ""
 
 
+def freeze_started(wd, games, inj, inact, hexv, now=None):
+    """킥오프가 지난 경기의 부상·QB(inj) · 선수 꼬리표(inact) · 육각형(hexv)을 킥오프 전 마지막 보드 값으로 돌려놓는다 → (inj, inact, hexv).
+    2026-12-27(NE@NYJ — 경기 중 다친 Geno Smith 가 「당일 비활성」 으로 수집돼 예상 선발 Klubnik · 모델 −4.5 · QB 꼭짓점 26→36 으로 바뀜).
+    킥오프 전에 만들 때마다 board_freeze.json 에 적고, 시작한 경기는 그 값을 읽는다(적힌 값이 없는 경기는 그대로)."""
+    p = os.path.join(wd, "board_freeze.json")
+    try:
+        fz = json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError):
+        fz = {}
+    old = json.dumps(fz, ensure_ascii=False, sort_keys=True)
+    now = now or datetime.now(timezone.utc)
+    inj, hexv, inact = dict(inj), dict(hexv), list(inact)
+    for g in games:
+        gk, T = f'{g["away"]}@{g["home"]}', (g["away"], g["home"])
+        try:
+            ko = datetime.strptime(g.get("kickoff_utc", ""), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if now < ko:
+            fz[gk] = {"inj": {t: inj[t] for t in T if t in inj}, "inact": [r for r in inact if r.get("game") == gk], "hex": hexv.get(gk)}
+        elif gk in fz:
+            z = fz[gk]
+            inj.update(z.get("inj") or {})
+            inact = [r for r in inact if r.get("game") != gk] + (z.get("inact") or [])
+            if z.get("hex"):
+                hexv[gk] = z["hex"]
+    if json.dumps(fz, ensure_ascii=False, sort_keys=True) != old:
+        with open(p + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+            json.dump(fz, f, ensure_ascii=False)
+        os.replace(p + ".tmp", p)
+    return inj, inact, hexv
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--week", type=int, required=True); ap.add_argument("--out")
     ap.add_argument("--hub-out", default=os.path.join(BOARD_DIR, "hub.html"))
@@ -1728,6 +1761,7 @@ def main():
     sp_ov_txt = f"스프레드 픽 {len(_spg)}건 중 A6 조건 {sp_ov}건은 A6 장부와 같은 경기(장부는 따로 — 두 줄을 합산하지 않는다)"
     _hx = os.path.join(wd, "hex.json")   # 육각형 값 — 리프레시(다이제스트)가 저장한 것만(다시 계산하면 30~60초)
     hexv = json.load(open(_hx, encoding="utf-8")) if os.path.exists(_hx) else {}
+    inj, inact, hexv = freeze_started(wd, games, inj, inact, hexv)   # 시작한 경기 = 킥오프 전 값(12/27 경기 중 부상)
     xcard, pub_body = {}, {}   # 11/15 Paul 「표하나로」 — 표 줄 아래 펼침 재료(카드 내용 · 발행문)
 
     def result_of(r, gk):
