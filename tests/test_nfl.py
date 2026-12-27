@@ -730,3 +730,16 @@ def test_repub_check_counts_espn_only_starter_out(tmp_path):
     assert pub and not need, why
     need, why, pub = RC.verdict(wd, "CLE@BAL", RC.digest_values(sec("★Jaylinn Hawkins(S · 스냅 75% · Back) · ")))
     assert need and "BAL 새로 Jaylinn Hawkins" in " ".join(why) and "CLE 1 / BAL 1 → CLE 1 / BAL 2" in " ".join(why), why
+
+
+def test_starts_phrase_uses_schedule_starter_not_dropback_leader():
+    """2026-12-27: 교체로 들어와 더 많이 던진 경기는 선발이 아니다(16주차 ARI Carson Beck — 부상·QB 줄 「선발 2경기」 vs A12 「첫 선발」)."""
+    import nfl_pull as NP
+    rows = [{"season": str(NP.SEASON), "game_type": "REG", "week": str(w), "home_score": "20", "away_team": "ARI", "home_team": "XX", "away_qb_name": q, "home_qb_name": "Someone Else"}
+            for w, q in ((11, "Josh Johnson"), (12, "Josh Johnson"), (13, "Kedon Slovis"), (15, "Kedon Slovis"))]
+    rows.append({"season": str(NP.SEASON), "game_type": "REG", "week": "16", "home_score": "", "away_team": "ARI", "home_team": "NO", "away_qb_name": "Kedon Slovis", "home_qb_name": "x"})   # 아직 안 한 경기는 세지 않는다
+    assert NP._sched_starts("ARI", "Carson Beck", rows) == 0 and NP._sched_starts("ARI", "Kedon Slovis", rows) == 2
+    assert NP._sched_starts("SEA", "Anyone", rows) is None
+    assert NP._starts_phrase(2, 0) == "올해 이 팀에서 선발 0경기 — 첫 선발 · 주로 던진 2경기(교체 출전 포함)"
+    assert NP._starts_phrase(3, 3) == "올해 이 팀에서 선발 3경기" and NP._starts_phrase(2, None) == "올해 이 팀에서 선발 2경기"
+    assert NP._starts_phrase(3, 2) == "올해 이 팀에서 선발 2경기 · 주로 던진 3경기(교체 출전 포함)"

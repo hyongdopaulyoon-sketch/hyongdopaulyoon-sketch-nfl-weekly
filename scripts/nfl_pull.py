@@ -574,6 +574,30 @@ def _recent_start_run(team, exp):
     return run
 
 
+def _sched_starts(team, exp, rows=None):
+    """일정표(nflverse games.csv home/away_qb_name = 그 경기 실제 선발) 기준 올해 이 팀에서 exp 가 선발한 경기 수. 끝난 경기에 선발 이름이 하나도 없으면 None.
+    2026-12-27(수집 세션 제보 · 16주차 ARI Carson Beck): _STARTS 는 「그 주 드롭백 최다 QB」 라 교체로 들어와 더 많이 던진 경기도 선발로 세어
+    부상·QB 줄이 「올해 이 팀에서 선발 2경기」, A12 줄(일정표 기준)은 「첫 선발」 로 서로 달랐다."""
+    if rows is None:
+        rows = rd(os.path.join(CACHE, "games.csv"))
+    n, known = 0, False
+    for g in rows:
+        if g.get("season") != str(SEASON) or g.get("game_type") != "REG" or not g.get("home_score") or not _asof_ok(g.get("week")):
+            continue
+        for sd in ("away", "home"):
+            if g.get(f"{sd}_team") == team and g.get(f"{sd}_qb_name"):
+                known = True
+                n += int(_same_person(g[f"{sd}_qb_name"], exp))
+    return n if known else None
+
+
+def _starts_phrase(n_db, n_true):
+    """「올해 이 팀에서 선발 N경기」 문구 — 일정표 선발 수(n_true)가 드롭백 최다 경기 수(n_db)와 다르면 둘 다 적는다."""
+    if n_true is None or n_true == n_db:
+        return f"올해 이 팀에서 선발 {n_db}경기"
+    return f"올해 이 팀에서 선발 {n_true}경기" + (" — 첫 선발" if n_true == 0 else "") + f" · 주로 던진 {n_db}경기(교체 출전 포함)"
+
+
 def _is_qb_return(team, exp, main):
     """예상 선발 exp 가 「주전 복귀」 인가 — 올해 시즌 주전(드롭백 최다 main)의 첫 선발보다 **먼저** 선발한 적이 있을 때만 참.
     2026-11-19(수집 세션 제보 · 11주차 백업 7팀이 「주전 복귀」 로 찍혀 N4 −4.5 가 0): 주전이 IR·결장·교체돼 뎁스차트 QB1 으로 올라온 백업은
@@ -1299,7 +1323,7 @@ def ph_injuries(week, force=False):
                     # 교체된 QB 가 최근 3경기 연속 선발이면 새 주전으로 본다 — 팀 평점에 그 QB 경기가 이미 섞여 있어 −4.5 는 과하다. 주전이 결장 중이면 그대로 백업 선발(감점).
                     note = f"QB 교체 정착 — 시즌 드롭백 최다 {main_qb[t]}(결장 아님) 대신 {exp} 가 최근 {_run}경기 연속 선발 · 새 주전으로 봄 · 감점 없음"
                 else:
-                    flag = f"백업 QB 선발 — 시즌 주전 {main_qb[t]}{(' ' + _mst) if _mst else ''} 대신 예상 선발 {exp}(뎁스차트 QB1 · 올해 이 팀에서 선발 {_n_st}경기)"
+                    flag = f"백업 QB 선발 — 시즌 주전 {main_qb[t]}{(' ' + _mst) if _mst else ''} 대신 예상 선발 {exp}(뎁스차트 QB1 · {_starts_phrase(_n_st, _sched_starts(t, exp))})"
         if qb_rep and ("Out" in qb_rep or "Doubtful" in qb_rep):
             flag = (flag + " · " if flag else "") + f"QB 보고 {qb_rep}" + (f"({use}주차 보고 — 잠정)" if use and int(use) != int(week) else "")
         # 최종 지정(Out/Q) 전엔 nflverse 가 연습 보고만 올린다 → 「Out 0」이 아니라 「미발표」(2026-10-01 PIT@CLE: 다이제스트 0, 실제 C·G·WR Out)
