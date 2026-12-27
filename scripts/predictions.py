@@ -16,7 +16,9 @@ import nfl_pull as N   # noqa: E402
 
 SEASON = N.SEASON
 HDR = ["game_id", "week", "game", "kickoff_utc", "made_at", "src", "pick", "p_pick", "score_away", "score_home",
-       "line_home", "total_line", "result", "margin_err", "total_err", "spread_hit", "total_hit", "final", "flag"]
+       "line_home", "total_line", "result", "margin_err", "total_err", "spread_hit", "total_hit", "final", "flag", "pub_stars"]
+# pub_stars(2026-12-27 보드 세션 제보): 발행문에 적힌 별 수(1~4). 발행문 확률은 정수 %(「75%」)라 p_pick 0.750 으로 저장되는데, 실제 값이 74.5~74.9% 라
+# ★★★ 로 낸 발행이 별점별 집계에서 ★★★★ 로 세졌다(12주 WAS@ARI · 13주 CIN@CLE · 16주 ARI@NO). 값이 있으면 집계는 이 별을 쓴다(없는 옛 행은 p_pick 으로).
 
 
 # ★ 승자 자신감(2026-10-05 Paul 승인) — 이길 팀 확률 구간. 2018~2025 정규시즌 시장 무비그 확률로 잰 실제 승자 적중:
@@ -31,6 +33,15 @@ def stars(p):
     if p is None:
         return 0
     return next(n for c, n in STAR_CUTS if p >= c)
+
+
+def row_stars(r):
+    """집계용 별 수 — 발행 행에 발행문 별(pub_stars)이 적혀 있으면 그 값, 없으면 p_pick 으로."""
+    try:
+        n = int(str(r.get("pub_stars") or "").strip() or 0)
+    except ValueError:
+        n = 0
+    return n if 1 <= n <= 4 else stars(N.fnum(r.get("p_pick")))
 
 
 def star_str(p):
@@ -107,7 +118,7 @@ def record(week):
 RETRO_FLAG = "소급(킥오프 전 판 값)"   # 2026-12-01: 세션 정지로 발행이 없던 경기를 킥오프 전 판 값으로 뒤늦게 발행 — 집계 포함(「킥오프 뒤」 로 시작하지 않는다) · 꼬리표로 구분
 
 
-def add_pub(week, game, pick, p, sa, sh, made_at="", flag="", line_home=None, total_line=None):
+def add_pub(week, game, pick, p, sa, sh, made_at="", flag="", line_home=None, total_line=None, pub_stars=None):
     """발행 세션 예측 한 줄(check_nfl --record 가 부른다). line_home·total_line 을 주면 games.csv 대신 그 값(소급 발행 — 킥오프 전 시장 행 라인)."""
     rows = N.rd(path(week)); keep = {(r["game"], r["src"]): r for r in rows}
     games = {f'{g["away"]}@{g["home"]}': g for g in N.rd(os.path.join(N.week_dir(week), "games.csv"))}
@@ -116,7 +127,8 @@ def add_pub(week, game, pick, p, sa, sh, made_at="", flag="", line_home=None, to
                                                     made_at=made_at or datetime.now().strftime("%m-%d %H:%M"), src="발행", pick=pick,
                                                     p_pick=f"{p:.3f}" if p is not None else "", score_away=f"{sa:.1f}" if sa is not None else "",
                                                     score_home=f"{sh:.1f}" if sh is not None else "", line_home=(line_home if line_home not in (None, "") else g.get("spread_home", "")),
-                                                    total_line=(total_line if total_line not in (None, "") else g.get("total", "")), flag=flag)
+                                                    total_line=(total_line if total_line not in (None, "") else g.get("total", "")), flag=flag,
+                                                    pub_stars=(str(int(pub_stars)) if pub_stars in (1, 2, 3, 4) else ""))
     N.wcsv(path(week), HDR, [[r.get(k, "") for k in HDR] for r in keep.values()])
 
 
@@ -211,7 +223,7 @@ def summary(rows):
         tw = sum(1 for r in xs if r["total_hit"] == "W"); tl = sum(1 for r in xs if r["total_hit"] == "L")
         st = {}
         for k in (4, 3, 2, 1):
-            ys = [r for r in xs if stars(N.fnum(r["p_pick"])) == k and r["result"] in ("W", "L")]
+            ys = [r for r in xs if row_stars(r) == k and r["result"] in ("W", "L")]
             st[k] = (sum(1 for r in ys if r["result"] == "W"), sum(1 for r in ys if r["result"] == "L"))
         out[src] = dict(n=len(xs), w=w, l=l, me=sum(me) / len(me) if me else None, te=sum(te) / len(te) if te else None, sw=sw, sl=sl, tw=tw, tl=tl,
                         stars=st, back=sum(1 for r in xs if r["made_at"].startswith("소급")))
@@ -302,7 +314,18 @@ def main():
         sub.add_parser(c).add_argument("--week", type=int, required=True)
     sub.add_parser("report").add_argument("--week", type=int, help="그 주차 줄을 시즌 위에 먼저")
     sub.add_parser("backfill").add_argument("--weeks", required=True, help="예: 1-4")
+    _ss = sub.add_parser("set-stars", help="발행 행의 발행문 별 수(pub_stars)를 적는다 — 옛 행 바로잡기용")
+    _ss.add_argument("--week", type=int, required=True); _ss.add_argument("--game", required=True); _ss.add_argument("--stars", type=int, required=True, choices=(1, 2, 3, 4))
     a = ap.parse_args()
+    if a.cmd == "set-stars":
+        rows = N.rd(path(a.week)); n = 0
+        for r in rows:
+            if r["game"] == a.game and r["src"] == "발행":
+                r["pub_stars"] = str(a.stars); n += 1
+        if n:
+            N.wcsv(path(a.week), HDR, [[r.get(k, "") for k in HDR] for r in rows])
+        print(f"set-stars week {a.week} {a.game}: {n}행 → 별 {a.stars}")
+        return
     if a.cmd == "backfill":
         lo, _, hi = a.weeks.partition("-")
         for wk in range(int(lo), int(hi or lo) + 1):

@@ -788,3 +788,20 @@ def test_espn_only_out_uses_nickname_map(tmp_path):
              ["LAC@MIA", "MIA", "Alan Herron", "OT", "Out", "Coach's Decision", "", "2026-12-27T16:35", "1", "0", ""]])
     x = {"out": "Jalen Reagor(WR · 스냅 27%) · Julius Brents(CB · ★스냅 100% · 당일 비활성)", "doubtful": "", "questionable": "Trey Moore(LB)"}
     assert NP._espn_only_out(wd, "MIA", x) == ["Alan Herron"]
+
+
+def test_pub_stars_drive_star_tally(tmp_path, monkeypatch):
+    """2026-12-27: 발행문 「75% ★★★」(실제 74.8%)는 p_pick 0.750 으로 저장돼도 별점별 집계에서 ★★★ 로 세야 한다. 별이 안 적힌 옛 행은 p_pick 으로."""
+    import predictions as PR
+    wd = tmp_path / "w"; wd.mkdir()
+    monkeypatch.setattr(PR.N, "week_dir", lambda w: str(wd)); monkeypatch.setattr(PR, "path", lambda w: str(wd / "predictions.csv"))
+    PR.N.wcsv(str(wd / "games.csv"), ["game_id", "away", "home", "kickoff_utc", "spread_home", "total"], [["g1", "ARI", "NO", "2026-12-27T18:00Z", "-7.5", "44.5"]])
+    PR.N.wcsv(str(wd / "predictions.csv"), PR.HDR, [])
+    PR.add_pub(16, "ARI@NO", "NO", 0.75, None, None, pub_stars=3)
+    r = PR.N.rd(str(wd / "predictions.csv"))[0]
+    assert r["pub_stars"] == "3" and PR.row_stars(r) == 3 and PR.stars(0.75) == 4
+    assert PR.row_stars({"p_pick": "0.750", "pub_stars": ""}) == 4 and PR.row_stars({"p_pick": "0.640"}) == 2 and PR.row_stars({"p_pick": "0.750", "pub_stars": "9"}) == 4
+    rows = [{"src": "발행", "final": "20-10", "flag": "", "result": "W", "p_pick": "0.750", "pub_stars": "3", "margin_err": "", "total_err": "", "spread_hit": "", "total_hit": "", "made_at": ""},
+            {"src": "발행", "final": "20-10", "flag": "", "result": "L", "p_pick": "0.750", "pub_stars": "", "margin_err": "", "total_err": "", "spread_hit": "", "total_hit": "", "made_at": ""}]
+    st = PR.summary(rows)["발행"]["stars"]
+    assert st[3] == (1, 0) and st[4] == (0, 1)

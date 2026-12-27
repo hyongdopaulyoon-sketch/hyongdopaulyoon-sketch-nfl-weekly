@@ -209,6 +209,7 @@ def main():
     txt = open(a.file, encoding="utf-8").read().replace("−", "-")
     secs = sections(txt)
     문제, 판단들, 방향들, 예측들, 경고, 새정보 = [], [], [], [], [], []
+    발행별 = {}   # {경기: 발행문 예측 줄에 적힌 별 수} — predictions pub_stars 로 저장(2026-12-27)
     snap = pick_snapshot(wd, txt, a.digest)
     games_by = {f'{r["away"]}@{r["home"]}': r for r in games}
     dsecs = digest_sections(snap)
@@ -304,6 +305,9 @@ def main():
             else:
                 예측들.append([k, pm.group(1), float(pm.group(2)) / 100, float(pm.group(4)) if pm.group(4) else None, float(pm.group(6)) if pm.group(6) else None, ""])
                 pline = body[pm.start():body.find("\n", pm.start()) if body.find("\n", pm.start()) > 0 else len(body)]
+                _sm = re.search(r"\d+\s*%\s*(★{1,4})", pline)   # 2026-12-27: 발행문에 적힌 별 수 — 정수 % 로는 74.8% ★★★ 와 75.2% ★★★★ 를 못 가른다
+                if _sm:
+                    발행별[k] = len(_sm.group(1))
                 mp = mkt_pred.get(k)
                 if mp and fnum(mp.get("p_pick")) is not None:
                     pm_ = fnum(mp["p_pick"]); pub = float(pm.group(2)) / 100
@@ -418,11 +422,11 @@ def main():
                     print(f"  ⏭ {k}: 킥오프 지남 — 킥오프 전 기록이 있어 유지(덮지 않음)"); continue
                 if a.retro:   # 2026-12-01 Paul 「전날 전전날 게임들도 정식으로 발행하고 복기해서 데이터 남기자」: 세션 정지로 발행이 없던 경기 — 킥오프 전 판(--digest) 값으로 쓴 발행문을 집계에 넣되 꼬리표로 구분. 라인은 킥오프 전 시장 행 값.
                     _mk = next((r for r in PR.N.rd(PR.path(a.week)) if r["game"] == k and r.get("src") == "시장"), {})
-                    PR.add_pub(a.week, k, pk, pp, sa, sh, flag=PR.RETRO_FLAG + (f" · {fl}" if fl else ""), line_home=_mk.get("line_home"), total_line=_mk.get("total_line"))
+                    PR.add_pub(a.week, k, pk, pp, sa, sh, flag=PR.RETRO_FLAG + (f" · {fl}" if fl else ""), line_home=_mk.get("line_home"), total_line=_mk.get("total_line"), pub_stars=발행별.get(k))
                     print(f"  📝 {k}: 킥오프 지남 — 소급 발행({PR.RETRO_FLAG} · 집계 포함)으로 기록, 판단·새 정보 제외"); continue
-                PR.add_pub(a.week, k, pk, pp, sa, sh, flag="킥오프 뒤·기록용(집계 제외)" + (f" · {fl}" if fl else ""))
+                PR.add_pub(a.week, k, pk, pp, sa, sh, flag="킥오프 뒤·기록용(집계 제외)" + (f" · {fl}" if fl else ""), pub_stars=발행별.get(k))
                 print(f"  📝 {k}: 킥오프 지남 — 예측만 기록용(집계 제외)으로 적음, 판단·새 정보 제외"); continue
-            PR.add_pub(a.week, k, pk, pp, sa, sh, flag=fl)
+            PR.add_pub(a.week, k, pk, pp, sa, sh, flag=fl, pub_stars=발행별.get(k))
     if a.record and 새정보:
         import picks as P
         gid_of = {f'{r["away"]}@{r["home"]}': r["game_id"] for r in games}
