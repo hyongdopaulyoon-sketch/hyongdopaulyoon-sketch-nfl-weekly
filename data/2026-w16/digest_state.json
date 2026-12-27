@@ -48,7 +48,7 @@
 "JAX@DAL": {
 "spread_home": "3.0",
 "total": "56.5",
-"ml": "-179/+150",
+"ml": "-176/+148",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -191,30 +191,6 @@
 ]
 }
 },
-"SF@KC": {
-"spread_home": "2.5",
-"total": "47.5",
-"ml": "-136/+115",
-"qb": {
-"SF": "Brock Purdy",
-"KC": "Patrick Mahomes"
-},
-"out": {
-"SF": [
-"C.J. West",
-"Deebo Samuel Sr.",
-"Deommodore Lenoir",
-"Dominick Puni",
-"Isaac Guerendo",
-"Malik Mustapha",
-"Mike Evans"
-],
-"KC": [
-"Felix Anudike-Uzomah",
-"Omarr Norman-Lott"
-]
-}
-},
 "LA@SEA": {
 "spread_home": "-3.5",
 "total": "38.5",
@@ -263,7 +239,7 @@
 },
 "TEN@LV": {
 "spread_home": "-2.5",
-"total": "51.5",
+"total": "52.5",
 "ml": "+125/-148",
 "qb": {
 "TEN": "Cam Ward",
@@ -338,6 +314,30 @@
 ]
 }
 },
+"SF@KC": {
+"spread_home": "1.5",
+"total": "47.5",
+"ml": "-136/+115",
+"qb": {
+"SF": "Brock Purdy",
+"KC": "Patrick Mahomes"
+},
+"out": {
+"SF": [
+"C.J. West",
+"Deebo Samuel Sr.",
+"Deommodore Lenoir",
+"Dominick Puni",
+"Isaac Guerendo",
+"Malik Mustapha",
+"Mike Evans"
+],
+"KC": [
+"Felix Anudike-Uzomah",
+"Omarr Norman-Lott"
+]
+}
+},
 "HOU@PHI": {
 "spread_home": "6.5",
 "total": "35.5",
@@ -395,5 +395,5 @@
 ]
 }
 },
-"_stamp": "12-27 12:28"
+"_stamp": "12-27 14:24"
 }
