@@ -47,8 +47,8 @@
 },
 "JAX@DAL": {
 "spread_home": "3.0",
-"total": "55.5",
-"ml": "-177/+149",
+"total": "56.5",
+"ml": "-179/+150",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -193,8 +193,8 @@
 },
 "TEN@LV": {
 "spread_home": "-3.0",
-"total": "51.5",
-"ml": "+133/-157",
+"total": "52.5",
+"ml": "+134/-159",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -216,7 +216,7 @@
 "SF@KC": {
 "spread_home": "2.5",
 "total": "47.5",
-"ml": "-150/+127",
+"ml": "-143/+121",
 "qb": {
 "SF": "Brock Purdy",
 "KC": "Patrick Mahomes"
@@ -394,5 +394,5 @@
 ]
 }
 },
-"_stamp": "12-27 09:04"
+"_stamp": "12-27 10:08"
 }
