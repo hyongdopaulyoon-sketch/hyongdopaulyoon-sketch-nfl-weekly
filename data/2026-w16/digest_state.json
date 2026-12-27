@@ -29,7 +29,7 @@
 "ml": "+116/-138",
 "qb": {
 "NE": "Tommy DeVito",
-"NYJ": "Geno Smith"
+"NYJ": "Cade Klubnik"
 },
 "out": {
 "NE": [
@@ -41,6 +41,7 @@
 "NYJ": [
 "Anez Cooper",
 "Dylan Parham",
+"Geno Smith",
 "Tyler Baron"
 ]
 }
@@ -209,6 +210,7 @@
 ],
 "LV": [
 "Jeremy Chinn",
+"Maxx Crosby",
 "Michael Mayer"
 ]
 }
@@ -394,5 +396,5 @@
 ]
 }
 },
-"_stamp": "12-27 11:43"
+"_stamp": "12-27 11:52"
 }
