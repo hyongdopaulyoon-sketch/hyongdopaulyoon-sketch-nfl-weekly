@@ -29,7 +29,7 @@
 "ml": "+116/-138",
 "qb": {
 "NE": "Tommy DeVito",
-"NYJ": "Cade Klubnik"
+"NYJ": "Geno Smith"
 },
 "out": {
 "NE": [
@@ -41,7 +41,6 @@
 "NYJ": [
 "Anez Cooper",
 "Dylan Parham",
-"Geno Smith",
 "Tyler Baron"
 ]
 }
@@ -49,7 +48,7 @@
 "JAX@DAL": {
 "spread_home": "3.0",
 "total": "56.5",
-"ml": "-180/+151",
+"ml": "-179/+150",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -195,7 +194,7 @@
 "TEN@LV": {
 "spread_home": "-3.0",
 "total": "52.5",
-"ml": "+133/-158",
+"ml": "+127/-151",
 "qb": {
 "TEN": "Cam Ward",
 "LV": "Fernando Mendoza"
@@ -218,7 +217,7 @@
 "SF@KC": {
 "spread_home": "2.5",
 "total": "47.5",
-"ml": "-143/+121",
+"ml": "-136/+115",
 "qb": {
 "SF": "Brock Purdy",
 "KC": "Patrick Mahomes"
@@ -396,5 +395,5 @@
 ]
 }
 },
-"_stamp": "12-27 11:52"
+"_stamp": "12-27 12:04"
 }
