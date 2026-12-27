@@ -109,7 +109,7 @@ def model_preds(week, L):
         eh = SR.DRIVES_PG * (dm[h][0] + dm[a][1] - lg) + hfa
         pm = N.norm_cdf((eh - ea) / N.SD_MARGIN)
         keep[(gk, "모델")] = {k: "" for k in PR.HDR} | dict(game_id=x["gid"], week=week, game=gk, made_at="소급(마감)", src="모델",
-                                                           pick=h if eh >= ea else a, p_pick=f"{max(pm, 1 - pm):.3f}", score_away=f"{ea:.1f}",
+                                                           pick=h if eh >= ea else a, p_pick=f"{max(pm, 1 - pm):.4f}", score_away=f"{ea:.1f}",
                                                            score_home=f"{eh:.1f}", line_home="" if x["hl"] is None else f'{x["hl"]:g}',
                                                            total_line="" if x["tot"] is None else f'{x["tot"]:g}')
         n += 1

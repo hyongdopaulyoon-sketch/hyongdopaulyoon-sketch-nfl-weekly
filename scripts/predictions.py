@@ -109,7 +109,7 @@ def record(week):
                 continue                              # 이미 시작한 경기는 새로 적지 않는다
             keep[(gk, src)] = {k: "" for k in HDR} | dict(
                 game_id=g["game_id"], week=week, game=gk, kickoff_utc=g["kickoff_utc"], made_at=datetime.now().strftime("%m-%d %H:%M"), src=src,
-                pick=x["pick"], p_pick=f'{x["p"]:.3f}' if x.get("p") is not None else "", score_away=f'{x["sa"]:.1f}', score_home=f'{x["sh"]:.1f}',
+                pick=x["pick"], p_pick=f'{x["p"]:.4f}' if x.get("p") is not None else "", score_away=f'{x["sa"]:.1f}', score_home=f'{x["sh"]:.1f}',
                 line_home=g.get("spread_home", ""), total_line=g.get("total", ""))
     N.wcsv(path(week), HDR, [[r.get(k, "") for k in HDR] for r in keep.values()])
     print(f"predictions record week {week}: {len(keep)}행")
@@ -172,7 +172,7 @@ def backfill(week):
             continue
         keep[(gk, "시장")] = {k: "" for k in HDR} | dict(
             game_id=g["game_id"], week=week, game=gk, kickoff_utc="", made_at=tag, src="시장",
-            pick=g["home_team"] if wh >= wa else g["away_team"], p_pick=f"{max(wa, wh):.3f}",
+            pick=g["home_team"] if wh >= wa else g["away_team"], p_pick=f"{max(wa, wh):.4f}",
             score_away=f"{(tot + hl) / 2:.1f}", score_home=f"{(tot - hl) / 2:.1f}", line_home=f"{hl:g}", total_line=f"{tot:g}")
         n += 1
     os.makedirs(N.week_dir(week), exist_ok=True)

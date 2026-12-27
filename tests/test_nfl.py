@@ -805,3 +805,11 @@ def test_pub_stars_drive_star_tally(tmp_path, monkeypatch):
             {"src": "발행", "final": "20-10", "flag": "", "result": "L", "p_pick": "0.750", "pub_stars": "", "margin_err": "", "total_err": "", "spread_hit": "", "total_hit": "", "made_at": ""}]
     st = PR.summary(rows)["발행"]["stars"]
     assert st[3] == (1, 0) and st[4] == (0, 1)
+
+
+def test_market_model_rows_store_four_decimals():
+    """2026-12-27(보드 제보): 시장·모델 행 p_pick 은 소수 4자리 — 0.56532 가 0.565 로 저장되면 보드 56% vs 다이제스트 57% 로 어긋난다. 발행 행(정수 %)은 3자리 그대로."""
+    import io, os, re
+    src = io.open(os.path.join(os.path.dirname(__file__), "..", "scripts", "predictions.py"), encoding="utf-8").read()
+    assert len(re.findall(r"p_pick=f.\{[^}]*:\.4f\}", src)) == 2 and len(re.findall(r"p_pick=f.\{[^}]*:\.3f\}", src)) == 1
+    assert f"{100 * float(f'{0.56532:.4f}'):.0f}" == "57" and f"{100 * float(f'{0.56532:.3f}'):.0f}" == "56"
