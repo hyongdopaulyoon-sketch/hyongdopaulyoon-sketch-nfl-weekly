@@ -71,7 +71,7 @@
 "JAX@DAL": {
 "spread_home": "3.5",
 "total": "55.5",
-"ml": "-208/+174",
+"ml": "-202/+169",
 "qb": {
 "JAX": "Trevor Lawrence",
 "DAL": "Dak Prescott"
@@ -93,7 +93,7 @@
 "WAS@MIN": {
 "spread_home": "-7.0",
 "total": "41.5",
-"ml": "+260/-321",
+"ml": "+261/-323",
 "qb": {
 "WAS": "Jayden Daniels",
 "MIN": "Kirk Cousins"
@@ -108,6 +108,7 @@
 "MIN": [
 "Andrew Van Ginkel",
 "Gavin Bartholomew",
+"James Pierre",
 "Josh Oliver",
 "Kyle Van Noy"
 ]
@@ -198,6 +199,7 @@
 "Deebo Samuel Sr.",
 "Deommodore Lenoir",
 "Dominick Puni",
+"Isaac Guerendo",
 "Malik Mustapha",
 "Mike Evans"
 ],
@@ -334,7 +336,7 @@
 "ARI@NO": {
 "spread_home": "-6.5",
 "total": "45.5",
-"ml": "+224/-273",
+"ml": "+223/-272",
 "qb": {
 "ARI": "Carson Beck",
 "NO": "Spencer Rattler"
@@ -381,5 +383,5 @@
 ]
 }
 },
-"_stamp": "12-26 15:38"
+"_stamp": "12-26 16:09"
 }
