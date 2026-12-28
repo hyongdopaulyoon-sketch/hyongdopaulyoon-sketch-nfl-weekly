@@ -280,7 +280,7 @@ def spk_short(spk):
 def tr_short(tr):
     out = []
     for p in tr.split(' / '):
-        m = re.match(r'(\w+) — (전적 [\d-]+) · (우리가 승자로 예측 [\d-]+)', p.strip())
+        m = re.match(r'(\w+) — (전적 [\d-]+) · (우리가 승자로 예측 [\d-]+(?:\([^)]*\))?)', p.strip())   # 괄호 = 시장 기대 승수(2026-12-28 Paul 「둘 다 이대로 진행해」 · 값만 · 옛 전달문엔 없음)
         out.append(f'{m.group(1)} {m.group(2)} · {m.group(3)}' if m else p.strip())
     return ' / '.join(out)
 
@@ -659,7 +659,8 @@ for key in ORDER:
         why += [m + ' ' + W + ' 쪽' for m in mlsame]
     rows.append(f'| {key} | {day} {pt} | {A} {recA} / {H} {recH} | {y25[0]} / {y25[1]} | {W} {P}% {ST} | {"소액 관심" if judge != "패스" else "패스"} | {" · ".join(why)} |')
 
-out = CFG['HEAD'] + '\n'.join(blocks) + '''
+body = re.sub(r'(?m)^(- 팀별 기록: .*시장 기대 .*)$', r'\1 · 시장 기대 = 그 경기들의 시장 확률을 더한 승수(값만)', '\n'.join(blocks), count=1)   # 뜻풀이는 파일에서 처음 나오는 곳 한 번만
+out = CFG['HEAD'] + body + '''
 | 경기 | 킥오프(PT) | 2026 전적 | 2025 시즌 | 예측(승자 % ★) | 판단 | 한 줄 이유 |
 |---|---|---|---|---|---|---|
 ''' + '\n'.join(rows) + '\n' + ('\n' + '\n'.join(recs) + '\n' if recs else '')
