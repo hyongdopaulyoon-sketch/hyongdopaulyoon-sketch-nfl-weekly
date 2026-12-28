@@ -618,6 +618,24 @@ def test_repub_check_needs_only_on_five_changes(tmp_path):
     assert out[out.index(next(x for x in out if x.startswith("- 🆕"))) + 1].startswith("- 🔁 재발행 판정")
     assert RC.annotate(L, wd, {"LA@SEA"}) == L                    # 시작한 경기는 줄 없음
 
+def test_repub_check_without_spread_pick_line(tmp_path):
+    """2026-12-28(수집 제보): 스프레드 픽 중단(12/27) 뒤 발행문·다이제스트에 그 줄이 없으면 🔁 줄에서도 뺀다(「스프레드 픽 ?」 로 나오던 것) · 네 가지 비교."""
+    import repub_check as RC
+    sec = ("## NYG@DET  Mon 12-28 20:15 ET\n- 🔮 **예측**: 이길 팀 **DET 73% ★★★** — 시장\n{sp}| 주전 결장 | Out/Doubtful 4명 | Out/Doubtful 0명 |\n"
+           "- 부상·QB NYG: 예상 QB J.J. McCarthy\n- 부상·QB DET: 예상 QB Jared Goff\n- 🔎 관찰 각도(페이퍼): A8 DET ML(-322) — 접전\n")
+    pub = "🏈 NYG@DET — Mon 12-28 17:15 PT · 판 13:43\n- 예측: 승자 DET 73% ★★★\n- 판단: 소액 관심\n{sp}"
+    wd = str(tmp_path)
+    w = lambda n, t: (tmp_path / n).write_text(t, encoding="utf-8")
+    w("DIGEST-1228-1343.md", sec.format(sp="")); w("발행-1228-1350-NYGDET-재발행.md", pub.format(sp=""))
+    ln = RC.line(wd, "NYG@DET", sec.format(sp=""))
+    assert "불필요" in ln and "네 가지 같음" in ln and "스프레드 픽" not in ln and "?" not in ln
+    ln = RC.line(wd, "NYG@DET", sec.format(sp="- 📏 스프레드 픽: 없음(걸린 조건 없음)\n"))      # 다이제스트엔 있는데 발행문에 빠졌으면 그렇게 적는다
+    assert "스프레드 픽 줄 없음" in ln and "네 가지 같음" in ln
+    w("발행-1228-1350-NYGDET-재발행.md", pub.format(sp="- 스프레드 픽: 없음\n"))
+    ln = RC.line(wd, "NYG@DET", sec.format(sp="- 📏 스프레드 픽: 없음(걸린 조건 없음)\n"))
+    assert "스프레드 픽 없음" in ln and "다섯 가지 같음" in ln
+
+
 def test_repub_check_star_edge_under_one_point(tmp_path):
     # 2026-12-26 Paul 「둘 다 이대로 진행해」: 별만 바뀌고 확률 변화가 1%p 미만(경계 걸침)이면 불필요 · 다른 사유가 있으면 같이 적는다 · 1%p 이상이면 필요
     import repub_check as RC
