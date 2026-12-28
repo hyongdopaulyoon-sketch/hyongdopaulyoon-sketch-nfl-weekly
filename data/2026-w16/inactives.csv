@@ -24,6 +24,7 @@ NYG@DET,NYG,Jevon Holland,S,Active,,,2026-12-20T20:30,0,1,89
 NYG@DET,NYG,Theo Johnson,TE,Active,,,2026-12-20T16:52,0,0,8
 NYG@DET,NYG,Xavier Gipson,WR,Active,,,2026-12-19T01:27,0,0,14
 NYG@DET,NYG,Jermaine Eluemunor,OT,Active,,,2026-12-18T21:54,0,1,100
+NYG@DET,DET,Cedrick Wilson Jr.,WR,Active,,,2026-12-28T21:41,0,0,7
 NYG@DET,DET,Lucky Jackson,WR,Active,,,2026-12-28T21:32,0,0,
 NYG@DET,DET,Payton Turner,DE,Questionable,Back,Not Specified,2026-12-28T21:10,0,0,
 NYG@DET,DET,Amon-Ra St. Brown,WR,Questionable,Ribs,Fracture,2026-12-28T21:02,0,1,71
@@ -48,7 +49,6 @@ NYG@DET,DET,Jameson Williams,WR,Active,,,2026-12-21T04:43,0,1,80
 NYG@DET,DET,Jahmyr Gibbs,RB,Active,,,2026-12-21T04:27,0,1,72
 NYG@DET,DET,Christian Izien,S,Questionable,Quadriceps,Not Specified,2026-12-21T03:46,0,0,5
 NYG@DET,DET,Seth McLaughlin,C,Active,,,2026-12-19T02:47,0,0,
-NYG@DET,DET,Keith Abney II,CB,Active,,,2026-12-14T16:31,0,0,1
 HOU@PHI,HOU,Henry To'oTo'o,LB,InGame,Hand,Not Specified,2026-12-28T18:30,0,1,88
 HOU@PHI,HOU,Tommy Togiai,DT,InGame,Hip,Not Specified,2026-12-28T18:30,0,1,78
 HOU@PHI,HOU,Marlin Klein,TE,InGame,Concussion,Concussion,2026-12-28T18:30,0,0,39
@@ -201,6 +201,7 @@ BUF@DEN,DEN,Eyioma Uwazurike,DE,Active,,,2026-12-23T23:19,0,0,39
 BUF@DEN,DEN,Devon Key,S,Active,,,2026-12-17T22:16,0,0,28
 BUF@DEN,DEN,Caleb Lohner,TE,Out,IR · Foot,Surgery,2026-12-10T00:06,0,0,
 BUF@DEN,DEN,Sai'vion Jones,DE,Out,IR · Hamstring,Not Specified,2026-11-27T02:24,0,0,
+LA@SEA,LA,David Quessenberry,OT,Questionable,Shin,,2026-12-28T21:42,0,1,100
 LA@SEA,LA,Colby Parkinson,TE,Questionable,Hip,,2026-12-28T21:33,0,1,75
 LA@SEA,LA,Omar Speights,LB,InGame,Knee - MCL,Sprain,2026-12-28T18:34,0,0,
 LA@SEA,LA,Maximus Pulley,S,Active,,,2026-12-28T18:34,0,0,
@@ -219,13 +220,12 @@ LA@SEA,LA,Konata Mumpfield,WR,Active,,,2026-12-26T06:19,0,1,90
 LA@SEA,LA,Matthew Stafford,QB,Active,,,2026-12-26T06:15,0,1,100
 LA@SEA,LA,Kyren Williams,RB,Active,,,2026-12-26T05:46,0,1,61
 LA@SEA,LA,Blake Corum,RB,Active,,,2026-12-26T05:20,0,0,55
-LA@SEA,LA,Emmanuel Forbes Jr.,CB,Questionable,Elbow,Not Specified,2026-12-26T02:00,0,1,76
+LA@SEA,LA,Emmanuel Forbes Jr.,CB,Questionable,Elbow,Dislocated,2026-12-26T02:00,0,1,76
 LA@SEA,LA,Myles Garrett,DE,Active,,,2026-12-25T23:59,0,0,54
 LA@SEA,LA,Josh Wallace,CB,Active,,,2026-12-24T00:36,0,1,97
 LA@SEA,LA,Byron Young,LB,Active,,,2026-12-24T00:33,0,1,77
 LA@SEA,LA,Trent McDuffie,CB,Active,,,2026-12-18T23:57,0,1,100
 LA@SEA,LA,Warren McClendon Jr.,OT,Out,IR · Triceps,Ruptured,2026-12-17T01:58,0,1,100
-LA@SEA,LA,Puka Nacua,WR,Out,IR · Knee - MCL,Surgery,2026-12-14T22:39,0,0,
 LA@SEA,SEA,Josh Jobe,CB,InGame,Knee - MCL,Sprain,2026-12-28T18:43,0,1,72
 LA@SEA,SEA,Irv Charles,WR,InGame,Ribs,Not Specified,2026-12-28T18:43,0,0,2
 LA@SEA,SEA,Bobby Hart,OT,Active,,,2026-12-28T18:43,0,0,
@@ -428,6 +428,7 @@ LAC@MIA,LAC,Khalil Mack,LB,Active,,,2026-12-19T04:23,0,1,65
 LAC@MIA,LAC,Del'Shawn Phillips,LB,Active,,,2026-12-19T04:18,0,1,70
 LAC@MIA,LAC,Elijah Molden,CB,Active,,,2026-12-19T04:15,0,1,98
 LAC@MIA,LAC,Marlowe Wax,LB,Active,,,2026-12-19T04:11,0,0,54
+LAC@MIA,MIA,Malik Willis,QB,InGame,Abdomen,Surgery,2026-12-28T22:05,0,1,100
 LAC@MIA,MIA,Jonah Savaiinaea,G,InGame,Ankle,Not Specified,2026-12-28T18:35,0,1,78
 LAC@MIA,MIA,Jalen Reagor,WR,InGame,Groin,Not Specified,2026-12-28T18:35,0,0,32
 LAC@MIA,MIA,Zayne Anderson,S,InGame,Neck,Not Specified,2026-12-28T18:35,0,1,64
@@ -435,7 +436,6 @@ LAC@MIA,MIA,JuJu Brents,CB,InGame,Knee,Not Specified,2026-12-28T18:35,0,1,100
 LAC@MIA,MIA,Alan Herron,OT,Active,,,2026-12-28T18:35,0,0,
 LAC@MIA,MIA,Brady Cook,QB,Active,,,2026-12-28T18:35,0,0,
 LAC@MIA,MIA,Tre Watson,TE,Active,,,2026-12-28T18:09,0,0,
-LAC@MIA,MIA,Malik Willis,QB,Questionable,Groin,,2026-12-28T17:50,0,1,100
 LAC@MIA,MIA,Jaylen Wright,RB,Active,,,2026-12-28T17:20,0,0,31
 LAC@MIA,MIA,Daniel Carlson,PK,Active,,,2026-12-28T04:01,0,0,
 LAC@MIA,MIA,Greg Dulcich,TE,Active,,,2026-12-28T02:11,0,1,64
@@ -453,6 +453,7 @@ LAC@MIA,MIA,AJ Henning,WR,Active,,,2026-12-27T00:21,0,0,6
 LAC@MIA,MIA,Dante Trader Jr.,S,Active,,,2026-12-25T22:48,0,1,70
 LAC@MIA,MIA,Jalen Tolbert,WR,Active,,,2026-12-23T01:47,0,0,25
 LAC@MIA,MIA,Christian Haynes,G,Active,,,2026-12-21T17:33,0,0,44
+ARI@NO,ARI,Carson Beck,QB,Active,,,2026-12-28T21:39,0,1,73
 ARI@NO,ARI,Jon Gaines II,G,InGame,Ankle,Not Specified,2026-12-28T21:35,0,0,52
 ARI@NO,ARI,Wydett Williams Jr.,S,InGame,Knee,Not Specified,2026-12-28T18:19,0,1,94
 ARI@NO,ARI,Karson Sharar,LB,InGame,Concussion,Concussion,2026-12-28T18:19,0,0,
@@ -463,7 +464,6 @@ ARI@NO,ARI,Joey Aguilar,QB,Active,,,2026-12-28T18:19,0,0,
 ARI@NO,ARI,Reggie Virgil,WR,Active,,,2026-12-28T17:35,0,1,76
 ARI@NO,ARI,Chad Ryland,PK,Active,,,2026-12-28T03:06,0,0,
 ARI@NO,ARI,Tyler Allgeier,RB,Active,,,2026-12-27T23:46,0,1,65
-ARI@NO,ARI,Carson Beck,QB,Active,,,2026-12-27T23:36,0,1,73
 ARI@NO,ARI,Harrison Wallace III,WR,Active,,,2026-12-27T23:29,0,1,82
 ARI@NO,ARI,Trey McBride,TE,Active,,,2026-12-27T23:10,0,1,87
 ARI@NO,ARI,Jeremiyah Love,RB,Active,,,2026-12-27T23:06,0,0,48
@@ -579,7 +579,7 @@ CAR@PIT,CAR,John Metchie III,WR,Active,,,2026-12-21T02:07,0,0,32
 CAR@PIT,CAR,Feleipe Franks,TE,Out,IR · Wrist,Not Specified,2026-12-20T00:55,0,0,1
 CAR@PIT,CAR,Derrick Brown,DT,Active,,,2026-12-18T22:17,0,1,67
 CAR@PIT,CAR,Xavier Legette,WR,Out,IR · Knee,Not Specified,2026-12-17T17:28,0,0,
-CAR@PIT,PIT,Mason Rudolph,QB,InGame,Hamstring,Strain,2026-12-28T18:41,0,1,100
+CAR@PIT,PIT,Mason Rudolph,QB,InGame,Hamstring,Strain,2026-12-28T21:58,0,1,100
 CAR@PIT,PIT,Cooper Rush,QB,Active,,,2026-12-28T18:41,0,0,
 CAR@PIT,PIT,Dean Lowry,DE,Active,,,2026-12-28T18:41,0,0,
 CAR@PIT,PIT,Eli Heidenreich,RB,Active,,,2026-12-28T18:41,0,0,
@@ -807,6 +807,7 @@ JAX@DAL,DAL,Jonathan Mingo,WR,Active,,,2026-12-19T01:34,0,0,8
 JAX@DAL,DAL,Hunter Luepke,FB,Active,,,2026-12-09T02:52,0,0,20
 JAX@DAL,DAL,Sam Howell,QB,Active,,,2026-12-08T17:03,0,0,14
 JAX@DAL,DAL,Jaishawn Barham,LB,Active,,,2026-12-08T12:16,0,0,38
+LA@SEA,LA,Puka Nacua,WR,Out,IR · Knee - MCL,Surgery,2026-12-14T22:39,0,0,
 NYG@DET,DET,Joe Bachie,LB,Out,IR · Knee,Not Specified,2026-12-13T00:31,0,0,
 ARI@NO,ARI,Teagan Quitoriano,TE,Out,IR · Hamstring,Not Specified,2026-12-22T23:24,0,0,5
 JAX@DAL,DAL,T.J. Bass,G,Out,IR · Knee,Surgery,2026-12-08T01:09,0,1,100
