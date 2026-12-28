@@ -880,3 +880,10 @@ def test_spread_pick_stopped_after_1227():
     import board_phone as BP   # 핸드폰 카드: 칸이 빠지면 뒤 칸 이름·자리도 당겨진다(열 순서로 붙으므로)
     assert 'td:nth-child(10)::before{content:"스프레드 픽"}' in BP.css(True) and 'td:nth-child(11)::before{content:"결과"}' in BP.css(True)
     assert 'td:nth-child(10)::before{content:"결과"}' in BP.css(False) and "스프레드 픽" not in BP.css(False) and '"vd vd"' in BP.css(False)
+
+
+def test_a6_retired():
+    """2026-12-27 Paul 「A6 종결하자」 — 새 행을 만들지 않고 경기 단위 성적에서 빠지며 판정 글이 폐기로 나온다."""
+    import picks as P
+    assert "A6" in P.RETIRED_KEYS and P.ANGLE_VERDICT["A6"].startswith("폐기")
+    assert not {"A7", "A8", "A9", "A11", "A12", "A13", "A14"} & set(P.RETIRED_KEYS)
