@@ -1,55 +1,4 @@
 ﻿game,team,player,pos,status,reason,detail,announced_utc,official,star,snap_pct
-TEN@LV,TEN,Cor'Dale Flott,CB,Questionable,Concussion,Concussion,2026-12-27T22:45,1,1,99
-TEN@LV,TEN,Alontae Taylor,CB,Questionable,Concussion,Concussion,2026-12-27T20:38,1,0,
-TEN@LV,TEN,Chandler Zavala,G,Out,Coach's Decision,Not Specified,2026-12-27T19:40,1,1,100
-TEN@LV,TEN,Carnell Tate,WR,Out,Ankle,Sprain,2026-12-27T19:40,1,1,71
-TEN@LV,TEN,Corey Thornton,CB,Out,Coach's Decision,Not Specified,2026-12-27T19:40,1,0,
-TEN@LV,TEN,Truman Jones,DE,Out,Hamstring,Not Specified,2026-12-27T19:40,1,0,2
-TEN@LV,TEN,John Franklin-Myers,DE,Out,Concussion,Concussion,2026-12-27T19:40,1,0,43
-TEN@LV,TEN,DeMonte Capehart,DT,Out,Coach's Decision,Not Specified,2026-12-27T19:40,1,0,
-TEN@LV,TEN,Brandon Crenshaw-Dickson,OT,Out,Coach's Decision,Not Specified,2026-12-27T19:40,1,0,35
-TEN@LV,TEN,James Williams Sr.,LB,Out,IR · Hamstring,Not Specified,2026-12-27T01:33,1,0,
-TEN@LV,TEN,Tommy Townsend,P,Out,IR · Achilles,Not Specified,2026-12-27T01:31,1,0,
-TEN@LV,TEN,Kalel Mullings,RB,Active,,,2026-12-26T23:31,1,0,
-TEN@LV,TEN,Tyren Montgomery,WR,Active,,,2026-12-26T23:25,1,0,
-TEN@LV,TEN,Xavier Restrepo,WR,Active,,,2026-12-25T20:38,1,1,68
-TEN@LV,TEN,Elic Ayomanor,WR,Active,,,2026-12-25T20:14,1,1,80
-TEN@LV,TEN,Jackson Slater,G,Out,IR · Foot,Not Specified,2026-12-24T00:49,1,0,
-TEN@LV,TEN,Wan'Dale Robinson,WR,Out,IR · Ankle,Not Specified,2026-12-23T17:41,1,0,
-TEN@LV,TEN,Nicholas Singleton,RB,Active,,,2026-12-23T01:34,1,0,7
-TEN@LV,TEN,Joey Slye,PK,Active,,,2026-12-22T03:07,1,0,
-TEN@LV,TEN,Daniel Bellinger,TE,Active,,,2026-12-22T02:42,1,0,47
-TEN@LV,TEN,Calvin Ridley,WR,Active,,,2026-12-22T02:32,1,0,41
-TEN@LV,TEN,Tatum Bethune,LB,Active,,,2026-12-21T17:45,1,0,
-TEN@LV,TEN,Gunnar Helm,TE,Active,,,2026-12-21T01:10,1,1,85
-TEN@LV,TEN,Cam Ward,QB,Active,,,2026-12-21T01:02,1,1,100
-TEN@LV,TEN,Tony Pollard,RB,Active,,,2026-12-21T00:56,1,1,92
-TEN@LV,LV,Kwity Paye,DE,Questionable,Oblique,Not Specified,2026-12-27T23:19,1,1,72
-TEN@LV,LV,Ian Thomas,TE,InGame,Head,Not Specified,2026-12-27T23:14,1,0,46
-TEN@LV,LV,Tyler Linderbaum,C,Questionable,Elbow,,2026-12-27T23:04,1,1,100
-TEN@LV,LV,Mike Washington Jr.,RB,InGame,Concussion,Concussion,2026-12-27T22:44,1,0,29
-TEN@LV,LV,Taron Johnson,CB,Questionable,Concussion,Concussion,2026-12-27T22:08,1,1,82
-TEN@LV,LV,Maxx Crosby,DE,Out,Shoulder,Not Specified,2026-12-27T19:39,1,1,86
-TEN@LV,LV,Dont'e Thornton Jr.,WR,Out,Coach's Decision,Not Specified,2026-12-27T19:38,1,0,
-TEN@LV,LV,JJ Pegues,DT,Out,Coach's Decision,Not Specified,2026-12-27T19:38,1,0,
-TEN@LV,LV,Darrell Luter Jr.,CB,Out,Coach's Decision,Not Specified,2026-12-27T19:38,1,0,
-TEN@LV,LV,Michael Mayer,TE,Out,Knee,Not Specified,2026-12-27T19:38,1,1,77
-TEN@LV,LV,Thomas Booker IV,DT,Out,Coach's Decision,Not Specified,2026-12-27T19:38,1,0,38
-TEN@LV,LV,Jeremy Chinn,S,Out,Back,Not Specified,2026-12-27T19:38,1,1,85
-TEN@LV,LV,Folorunso Fatukasi,DT,Active,,,2026-12-26T00:41,1,0,45
-TEN@LV,LV,Adam Butler,DT,Active,,,2026-12-26T00:41,1,0,55
-TEN@LV,LV,Brock Bowers,TE,Active,,,2026-12-24T22:04,1,1,68
-TEN@LV,LV,Bryce Cabeldue,G,Active,,,2026-12-24T01:28,1,0,46
-TEN@LV,LV,Trey Zuhn III,C,Active,,,2026-12-24T01:08,1,1,68
-TEN@LV,LV,Jack Bech,WR,Active,,,2026-12-23T22:38,1,0,41
-TEN@LV,LV,Aidan O'Connell,QB,Active,,,2026-12-23T20:04,1,0,21
-TEN@LV,LV,Matt Gay,PK,Active,,,2026-12-22T02:00,1,0,
-TEN@LV,LV,Jalen Nailor,WR,Active,,,2026-12-22T01:49,1,1,64
-TEN@LV,LV,Carter Runyon,TE,Active,,,2026-12-21T17:28,1,0,11
-TEN@LV,LV,Dalton Johnson,S,Active,,,2026-12-21T17:28,1,0,
-TEN@LV,LV,Tre Tucker,WR,Active,,,2026-12-21T02:57,1,1,65
-TEN@LV,LV,Fernando Mendoza,QB,Active,,,2026-12-21T02:06,1,1,93
-TEN@LV,LV,Ashton Jeanty,RB,Active,,,2026-12-21T01:11,1,1,66
 SF@KC,SF,Dre Greenlaw,LB,Active,,,2026-12-27T20:05,1,1,80
 SF@KC,SF,Dominick Puni,G,Out,Knee,Not Specified,2026-12-27T20:02,1,1,97
 SF@KC,SF,Kurtis Rourke,QB,Out,Coach's Decision,Not Specified,2026-12-27T20:02,1,0,
@@ -200,6 +149,9 @@ LAC@MIA,MIA,Daniel Carlson,PK,Active,,,2026-12-22T21:26,1,0,
 LAC@MIA,MIA,Greg Dulcich,TE,Active,,,2026-12-22T02:11,1,1,62
 LAC@MIA,MIA,Christian Haynes,G,Active,,,2026-12-21T17:33,1,0,
 LAC@MIA,MIA,Marcellas Dial Jr.,CB,Active,,,2026-12-21T17:33,1,0,
+ARI@NO,ARI,Tyler Allgeier,RB,Active,,,2026-12-27T23:46,1,1,73
+ARI@NO,ARI,Carson Beck,QB,Active,,,2026-12-27T23:36,1,0,46
+ARI@NO,ARI,Harrison Wallace III,WR,Active,,,2026-12-27T23:29,1,1,62
 ARI@NO,ARI,Trey McBride,TE,Active,,,2026-12-27T23:10,1,1,91
 ARI@NO,ARI,Jeremiyah Love,RB,Active,,,2026-12-27T23:06,1,0,
 ARI@NO,ARI,Josh Sweat,LB,Questionable,Foot,Not Specified,2026-12-27T21:08,1,1,61
@@ -216,15 +168,14 @@ ARI@NO,ARI,Kedon Slovis,QB,Out,Abdomen,Not Specified,2026-12-27T16:33,1,0,57
 ARI@NO,ARI,Joey Aguilar,QB,Out,Coach's Decision,Not Specified,2026-12-27T16:33,1,0,
 ARI@NO,ARI,Phillip Dorsett II,WR,Active,,,2026-12-27T01:09,1,0,8
 ARI@NO,ARI,Cody Simon,LB,Active,,,2026-12-25T22:27,1,0,12
-ARI@NO,ARI,Tyler Allgeier,RB,Active,,,2026-12-25T20:46,1,1,73
 ARI@NO,ARI,Isaac Seumalo,G,Active,,,2026-12-24T23:07,1,1,95
 ARI@NO,ARI,Jayden Williams,OT,Out,IR · Knee,Surgery,2026-12-24T01:00,1,1,79
 ARI@NO,ARI,L.J. Collier,DE,Out,IR · Knee,Not Specified,2026-12-24T01:00,1,0,35
 ARI@NO,ARI,Hjalte Froholdt,C,Out,IR · Knee,Not Specified,2026-12-24T00:58,1,1,68
 ARI@NO,ARI,Teagan Quitoriano,TE,Out,IR · Hamstring,Not Specified,2026-12-22T23:24,1,0,5
 ARI@NO,ARI,Elijah Higgins,TE,Active,,,2026-12-22T03:59,1,0,48
-ARI@NO,ARI,Simi Fehoko,WR,Active,,,2026-12-22T03:50,1,1,84
-ARI@NO,ARI,Bam Knight,RB,Active,,,2026-12-22T03:39,1,0,
+ARI@NO,NO,Alvin Kamara,RB,Active,,,2026-12-27T23:52,1,0,12
+ARI@NO,NO,Juwan Johnson,TE,Active,,,2026-12-27T23:41,1,0,52
 ARI@NO,NO,Nathan Shepherd,DT,Out,Coach's Decision,Not Specified,2026-12-27T16:35,1,0,
 ARI@NO,NO,Asim Richards,OT,Out,Coach's Decision,Not Specified,2026-12-27T16:35,1,0,
 ARI@NO,NO,Tyler Shough,QB,Out,Shoulder - AC Joint,Sprain,2026-12-27T16:35,1,0,
@@ -242,9 +193,7 @@ ARI@NO,NO,Jordyn Tyson,WR,Active,,,2026-12-24T19:21,1,1,67
 ARI@NO,NO,Spencer Rattler,QB,Active,,,2026-12-23T00:30,1,1,100
 ARI@NO,NO,Charlie Smyth,PK,Active,,,2026-12-22T03:50,1,0,
 ARI@NO,NO,Noah Fant,TE,Active,,,2026-12-22T02:14,1,0,44
-ARI@NO,NO,Alvin Kamara,RB,Active,,,2026-12-22T02:06,1,0,12
 ARI@NO,NO,Devaughn Vele,WR,Active,,,2026-12-21T16:11,1,1,90
-ARI@NO,NO,Juwan Johnson,TE,Active,,,2026-12-21T03:03,1,0,52
 ARI@NO,NO,Audric Estime,RB,Active,,,2026-12-21T02:34,1,0,41
 ARI@NO,NO,Travis Etienne Jr.,RB,Active,,,2026-12-21T01:55,1,0,47
 ARI@NO,NO,Chris Olave,WR,Active,,,2026-12-21T00:06,1,1,86
@@ -325,6 +274,7 @@ CAR@PIT,CAR,Tommy Tremble,TE,Active,,,2026-12-21T01:48,1,1,81
 CAR@PIT,CAR,Feleipe Franks,TE,Out,IR · Wrist,Not Specified,2026-12-20T00:55,1,0,1
 CAR@PIT,CAR,Derrick Brown,DT,Active,,,2026-12-18T22:17,1,1,67
 CAR@PIT,CAR,Xavier Legette,WR,Out,IR · Knee,Not Specified,2026-12-17T17:28,1,0,
+CAR@PIT,PIT,Germie Bernard,WR,Active,,,2026-12-27T23:38,1,1,82
 CAR@PIT,PIT,DK Metcalf,WR,Active,,,2026-12-27T22:32,1,1,92
 CAR@PIT,PIT,Rico Dowdle,RB,Active,,,2026-12-27T22:27,1,0,33
 CAR@PIT,PIT,Jaylen Warren,RB,Active,,,2026-12-27T22:21,1,1,63
@@ -349,7 +299,7 @@ CAR@PIT,PIT,Max Hurleman,WR,Active,,,2026-12-23T02:25,1,0,14
 CAR@PIT,PIT,Roman Wilson,WR,Active,,,2026-12-23T02:22,1,0,16
 CAR@PIT,PIT,Esezi Otomewo,DT,Active,,,2026-12-21T17:41,1,0,16
 CAR@PIT,PIT,Michael Pittman Jr.,WR,Active,,,2026-12-21T04:51,1,0,35
-CAR@PIT,PIT,Germie Bernard,WR,Active,,,2026-12-21T03:11,1,1,82
+CLE@BAL,CLE,Shedeur Sanders,QB,Active,,,2026-12-27T23:48,1,1,100
 CLE@BAL,CLE,Harold Fannin Jr.,TE,Active,,,2026-12-27T22:56,1,1,83
 CLE@BAL,CLE,Denzel Boston,WR,Active,,,2026-12-27T22:51,1,0,51
 CLE@BAL,CLE,Quinshon Judkins,RB,Active,,,2026-12-27T22:44,1,1,63
@@ -374,7 +324,7 @@ CLE@BAL,CLE,Emmanuel McNeil-Warren,S,Active,,,2026-12-25T19:55,1,0,55
 CLE@BAL,CLE,KC Concepcion,WR,Active,,,2026-12-25T19:36,1,1,77
 CLE@BAL,CLE,Mason Graham,DT,Active,,,2026-12-24T23:09,1,1,65
 CLE@BAL,CLE,Tylan Wallace,WR,Active,,,2026-12-23T02:06,1,0,39
-CLE@BAL,CLE,Andre Szmyt,PK,Active,,,2026-12-22T03:43,1,0,
+CLE@BAL,BAL,Justice Hill,RB,Active,,,2026-12-27T23:24,1,0,44
 CLE@BAL,BAL,Derrick Henry,RB,Active,,,2026-12-27T23:03,1,0,55
 CLE@BAL,BAL,Zay Flowers,WR,Active,,,2026-12-27T22:00,1,1,83
 CLE@BAL,BAL,Kaimon Rucker,LB,Questionable,Concussion,Concussion,2026-12-27T20:40,1,0,7
@@ -399,57 +349,108 @@ CLE@BAL,BAL,Ethan Burke,LB,Active,,,2026-12-24T20:58,1,0,40
 CLE@BAL,BAL,Calais Campbell,DE,Active,,,2026-12-24T20:58,1,0,47
 CLE@BAL,BAL,Ja'Kobi Lane,WR,Active,,,2026-12-24T15:32,1,1,61
 CLE@BAL,BAL,Matt Hibner,TE,Active,,,2026-12-22T03:09,1,0,59
-CLE@BAL,BAL,Tyler Loop,PK,Active,,,2026-12-22T02:52,1,0,
-JAX@DAL,JAX,Zach Durfee,DE,Out,IR · Oblique,Not Specified,2026-12-26T05:21,0,0,
-JAX@DAL,JAX,Jalen McLeod,LB,Active,,,2026-12-26T05:18,0,0,4
-JAX@DAL,JAX,Quinn Ewers,QB,Active,,,2026-12-26T01:52,0,1,100
-JAX@DAL,JAX,LeQuint Allen Jr.,RB,Out,Shoulder,Not Specified,2026-12-26T00:11,0,0,17
-JAX@DAL,JAX,Travis Hunter,WR,Questionable,Thumb,Not Specified,2026-12-26T00:25,0,1,99
-JAX@DAL,JAX,Antonio Johnson,S,Active,,,2026-12-26T00:12,0,1,100
-JAX@DAL,JAX,Bhayshul Tuten,RB,Active,,,2026-12-26T00:07,0,0,53
-JAX@DAL,JAX,Chris Rodriguez Jr.,RB,Active,,,2026-12-24T21:17,0,0,20
-JAX@DAL,JAX,Trevor Lawrence,QB,Active,,,2026-12-24T19:52,0,1,100
-JAX@DAL,JAX,Kaevon Merriweather,S,Active,,,2026-12-24T01:41,0,0,
-JAX@DAL,JAX,Ameer Abdullah,RB,Active,,,2026-12-23T01:57,0,0,25
-JAX@DAL,JAX,Cole Van Lanen,OT,Out,IR · Ankle,Surgery,2026-12-22T21:17,0,1,78
-JAX@DAL,JAX,Cam Little,PK,Active,,,2026-12-22T02:26,0,0,
-JAX@DAL,JAX,J.K. Dobbins,RB,Active,,,2026-12-22T01:35,0,0,26
-JAX@DAL,JAX,Josh Cameron,WR,Active,,,2026-12-22T01:03,0,1,75
-JAX@DAL,JAX,Bryan Thomas Jr.,DE,Active,,,2026-12-21T17:24,0,0,17
-JAX@DAL,JAX,CJ Williams,WR,Active,,,2026-12-21T17:24,0,0,6
-JAX@DAL,JAX,Jalen Huskey,S,Active,,,2026-12-21T17:24,0,0,
-JAX@DAL,JAX,Albert Regis,DT,Active,,,2026-12-21T17:24,0,0,
-JAX@DAL,JAX,Brenton Strange,TE,Active,,,2026-12-21T05:13,0,1,73
-JAX@DAL,JAX,Jakobi Meyers,WR,Active,,,2026-12-21T05:07,0,1,85
-JAX@DAL,JAX,Brian Thomas Jr.,WR,Active,,,2026-12-21T03:57,0,0,53
-JAX@DAL,JAX,Parker Washington,WR,Active,,,2026-12-21T01:52,0,1,64
-JAX@DAL,JAX,Daniel Faalele,G,Questionable,Ankle,Not Specified,2026-12-20T20:46,0,1,81
-JAX@DAL,JAX,Dennis Gardeck,LB,Active,,,2026-12-18T20:50,0,0,34
-JAX@DAL,DAL,Tyler Goodson,RB,Questionable,Knee - ACL + MCL,Sprain,2026-12-26T22:54,0,0,
-JAX@DAL,DAL,Camden Brown,WR,Out,IR · Collarbone,Not Specified,2026-12-26T19:13,0,0,16
-JAX@DAL,DAL,Shavon Revel Jr.,CB,Active,,,2026-12-26T05:25,0,0,37
-JAX@DAL,DAL,Cobie Durant,CB,Active,,,2026-12-26T02:28,0,1,79
-JAX@DAL,DAL,Otito Ogbonnia,DT,Questionable,Ankle,Not Specified,2026-12-23T23:19,0,0,44
-JAX@DAL,DAL,Brevyn Spann-Ford,TE,Active,,,2026-12-23T20:23,0,1,78
-JAX@DAL,DAL,DaRon Bland,CB,Out,IR · Ankle,Sprain,2026-12-23T19:23,0,0,
-JAX@DAL,DAL,Jake Ferguson,TE,Out,IR · Knee - MCL,Surgery,2026-12-23T18:10,0,0,
-JAX@DAL,DAL,Luke Schoonmaker,TE,Active,,,2026-12-23T02:50,0,0,19
-JAX@DAL,DAL,KaVontae Turpin,WR,Active,,,2026-12-23T02:46,0,0,12
-JAX@DAL,DAL,Brandon Aubrey,PK,Active,,,2026-12-22T03:59,0,0,
-JAX@DAL,DAL,Ryan Flournoy,WR,Active,,,2026-12-22T01:16,0,1,75
-JAX@DAL,DAL,Justin Barron,LB,Active,,,2026-12-21T17:12,0,0,16
-JAX@DAL,DAL,Elijah Klein,G,Active,,,2026-12-21T17:12,0,0,
-JAX@DAL,DAL,Alijah Clark,S,Active,,,2026-12-21T17:12,0,0,
-JAX@DAL,DAL,Dak Prescott,QB,Active,,,2026-12-21T03:36,0,1,95
-JAX@DAL,DAL,George Pickens,WR,Active,,,2026-12-21T03:30,0,1,75
-JAX@DAL,DAL,CeeDee Lamb,WR,Active,,,2026-12-21T03:24,0,1,86
-JAX@DAL,DAL,Javonte Williams,RB,Active,,,2026-12-21T03:18,0,1,79
-JAX@DAL,DAL,Jonathan Mingo,WR,Active,,,2026-12-19T01:34,0,0,9
-JAX@DAL,DAL,Hunter Luepke,FB,Active,,,2026-12-09T02:52,0,0,23
-JAX@DAL,DAL,Sam Howell,QB,Active,,,2026-12-08T17:03,0,0,14
-JAX@DAL,DAL,Jaishawn Barham,LB,Active,,,2026-12-08T12:16,0,0,33
-JAX@DAL,DAL,Devin Moore,CB,Active,,,2026-12-08T12:16,0,0,
-JAX@DAL,DAL,T.J. Bass,G,Out,IR · Knee,Surgery,2026-12-08T01:09,0,1,100
+TEN@LV,TEN,Cor'Dale Flott,CB,Questionable,Concussion,Concussion,2026-12-27T22:45,1,1,99
+TEN@LV,TEN,Alontae Taylor,CB,Questionable,Concussion,Concussion,2026-12-27T20:38,1,0,
+TEN@LV,TEN,Chandler Zavala,G,Out,Coach's Decision,Not Specified,2026-12-27T19:40,1,1,100
+TEN@LV,TEN,Carnell Tate,WR,Out,Ankle,Sprain,2026-12-27T19:40,1,1,71
+TEN@LV,TEN,Corey Thornton,CB,Out,Coach's Decision,Not Specified,2026-12-27T19:40,1,0,
+TEN@LV,TEN,Truman Jones,DE,Out,Hamstring,Not Specified,2026-12-27T19:40,1,0,2
+TEN@LV,TEN,John Franklin-Myers,DE,Out,Concussion,Concussion,2026-12-27T19:40,1,0,43
+TEN@LV,TEN,DeMonte Capehart,DT,Out,Coach's Decision,Not Specified,2026-12-27T19:40,1,0,
+TEN@LV,TEN,Brandon Crenshaw-Dickson,OT,Out,Coach's Decision,Not Specified,2026-12-27T19:40,1,0,35
+TEN@LV,TEN,James Williams Sr.,LB,Out,IR · Hamstring,Not Specified,2026-12-27T01:33,1,0,
+TEN@LV,TEN,Tommy Townsend,P,Out,IR · Achilles,Not Specified,2026-12-27T01:31,1,0,
+TEN@LV,TEN,Kalel Mullings,RB,Active,,,2026-12-26T23:31,1,0,
+TEN@LV,TEN,Tyren Montgomery,WR,Active,,,2026-12-26T23:25,1,0,
+TEN@LV,TEN,Xavier Restrepo,WR,Active,,,2026-12-25T20:38,1,1,68
+TEN@LV,TEN,Elic Ayomanor,WR,Active,,,2026-12-25T20:14,1,1,80
+TEN@LV,TEN,Jackson Slater,G,Out,IR · Foot,Not Specified,2026-12-24T00:49,1,0,
+TEN@LV,TEN,Wan'Dale Robinson,WR,Out,IR · Ankle,Not Specified,2026-12-23T17:41,1,0,
+TEN@LV,TEN,Nicholas Singleton,RB,Active,,,2026-12-23T01:34,1,0,7
+TEN@LV,TEN,Joey Slye,PK,Active,,,2026-12-22T03:07,1,0,
+TEN@LV,TEN,Daniel Bellinger,TE,Active,,,2026-12-22T02:42,1,0,47
+TEN@LV,TEN,Calvin Ridley,WR,Active,,,2026-12-22T02:32,1,0,41
+TEN@LV,TEN,Tatum Bethune,LB,Active,,,2026-12-21T17:45,1,0,
+TEN@LV,TEN,Gunnar Helm,TE,Active,,,2026-12-21T01:10,1,1,85
+TEN@LV,TEN,Cam Ward,QB,Active,,,2026-12-21T01:02,1,1,100
+TEN@LV,TEN,Tony Pollard,RB,Active,,,2026-12-21T00:56,1,1,92
+TEN@LV,LV,Kwity Paye,DE,Active,,,2026-12-27T23:57,1,1,72
+TEN@LV,LV,Ian Thomas,TE,InGame,Head,Not Specified,2026-12-27T23:14,1,0,46
+TEN@LV,LV,Tyler Linderbaum,C,Questionable,Elbow,,2026-12-27T23:04,1,1,100
+TEN@LV,LV,Mike Washington Jr.,RB,InGame,Concussion,Concussion,2026-12-27T22:44,1,0,29
+TEN@LV,LV,Taron Johnson,CB,Questionable,Concussion,Concussion,2026-12-27T22:08,1,1,82
+TEN@LV,LV,Maxx Crosby,DE,Out,Shoulder,Not Specified,2026-12-27T19:39,1,1,86
+TEN@LV,LV,Dont'e Thornton Jr.,WR,Out,Coach's Decision,Not Specified,2026-12-27T19:38,1,0,
+TEN@LV,LV,JJ Pegues,DT,Out,Coach's Decision,Not Specified,2026-12-27T19:38,1,0,
+TEN@LV,LV,Darrell Luter Jr.,CB,Out,Coach's Decision,Not Specified,2026-12-27T19:38,1,0,
+TEN@LV,LV,Michael Mayer,TE,Out,Knee,Not Specified,2026-12-27T19:38,1,1,77
+TEN@LV,LV,Thomas Booker IV,DT,Out,Coach's Decision,Not Specified,2026-12-27T19:38,1,0,38
+TEN@LV,LV,Jeremy Chinn,S,Out,Back,Not Specified,2026-12-27T19:38,1,1,85
+TEN@LV,LV,Folorunso Fatukasi,DT,Active,,,2026-12-26T00:41,1,0,45
+TEN@LV,LV,Adam Butler,DT,Active,,,2026-12-26T00:41,1,0,55
+TEN@LV,LV,Brock Bowers,TE,Active,,,2026-12-24T22:04,1,1,68
+TEN@LV,LV,Bryce Cabeldue,G,Active,,,2026-12-24T01:28,1,0,46
+TEN@LV,LV,Trey Zuhn III,C,Active,,,2026-12-24T01:08,1,1,68
+TEN@LV,LV,Jack Bech,WR,Active,,,2026-12-23T22:38,1,0,41
+TEN@LV,LV,Aidan O'Connell,QB,Active,,,2026-12-23T20:04,1,0,21
+TEN@LV,LV,Matt Gay,PK,Active,,,2026-12-22T02:00,1,0,
+TEN@LV,LV,Jalen Nailor,WR,Active,,,2026-12-22T01:49,1,1,64
+TEN@LV,LV,Carter Runyon,TE,Active,,,2026-12-21T17:28,1,0,11
+TEN@LV,LV,Dalton Johnson,S,Active,,,2026-12-21T17:28,1,0,
+TEN@LV,LV,Tre Tucker,WR,Active,,,2026-12-21T02:57,1,1,65
+TEN@LV,LV,Fernando Mendoza,QB,Active,,,2026-12-21T02:06,1,1,93
+JAX@DAL,JAX,Travis Hunter,WR,Out,Thumb,Not Specified,2026-12-27T23:58,1,1,99
+JAX@DAL,JAX,Bryan Thomas Jr.,DE,Out,Coach's Decision,,2026-12-27T23:52,1,0,17
+JAX@DAL,JAX,Albert Regis,DT,Out,Coach's Decision,Not Specified,2026-12-27T23:52,1,0,
+JAX@DAL,JAX,Kaevon Merriweather,S,Out,Coach's Decision,Not Specified,2026-12-27T23:52,1,0,
+JAX@DAL,JAX,Daniel Faalele,G,Out,Ankle,Not Specified,2026-12-27T23:52,1,1,81
+JAX@DAL,JAX,Jalen Huskey,S,Out,Coach's Decision,,2026-12-27T23:52,1,0,
+JAX@DAL,JAX,LeQuint Allen Jr.,RB,Out,Shoulder,Not Specified,2026-12-27T23:52,1,0,17
+JAX@DAL,JAX,Zach Durfee,DE,Out,IR · Oblique,Not Specified,2026-12-26T05:21,1,0,
+JAX@DAL,JAX,Jalen McLeod,LB,Active,,,2026-12-26T05:18,1,0,4
+JAX@DAL,JAX,Quinn Ewers,QB,Active,,,2026-12-26T01:52,1,1,100
+JAX@DAL,JAX,Antonio Johnson,S,Active,,,2026-12-26T00:12,1,1,100
+JAX@DAL,JAX,Bhayshul Tuten,RB,Active,,,2026-12-26T00:07,1,0,53
+JAX@DAL,JAX,Chris Rodriguez Jr.,RB,Active,,,2026-12-24T21:17,1,0,20
+JAX@DAL,JAX,Trevor Lawrence,QB,Active,,,2026-12-24T19:52,1,1,100
+JAX@DAL,JAX,Ameer Abdullah,RB,Active,,,2026-12-23T01:57,1,0,25
+JAX@DAL,JAX,Cole Van Lanen,OT,Out,IR · Ankle,Surgery,2026-12-22T21:17,1,1,78
+JAX@DAL,JAX,Cam Little,PK,Active,,,2026-12-22T02:26,1,0,
+JAX@DAL,JAX,J.K. Dobbins,RB,Active,,,2026-12-22T01:35,1,0,26
+JAX@DAL,JAX,Josh Cameron,WR,Active,,,2026-12-22T01:03,1,1,75
+JAX@DAL,JAX,CJ Williams,WR,Active,,,2026-12-21T17:24,1,0,6
+JAX@DAL,JAX,Brenton Strange,TE,Active,,,2026-12-21T05:13,1,1,73
+JAX@DAL,JAX,Jakobi Meyers,WR,Active,,,2026-12-21T05:07,1,1,85
+JAX@DAL,JAX,Brian Thomas Jr.,WR,Active,,,2026-12-21T03:57,1,0,53
+JAX@DAL,JAX,Parker Washington,WR,Active,,,2026-12-21T01:52,1,1,64
+JAX@DAL,JAX,Dennis Gardeck,LB,Active,,,2026-12-18T20:50,1,0,34
+JAX@DAL,DAL,Otito Ogbonnia,DT,Out,Ankle,Not Specified,2026-12-27T23:55,1,0,44
+JAX@DAL,DAL,Zacch Pickens,DT,Out,Coach's Decision,Not Specified,2026-12-27T23:55,1,0,
+JAX@DAL,DAL,Malik Hooker,S,Out,Coach's Decision,Not Specified,2026-12-27T23:55,1,0,52
+JAX@DAL,DAL,Elijah Klein,G,Out,Coach's Decision,Not Specified,2026-12-27T23:55,1,0,
+JAX@DAL,DAL,Justin Barron,LB,Out,Coach's Decision,Not Specified,2026-12-27T23:55,1,0,16
+JAX@DAL,DAL,Tyler Goodson,RB,Questionable,,,2026-12-26T22:54,1,0,
+JAX@DAL,DAL,Camden Brown,WR,Out,IR · Collarbone,Not Specified,2026-12-26T19:13,1,0,16
+JAX@DAL,DAL,Shavon Revel Jr.,CB,Active,,,2026-12-26T05:25,1,0,37
+JAX@DAL,DAL,Cobie Durant,CB,Active,,,2026-12-26T02:28,1,1,79
+JAX@DAL,DAL,Brevyn Spann-Ford,TE,Active,,,2026-12-23T20:23,1,1,78
+JAX@DAL,DAL,DaRon Bland,CB,Out,IR · Ankle,Sprain,2026-12-23T19:23,1,0,
+JAX@DAL,DAL,Jake Ferguson,TE,Out,IR · Knee - MCL,Surgery,2026-12-23T18:10,1,0,
+JAX@DAL,DAL,Luke Schoonmaker,TE,Active,,,2026-12-23T02:50,1,0,19
+JAX@DAL,DAL,KaVontae Turpin,WR,Active,,,2026-12-23T02:46,1,0,12
+JAX@DAL,DAL,Brandon Aubrey,PK,Active,,,2026-12-22T03:59,1,0,
+JAX@DAL,DAL,Ryan Flournoy,WR,Active,,,2026-12-22T01:16,1,1,75
+JAX@DAL,DAL,Alijah Clark,S,Active,,,2026-12-21T17:12,1,0,
+JAX@DAL,DAL,Dak Prescott,QB,Active,,,2026-12-21T03:36,1,1,95
+JAX@DAL,DAL,George Pickens,WR,Active,,,2026-12-21T03:30,1,1,75
+JAX@DAL,DAL,CeeDee Lamb,WR,Active,,,2026-12-21T03:24,1,1,86
+JAX@DAL,DAL,Javonte Williams,RB,Active,,,2026-12-21T03:18,1,1,79
+JAX@DAL,DAL,Jonathan Mingo,WR,Active,,,2026-12-19T01:34,1,0,9
+JAX@DAL,DAL,Hunter Luepke,FB,Active,,,2026-12-09T02:52,1,0,23
+JAX@DAL,DAL,Sam Howell,QB,Active,,,2026-12-08T17:03,1,0,14
+JAX@DAL,DAL,Jaishawn Barham,LB,Active,,,2026-12-08T12:16,1,0,33
+JAX@DAL,DAL,Devin Moore,CB,Active,,,2026-12-08T12:16,1,0,
+JAX@DAL,DAL,T.J. Bass,G,Out,IR · Knee,Surgery,2026-12-08T01:09,1,1,100
 HOU@PHI,HOU,Reed Blankenship,S,Active,,,2026-12-25T18:19,1,1,86
 HOU@PHI,HOU,Will Anderson Jr.,DE,Active,,,2026-12-25T18:15,1,1,86
 HOU@PHI,HOU,Jake Hansen,LB,Active,,,2026-12-25T17:29,1,1,100
@@ -700,6 +701,7 @@ CIN@IND,IND,CJ Allen,LB,Out,IR · Hamstring,Not Specified,2026-12-22T19:32,1,1,7
 CIN@IND,IND,Grover Stewart,DT,Out,IR · Calf,Not Specified,2026-12-22T19:24,1,0,45
 CIN@IND,IND,Alec Pierce,WR,Out,IR · Heel,Not Specified,2026-12-22T16:45,1,0,
 CIN@IND,IND,Kenneth Harris,CB,Active,,,2026-12-21T17:18,1,0,56
+WAS@MIN,WAS,Chig Okonkwo,TE,Active,,,2026-12-27T23:24,1,1,64
 WAS@MIN,WAS,Rachaad White,RB,Active,,,2026-12-27T23:05,1,0,19
 WAS@MIN,WAS,Austin Ekeler,RB,Active,,,2026-12-27T22:38,1,0,29
 WAS@MIN,WAS,Riley Patterson,PK,Active,,,2026-12-27T18:53,1,0,
@@ -724,7 +726,6 @@ WAS@MIN,WAS,Sam Cosmi,G,Active,,,2026-12-24T22:02,1,1,91
 WAS@MIN,WAS,K'Lavon Chaisson,LB,Active,,,2026-12-24T22:02,1,1,70
 WAS@MIN,WAS,Jaden Bradley,WR,Active,,,2026-12-23T02:42,1,0,21
 WAS@MIN,WAS,Van Jefferson,WR,Active,,,2026-12-23T02:31,1,0,33
-WAS@MIN,WAS,Chig Okonkwo,TE,Active,,,2026-12-22T00:54,1,1,64
 WAS@MIN,MIN,Myles Price,WR,Active,,,2026-12-27T23:00,1,0,32
 WAS@MIN,MIN,Will Reichard,PK,Active,,,2026-12-27T19:03,1,0,
 WAS@MIN,MIN,Jordan Addison,WR,Active,,,2026-12-27T05:36,1,1,84
