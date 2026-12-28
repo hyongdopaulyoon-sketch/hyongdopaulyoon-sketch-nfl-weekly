@@ -20,6 +20,7 @@ import board_phone as BP   # noqa: E402  12/24 Paul 「핸드폰용이랑 맞아
 import board_table as BT   # noqa: E402  12/24 Paul 「보드전체표도좀 바꿔봐 최신화」 — 전체 경기 표 새 모양(컴퓨터 화면만 · 16주차~ · BT.ON = False 면 예전 표)
 import top_board as TB   # noqa: E402  12/28 Paul 「선수프롭이랑 축이랑 같이나오게끔」 「위쪽에」 — 펼침 맨 위 두 칸(축 비교 · 선수 프롭 · 16주차~)
 import board_card as BC   # noqa: E402  12/24 Paul 「카드형식으로 바꿔봐」 — 팀 카드(NBA 보드 참고 · 겉모습만 · 16주차~ · BC.ON = False 면 경기장 스타일만)
+import board_match as BM   # noqa: E402  12/28 Paul 「스타일도 업그레이드해줘봐」 — 맞대결 스타일(맨 끝에 얹음 · 16주차~ · BM.ON = False 면 예전 모양)
 import board_field as BF   # noqa: E402  12/24 Paul 「nfl조금더 다른스타일로」 — 경기장 스타일(겉모습만 · 16주차~ · board3d 위에 덮는다)
 import board3d as B3   # noqa: E402  12/24 Paul 「보드 3d화해주고 업그레이드시켜줘」 — 입체는 그림·판에만(16주차~)
 import pub_fill as PF   # noqa: E402  12/24 간결판 발행문 — 빠진 선수 표·수비 표·색 맥락·팀 비교 줄을 킥오프 전 마지막 다이제스트에서 채움(16주차~)
@@ -1278,7 +1279,7 @@ ol.list a:hover, ol.list a:focus-visible {{ background:var(--accT); outline:none
 .r2 {{ color:var(--ink2); font-size:.82rem; }}
 .r.none {{ color:var(--ink2); font-weight:400; font-family:inherit; font-size:.84rem; }}
 ol.list .go {{ margin-left:auto; color:var(--acc); font-size:.84rem; }}
-{B3.HUB_CSS}{BP.HUB_CSS}{BF.HUB_CSS if BF.HUB else ""}</style>
+{B3.HUB_CSS}{BP.HUB_CSS}{BF.HUB_CSS if BF.HUB else ""}{BM.HUB_CSS if BM.ON and BF.HUB else ""}</style>
 <div class="wrap">
 <div class="top"><h1>🏈 NFL 주간 보드</h1>
 <p class="meta">주차별 보드는 그 주 결과가 찍힌 채로 남아요. 새 주차 보드가 생기면 맨 위 링크가 바뀝니다. 숫자 = 승자 예측(시장 ML 승자) 맞힘-틀림 · 막대 = 맞힌 비율(초록 맞힘 · 빨강 틀림).</p></div>
@@ -2358,6 +2359,8 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
         page = BC.finish(page)
     if BT.on(a.week):
         page = BT.finish(page)
+    if BM.on(a.week):   # 12/28 Paul 「스타일도 업그레이드해줘봐」 — 맨 끝에 얹는다(값·칸 그대로)
+        page = BM.finish(page)
     if a.week >= 11 and not show_sp:   # 12/27 중단 — 여러 칸 캡션의 「값만(… · 판단·스프레드 픽 근거 아님)」 에서도 뺀다
         page = page.replace("·판단·스프레드 픽 근거 아님", "·판단 근거 아님")
     out = a.out or os.path.join(os.path.dirname(HERE), "board", f"board-w{a.week:02d}.html")
