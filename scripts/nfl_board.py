@@ -18,6 +18,7 @@ import recent_chart as RC   # noqa: E402  11/19 최근 10경기 점수 차 막�
 import sack_allow_watch as AW   # noqa: E402  11/26 Paul 「보드에도 색 허용률 차 보이게 해줘」(값만)
 import board_phone as BP   # noqa: E402  12/24 Paul 「핸드폰용이랑 맞아」 — 폭 640px 이하 핸드폰 배치(16주차~)
 import board_table as BT   # noqa: E402  12/24 Paul 「보드전체표도좀 바꿔봐 최신화」 — 전체 경기 표 새 모양(컴퓨터 화면만 · 16주차~ · BT.ON = False 면 예전 표)
+import top_board as TB   # noqa: E402  12/28 Paul 「선수프롭이랑 축이랑 같이나오게끔」 「위쪽에」 — 펼침 맨 위 두 칸(축 비교 · 선수 프롭 · 16주차~)
 import board_card as BC   # noqa: E402  12/24 Paul 「카드형식으로 바꿔봐」 — 팀 카드(NBA 보드 참고 · 겉모습만 · 16주차~ · BC.ON = False 면 경기장 스타일만)
 import board_field as BF   # noqa: E402  12/24 Paul 「nfl조금더 다른스타일로」 — 경기장 스타일(겉모습만 · 16주차~ · board3d 위에 덮는다)
 import board3d as B3   # noqa: E402  12/24 Paul 「보드 3d화해주고 업그레이드시켜줘」 — 입체는 그림·판에만(16주차~)
@@ -1997,6 +1998,11 @@ def main():
             _fin = (N.fnum(_lv.get("sa")), N.fnum(_lv.get("sh"))) if _lv.get("state") == "STATUS_FINAL" else None
             _fin = _fin if _fin and None not in _fin else None
             so_line, tt_line, lines = team_state_html(a.week, g, pick_t, so, so_src, inj, (hexv or {}).get(gk), poly_ml(g, wd), _fin), "", obs_tbl
+        if a.week >= TB.FROM_WEEK:   # 12/28 Paul 「위쪽에」 — 팀 카드 바로 아래 · 팀 상태 표 위(값은 육각형·선수 프롭 접힘 칸과 같은 원천)
+            try:
+                so_line = TB.block(A, H, pick_t, (hexv or {}).get(gk), *PB.extract(wd, g), PB.results(a.week, gk, N.SEASON)) + so_line
+            except Exception as e_:
+                print("축 비교·선수 프롭 묶음 생략:", gk, e_, file=sys.stderr)
         div = '<span class="chip">디비전</span>' if g.get("div_game") == "1" else ""
         neu = '<span class="chip">중립 구장</span>' if g.get("neutral") == "1" else ""
         # ── 주차 전체 비교표 한 줄(MLB 서열표처럼 — 머리 누르면 정렬, 줄 누르면 발행문 펼침 · 10/11 Paul · 10/16 ML 전용)
@@ -2302,6 +2308,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
 {EXTRA_CSS}
 {BB.CSS if a.week >= BB.FROM_WEEK else ""}
 {WB.CSS if a.week >= WB.FROM_WEEK else ""}
+{TB.CSS if a.week >= TB.FROM_WEEK else ""}
 {B3.CSS if B3.on(a.week) else ""}
 {BF.CSS if BF.on(a.week) else ""}
 {BC.CSS if BC.on(a.week) else ""}
@@ -2331,10 +2338,11 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
     {gloss_all()}
     {leg_new}
     {BC.LEGEND if BC.on(a.week) else ""}
+    {TB.LEGEND if a.week >= TB.FROM_WEEK else ""}
     {BT.LEGEND if BT.on(a.week) else ""}
     {BF.LEGEND if BF.on(a.week) else "<div><b>입체 그림</b>(16주차~) — 육각형·최근 10경기 기둥·이길 확률 막대는 입체로 그렸어요. 마우스를 대거나 누르면 살짝 기울어지고, 육각형은 평평하게 펴져요(핸드폰은 누르는 동안만). 숫자·표는 평면 그대로예요. 핸드폰(폭 640px 이하)에서는 경기마다 카드 한 장으로 보여요.</div>" if B3.on(a.week) else ""}
     <div><b>색 = 누가 더 좋은가</b> — <span class="better">초록 굵은 글씨</span> = 두 팀 중 더 좋은 값(선수·수비 표 열 1등 · 합계 · 육각형 · 팀 전적 · 발행문 비교표) · <span class="worse">빨강 굵게</span> = 주전이 더 많이 빠진 쪽 · <span class="pkw">파랑 굵게</span> = 예측 승자 · 최근 10경기 막대는 위 초록 = 이긴 점수 차, 아래 빨강 = 진 점수 차.</div>
-    <div><b>표 줄을 누르면</b> 그 줄 바로 아래에 {"팀 상태 표·" + ("백업·대체 선수 기록·" if a.week >= BB.FROM_WEEK else "") + ("팀 소식·가격·전력 지수 접힘 칸·" if a.week >= WB.FROM_WEEK else "") + "최근 10경기·육각형·예측·관찰 표·발행문" if NEWTBL["on"] else "주전 결장·팀별 기록·예측·각도·발행문"}이 펼쳐지고, 다시 누르면 접혀요. <b>팀별 기록</b> = 올 시즌 그 팀 전적 · 우리가 그 팀을 승자로 예측했을 때 맞힘-틀림 · 상대를 승자로 예측했을 때 맞힘-틀림 · 팀 스프레드 커버 기록(마감 라인) — 추적기 엑셀 「팀별」 시트와 같은 값만, 예측 확률·★ 근거 아님. 표 머리(예측 승자·★·발행 예측 …)를 누르면 그 기준으로 정렬돼요.</div>
+    <div><b>표 줄을 누르면</b> 그 줄 바로 아래에 {("축 비교·선수 프롭·" if a.week >= TB.FROM_WEEK else "") + "팀 상태 표·" + ("백업·대체 선수 기록·" if a.week >= BB.FROM_WEEK else "") + ("팀 소식·가격·전력 지수 접힘 칸·" if a.week >= WB.FROM_WEEK else "") + "최근 10경기·육각형·예측·관찰 표·발행문" if NEWTBL["on"] else "주전 결장·팀별 기록·예측·각도·발행문"}이 펼쳐지고, 다시 누르면 접혀요. <b>팀별 기록</b> = 올 시즌 그 팀 전적 · 우리가 그 팀을 승자로 예측했을 때 맞힘-틀림 · 상대를 승자로 예측했을 때 맞힘-틀림 · 팀 스프레드 커버 기록(마감 라인) — 추적기 엑셀 「팀별」 시트와 같은 값만, 예측 확률·★ 근거 아님. 표 머리(예측 승자·★·발행 예측 …)를 누르면 그 기준으로 정렬돼요.</div>
   </section>
   {f'<section class="publist">{"".join(pub_secs)}</section>' if pub_secs else ""}
   <h2>별점별 승자 적중 — 시즌(시장 예측)</h2>
