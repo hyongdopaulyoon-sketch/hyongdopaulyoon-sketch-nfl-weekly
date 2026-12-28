@@ -866,3 +866,12 @@ def test_gen_pub_rules_line_without_entries_does_not_crash():
     import io, os
     src = io.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "gen_pub.py"), encoding="utf-8").read()
     assert src.count("rules.index('풀어 쓴다): ')") == src.count("if rules and '풀어 쓴다): ' in rules:") == 2
+
+
+def test_spread_pick_stopped_after_1227():
+    """2026-12-27 Paul 「중단하자」 — 중단 시각 뒤 킥오프 경기는 스프레드 픽 없음 · 그 전 경기는 그대로 · 미채점 행이 지워지지 않게 RETIRED_KEYS 에는 없음."""
+    import picks as P
+    assert P.sp_active({"kickoff_utc": "2026-12-28T01:20Z"})        # JAX@DAL
+    assert not P.sp_active({"kickoff_utc": "2026-12-29T01:15Z"})    # NYG@DET
+    assert not P.sp_active({}) and not P.sp_active(None)
+    assert "SP" not in P.RETIRED_KEYS

@@ -358,6 +358,18 @@ A13_LOSS = 10
 SP_START_WEEK = 11
 SP_GRADE = "스프레드 픽(조건부 · A6·A7)"   # 이름은 그대로 둔다(보드·기록 행이 이 문자열로 찾음) — 조건은 A7·A6·A13
 ANGLE_GRADES["SP"] = SP_GRADE
+# 2026-12-27 Paul 「중단하자」 — 사전 등록 30픽 판정 14-20-4(41%) < 52.4% → 폐기. 이 시각 뒤 킥오프 경기부터 SP 행·📏 줄을 만들지 않는다(그 전 경기 행은 그대로 채점).
+#  RETIRED_KEYS 에 넣지 않는다 — 거기 넣으면 아직 채점 안 된 12/27 행이 지워진다. A6·A7·A13 관찰 장부는 계속.
+SP_STOP_UTC = "2026-12-28T06:00Z"
+SP_VERDICT = "폐기(2026-12-27 Paul 「중단하자」 — 14-20-4 41% · 기준 52.4% 미달 · 새 픽 없음)"
+
+
+def sp_active(g):
+    """이 경기에 조건부 스프레드 픽을 만드나 — 킥오프가 중단 시각 전인 경기만(킥오프를 모르면 만들지 않음)."""
+    ko = str((g or {}).get("kickoff_utc") or "")
+    return bool(ko) and ko < SP_STOP_UTC
+
+
 ANGLE_GRADES["A13"] = "각도 관찰 A13(러시 결장 손실 10점+ 팀의 상대 → 상대 ATS)"
 # 2026-11-24 A14 사전 등록(Paul 「추천대로」 · data/cov_cap_lab_2026-11-24.md · 값만 — 서술 전용 점수 0 · 스프레드 픽 조건 아님 · 조정 금지):
 #  A14 = 결장으로 커버리지 꼭짓점이 15점+ 오른 팀(team_hex: 뛰는 선수만의 상한 전 점수 cov_raw − 전원 가용 점수 ≥ 15 — 주전 커버리지 선수가 빠져 후보가 넷에 들어온 경우)의 **상대 쪽** ATS(현재 라인) · 두 팀 다 해당이면 제외.
@@ -662,6 +674,8 @@ def angles(week):
                     cand[f'{m["game_id"]}:spread:A14'] = (f"{a}@{h}", _a14[0], "A14", f"{_a14[1]} 커버리지 결장으로 +{_a14[2]}점(뛰는 선수만 {_a14[3]} · 전원 가용이면 {_a14[4]})", "spread", _a14[0].split()[1], "-110")
     if week >= SP_START_WEEK:   # 조건부 스프레드 픽 — A7·A6·A13 후보에서(하나뿐이거나 같은 팀이면 픽 · 반대면 없음)
         for _gid in {k.split(":")[0] for k in cand}:
+            if not sp_active(games.get(_gid)):
+                continue
             _c = [cand[k] for k in (f"{_gid}:spread:A7", f"{_gid}:spread:A6", f"{_gid}:spread:A13") if k in cand]
             if _c and len({c[1].split()[0] for c in _c}) == 1:
                 cand[f"{_gid}:spread:SP"] = (_c[0][0], _c[0][1], "SP", " + ".join(c[2] for c in _c) + " 조건 — " + " / ".join(c[3] for c in _c), "spread", _c[0][5], "-110")
@@ -768,7 +782,7 @@ def stats():
     _spn = sum(1 for r in _sp if r["result"] in ("W", "L"))
     _a6g = {(r["id"].split(":")[0], r["side"].split()[0]) for r in rows if r["grade"] == ANGLE_GRADES["A6"]}
     _ov = sum(1 for r in _sp if (r["id"].split(":")[0], r["side"].split()[0]) in _a6g)
-    print(f"  {SP_GRADE}: {rec(_sp) if _sp else '0픽'} · 판정까지 {_spn}/{ANGLE_TARGET['SP']}픽(푸시 제외)"
+    print(f"  {SP_GRADE}: {rec(_sp) if _sp else '0픽'} · 판정 = {SP_VERDICT}"
           + f" · 스프레드 픽 {len(_sp)}건 중 A6 조건 {_ov}건은 A6 장부와 같은 경기(장부는 따로 — 두 줄을 합산하지 않는다)")
     _w, _l, _p, _n, _dup, _cf = angle_game_record([r for r in rows if r["grade"] not in tuple(ANGLE_GRADES[k_] for k_ in RETIRED_KEYS)])
     print(f"  ▶ 경기 단위(같은 경기·같은 시장·같은 팀 쪽 각도는 1건): {_w}-{_l}" + (f"-{_p}" if _p else "")
