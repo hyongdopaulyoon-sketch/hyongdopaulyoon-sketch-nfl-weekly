@@ -338,11 +338,14 @@ def props_text(sec):
         return ''
     mk = {}
     ml = next((l for l in sec[i + 1:i + 5] if l.startswith('    ↳ 시장 라인')), None)
-    if ml and ' — Polymarket US' in ml:
-        for it in ml[ml.rfind('): ', 0, ml.find(' — Polymarket US')) + 3:].split(' | '):
-            pm_ = re.match(r'(.+?) (패스 시도|패스 성공|러시 시도|패싱 야드|리셉션) — Polymarket US ([\d.]+) 이상 예 ([\d~]+센트)\((\d+/\d+)\)', it.strip())
-            if pm_:
-                mk[(pm_.group(1), pm_.group(2))] = f'Polymarket US {pm_.group(3)} 이상 예 {pm_.group(4)} · 넘긴 횟수 {pm_.group(5)}'
+    s0 = re.search(r' — (?:Polymarket US|Kalshi) [\d.]+ 이상 예 ', ml) if ml else None
+    if s0:   # 2026-12-28 보드 세션 제보: Polymarket 첫 라인만 적어 더 가까운 Kalshi 라인을 놓쳤다 → 두 곳의 라인을 다 모아 바닥선에 가장 가까운 것
+        for it in ml[ml.rfind('): ', 0, s0.start()) + 3:].split(' | '):
+            pm_ = re.match(r'(.+?) (패스 시도|패스 성공|러시 시도|패싱 야드|리셉션) — (.*)$', it.strip())
+            for book in (pm_.group(3).split(' / ') if pm_ else []):
+                bn = re.match(r'(Polymarket US|Kalshi) ', book)
+                if bn:
+                    mk.setdefault((pm_.group(1), pm_.group(2)), []).extend((bn.group(1),) + g for g in re.findall(r'([\d.]+) 이상 예 ([\d~]+센트)\((\d+/\d+)\)', book))
     out, last = [], None
     for it in sure[len('    ↳ 확실: '):].split(' | '):
         m = re.match(r"(.+?)\(([A-Z]+)\) (.+?) ([\d.]+) 이상\((.*)\)$", it.strip())
@@ -351,8 +354,9 @@ def props_text(sec):
         nm, pos, item, line, det = m.groups()
         txt = f'{item} {line} 이상'
         k = re.search(r'Kalshi 최저 라인 ([\d.]+) 이상 예 ([\d~]+센트)', det)
-        if (nm, item) in mk:
-            txt += f'({mk[(nm, item)]})'
+        if mk.get((nm, item)):
+            bk_, ln_, pr_, hit_ = min(mk[(nm, item)], key=lambda x: abs(float(x[1]) - float(line)))   # 같은 거리면 Polymarket US 먼저
+            txt += f'({bk_} {ln_} 이상 예 {pr_} · 넘긴 횟수 {hit_})'
         elif k and float(k.group(1)) <= float(line):
             txt += f'(Kalshi {k.group(1)} 이상 예 {k.group(2)})'
         who = sur(nm)
