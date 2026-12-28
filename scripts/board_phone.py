@@ -22,7 +22,7 @@ def on(week):
 _LAB = ["", "시간(PT)", "예측 승자(시장)", "★", "발행 예측", "주전 결장", "ML 페이버릿", "스프레드 시장 · 우리", "판단", "스프레드 픽", "결과"]
 _AREA = ["gm", "tm", "pk", "st", "pb", "so", "ml", "sp", "vd", "sk", "rs"]
 
-CSS = """
+_CSS = """
 /* 12/24 Paul 「핸드폰용」 — 폭 640px 이하 전용 · 컴퓨터 화면은 그대로 */
 @media (max-width:640px){
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -81,9 +81,18 @@ table.cmp>tbody>tr.xrow>td{display:block;padding:0;border:1px solid var(--ink);b
 details.pubd .md{padding:0 10px 12px}
 }
 """
-CSS = CSS.replace("%%TD%%", "\n".join(
-    f'table.cmp>tbody>tr[data-g]>td:nth-child({i + 1}){{grid-area:{a}}}' + (f'\ntable.cmp>tbody>tr[data-g]>td:nth-child({i + 1})::before{{content:"{lab}"}}' if lab else "")
-    for i, (a, lab) in enumerate(zip(_AREA, _LAB))))
+
+
+def css(sp_col=True):
+    """sp_col=False(17주차~ · 12/27 스프레드 픽 중단) — 주차 표에 스프레드 픽 칸이 없으니 칸 이름·자리도 하나씩 당긴다."""
+    cols = [(a, lab) for a, lab in zip(_AREA, _LAB) if sp_col or a != "sk"]
+    t = _CSS if sp_col else _CSS.replace('"vd sk"', '"vd vd"')
+    return t.replace("%%TD%%", "\n".join(
+        f'table.cmp>tbody>tr[data-g]>td:nth-child({i + 1}){{grid-area:{a}}}' + (f'\ntable.cmp>tbody>tr[data-g]>td:nth-child({i + 1})::before{{content:"{lab}"}}' if lab else "")
+        for i, (a, lab) in enumerate(cols)))
+
+
+CSS = css()
 
 # 허브(전체 주차 페이지) — 주차마다 한 줄 두 단: 윗줄 = 주차 · 성적 · 열기, 아랫줄 = 날짜 · 발행 성적
 HUB_CSS = """

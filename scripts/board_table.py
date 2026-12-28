@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """board_table.py — 보드 「전체 경기」 표 새 모양(2026-12-24 Paul 「보드전체표도좀 바꿔봐 최신화」 · 같은 날 「컴퓨터 표는 그대로 둬」 = 표는 표로 둔다).
 
-표 구조(11칸 · 칸 순서 · 정렬 · 줄 눌러 펼치기)는 그대로 — 겉모습과 칸 안 글 모양만 바꾼다. 컴퓨터 화면(폭 880px~)에만 적용하고 핸드폰 배치(board_phone·board_card)는 건드리지 않는다.
+표 구조(11칸 — 17주차~ 는 스프레드 픽 칸이 빠져 10칸 · 칸 순서 · 정렬 · 줄 눌러 펼치기)는 그대로 — 겉모습과 칸 안 글 모양만 바꾼다. 컴퓨터 화면(폭 880px~)에만 적용하고 핸드폰 배치(board_phone·board_card)는 건드리지 않는다.
 - 경기 칸: 로고 + 팀 별칭(도시 이름은 컴퓨터에서 숨김 · 마우스를 대면 전체 이름) + 전적 + 원정/홈 → 두 줄 고정(이름이 길어 줄이 넘어가 줄 높이가 들쭉날쭉하던 것)
 - 시간 칸: 요일을 한글로(목·금·토·일·월) · 요일이 바뀌는 첫 줄 위에 굵은 가로줄(정렬을 바꾸면 사라짐)
 - 예측 승자 칸: 확률 밑에 가는 막대(칸 배경 색이 아니라 선 하나)
@@ -32,8 +32,8 @@ table.cmp>thead th.s-a,table.cmp>thead th.s-d{color:var(--ink)}
 table.cmp>tbody>tr[data-g]>td{padding:9px 4px;line-height:1.35;cursor:pointer}
 table.cmp>tbody>tr[data-g]>td:nth-child(7){white-space:nowrap}
 table.cmp>tbody>tr[data-g]>td.star{font-size:.8rem}
-table.cmp>tbody>tr[data-g]>td:nth-child(11){font-size:.8rem}
-table.cmp>tbody>tr[data-g]>td:nth-child(11) .hit{white-space:nowrap}
+table.cmp>tbody>tr[data-g]>td:last-child{font-size:.8rem}
+table.cmp>tbody>tr[data-g]>td:last-child .hit{white-space:nowrap}
 table.cmp:not(:has(th.s-a,th.s-d))>tbody>tr.d1>td{border-top:2px solid var(--rule,var(--ink))}
 /* 경기 칸 */
 table.cmp>tbody>tr[data-g]>td>div.tcm{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
@@ -56,20 +56,20 @@ table.cmp>tbody>tr[data-g]>td:nth-child(5){font-weight:600}
 /* 주전 결장 칸 — 좁은 단에서는 팀마다 한 줄 */
 .sou{display:block;white-space:nowrap}.sod{display:none}
 /* 숫자 칸 */
-table.cmp>tbody>tr[data-g]>td:nth-child(7),table.cmp>tbody>tr[data-g]>td:nth-child(8),table.cmp>tbody>tr[data-g]>td:nth-child(10){font-family:var(--mono);font-size:.86rem}
+table.cmp>tbody>tr[data-g]>td:nth-child(7),table.cmp>tbody>tr[data-g]>td:nth-child(8),table.cmp>tbody>tr[data-g]>td:nth-child(10):not(:last-child){font-family:var(--mono);font-size:.86rem}
 table.cmp>tbody>tr[data-g]>td:nth-child(8)>div.muted{font-size:.82rem}
 /* 판단 칸 */
 .jg{display:inline-block;padding:1px 5px;border:1.5px solid var(--line);border-radius:999px;font-size:.72rem;line-height:1.5;color:var(--muted)}
 .jg.on{border-color:var(--acc);color:var(--acc);font-weight:700}
 }
 @media (min-width:1060px){
-table.cmp>tbody>tr[data-g]>td:nth-child(3),table.cmp>tbody>tr[data-g]>td:nth-child(5),table.cmp>tbody>tr[data-g]>td:nth-child(6),table.cmp>tbody>tr[data-g]>td:nth-child(10){white-space:nowrap}
+table.cmp>tbody>tr[data-g]>td:nth-child(3),table.cmp>tbody>tr[data-g]>td:nth-child(5),table.cmp>tbody>tr[data-g]>td:nth-child(6),table.cmp>tbody>tr[data-g]>td:nth-child(10):not(:last-child){white-space:nowrap}
 .sou,.sod{display:inline}
 .jg{white-space:nowrap}
 table.cmp>tbody>tr[data-g]>td>div.tcm>.ha.h{display:inline-block}
 table.cmp>tbody>tr[data-g]>td.star{font-size:.9rem}
-table.cmp>tbody>tr[data-g]>td:nth-child(11){font-size:.86rem}
-table.cmp>tbody>tr[data-g]>td:nth-child(7),table.cmp>tbody>tr[data-g]>td:nth-child(8),table.cmp>tbody>tr[data-g]>td:nth-child(10){font-size:.9rem}
+table.cmp>tbody>tr[data-g]>td:last-child{font-size:.86rem}
+table.cmp>tbody>tr[data-g]>td:nth-child(7),table.cmp>tbody>tr[data-g]>td:nth-child(8),table.cmp>tbody>tr[data-g]>td:nth-child(10):not(:last-child){font-size:.9rem}
 }
 @media (min-width:1240px){
 table.cmp{font-size:.9rem}
@@ -84,8 +84,8 @@ table.cmp .tmv{font-size:.98rem}
 table.cmp>tbody>tr[data-g]>td:nth-child(3),table.cmp>tbody>tr[data-g]>td:nth-child(5){font-size:1rem}
 table.cmp>tbody>tr[data-g]>td:nth-child(3)>b,table.cmp>tbody>tr[data-g]>td:nth-child(5)>b{font-size:.9rem}
 table.cmp>tbody>tr[data-g]>td.star{font-size:.95rem;letter-spacing:1px}
-table.cmp>tbody>tr[data-g]>td:nth-child(11){font-size:.9rem}
-table.cmp>tbody>tr[data-g]>td:nth-child(7),table.cmp>tbody>tr[data-g]>td:nth-child(8),table.cmp>tbody>tr[data-g]>td:nth-child(10){font-size:.95rem}
+table.cmp>tbody>tr[data-g]>td:last-child{font-size:.9rem}
+table.cmp>tbody>tr[data-g]>td:nth-child(7),table.cmp>tbody>tr[data-g]>td:nth-child(8),table.cmp>tbody>tr[data-g]>td:nth-child(10):not(:last-child){font-size:.95rem}
 .jg{padding:1px 8px;font-size:.78rem}
 }
 """
@@ -109,9 +109,9 @@ def _name(m):
 
 
 def _row(row):
-    """주차 표 한 줄(<tr data-g> … </tr>) → (새 줄, 요일). 11칸이 아니면 그대로."""
+    """주차 표 한 줄(<tr data-g> … </tr>) → (새 줄, 요일). 11칸(17주차~ 10칸 — 12/27 스프레드 픽 중단)이 아니면 그대로."""
     cells = row.split("</td>")
-    if len(cells) != 12 or "<td" in cells[11] or any(c.count("<td") != 1 for c in cells[:11]):
+    if len(cells) not in (11, 12) or "<td" in cells[-1] or any(c.count("<td") != 1 for c in cells[:-1]):
         return row, ""
     cells[0] = _TN.sub(_name, cells[0])
     day = ""

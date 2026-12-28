@@ -67,8 +67,10 @@ def test_judge_and_odd_shapes():
     assert day == "" and "12/25 10:00" in new and 'class="dy"' not in new
     one = BT._row(ROW.replace("<b class=\"worse\">GB 1</b> · <b class=\"worse\">CHI 1</b>", "미확인"))[0]
     assert ">미확인</td>" in one and 'class="sou"' not in one
-    ten = ROW.replace('<td data-s="173">CHI -173</td>', "")                                   # 칸 수가 다르면 그대로
-    assert BT._row(ten) == (ten, "")
+    ten = ROW.replace('<td data-s="GB +3">GB +3 </td>', "")                                   # 17주차~: 스프레드 픽 칸이 없어도(10칸) 같은 모양
+    assert BT._row(ten)[1] == "금" and BT._row(ten)[0].count("</td>") == 10 and '<span class="jg on">소액 관심</span>' in BT._row(ten)[0]
+    nine = ten.replace('<td data-s="173">CHI -173</td>', "")                                  # 칸 수가 다르면 그대로
+    assert BT._row(nine) == (nine, "")
     nested = ROW.replace("<div>시장 CHI -3</div>", "<table><tr><td>x</td></tr></table>")
     assert BT._row(nested) == (nested, "")
 

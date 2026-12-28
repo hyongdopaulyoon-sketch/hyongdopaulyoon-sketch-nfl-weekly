@@ -875,3 +875,6 @@ def test_spread_pick_stopped_after_1227():
     assert not P.sp_active({"kickoff_utc": "2026-12-29T01:15Z"})    # NYG@DET
     assert not P.sp_active({}) and not P.sp_active(None)
     assert "SP" not in P.RETIRED_KEYS
+    import board_phone as BP   # 핸드폰 카드: 칸이 빠지면 뒤 칸 이름·자리도 당겨진다(열 순서로 붙으므로)
+    assert 'td:nth-child(10)::before{content:"스프레드 픽"}' in BP.css(True) and 'td:nth-child(11)::before{content:"결과"}' in BP.css(True)
+    assert 'td:nth-child(10)::before{content:"결과"}' in BP.css(False) and "스프레드 픽" not in BP.css(False) and '"vd vd"' in BP.css(False)

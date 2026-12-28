@@ -1580,7 +1580,7 @@ def team_state_html(week, g, pk, so, so_src, inj, hexg=None, poly=({}, ""), fin=
                 return f"{c * 100:.0f}¢({N._cents_to_us(c)}){tail}"
             rows.append(("ML 가격(Polymarket)", _pc(A, mla), _pc(H, mlh), "", "", f"사는 가격 · 수집 파일 {ptm} PT · 수수료 미반영 · 값만"))
     try:
-        tl = {t: [b_.rsplit(" ", 1) for b_ in TT.team_line(t).split(" — ", 1)[-1].split(" · ") if re.fullmatch(r".+ \d+-\d+(?:-\d+)?", b_)] for t in (A, H)}
+        tl = {t: [b_.rsplit(" ", 1) for b_ in TT.team_line(t).split(" — ", 1)[-1].split(" · ") if re.fullmatch(r".+ \d+-\d+(?:-\d+)?", b_) and (NEWTBL.get("sp", True) or not b_.startswith("스프레드 픽"))] for t in (A, H)}
         labs = [k for k, _ in tl[A] if k != "전적"] + [k for k, _ in tl[H] if k != "전적" and k not in [k2 for k2, _ in tl[A]]]
         for k in labs:
             da, dh = dict(tl[A]).get(k, "—"), dict(tl[H]).get(k, "—")
@@ -1687,6 +1687,9 @@ def freeze_started(wd, games, inj, inact, hexv, now=None):
     return inj, inact, hexv
 
 
+SP_END = "12/27 판정 = 폐기(14-20-4 · 41% · 기준 52.4% 미달)"   # 조건부 스프레드 픽 사전 등록 30픽 판정(picks.SP_VERDICT 와 같은 값)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--week", type=int, required=True); ap.add_argument("--out")
     ap.add_argument("--hub-out", default=os.path.join(BOARD_DIR, "hub.html"))
@@ -1748,15 +1751,15 @@ def main():
     psum = PR.summary(PR.all_rows())
     wsum = PR.summary(wk_pred_rows)
     # 스프레드 픽 칸(11/15 Paul 「보드에도 스프레드 픽 칸 넣어줘 둘 다」 · 사전 등록 SP · 11주차부터) — 표 칸 + 카드 줄
-    show_sp = a.week >= 11
-    NEWTBL["on"] = show_sp; CODE_GLOSS.clear(); used_codes = set()   # 11/21 밤 글 덩어리 → 표(11주차~)
+    #  12/27 Paul 「중단하자」 → 중단 뒤 킥오프 경기만 있는 주(17주차~)는 칸·줄·설명 없음 · 16주차는 지난 결과라 칸을 두고 NYG@DET 만 「중단」
+    show_sp = a.week >= 11 and any(P.sp_active(g) for g in games)
+    NEWTBL["on"] = a.week >= 11; NEWTBL["sp"] = show_sp; CODE_GLOSS.clear(); used_codes = set()   # 11/21 밤 글 덩어리 → 표(11주차~)
     _allp = P.rd(P.PICKS)
     _ij = os.path.join(wd, "injuries.csv")
     inj = {r["team"]: r for r in N.rd(_ij)} if os.path.exists(_ij) else {}
     _pk_g = [r for r in P.rd(P.PICKS) if r.get("result") in ("W", "L", "P")]
     _spg = [r for r in _pk_g if r.get("grade") == P.SP_GRADE]
     sp_rec = "-".join(str(sum(r["result"] == x for r in _spg)) for x in "WLP")
-    sp_n = sum(r["result"] in ("W", "L") for r in _spg)
     # 11/20 Paul 「nfl 처리해줘」 — A6 겹침 한 줄(picks.py stats c0c5a58 과 같은 판정 · 장부 따로 · 합산 안 함)
     _a6g = {(r["id"].split(":")[0], r["side"].split()[0]) for r in _pk_g if r.get("grade") == P.ANGLE_GRADES["A6"] and r.get("side")}
     sp_ov = sum(1 for r in _spg if r.get("side") and (r["id"].split(":")[0], r["side"].split()[0]) in _a6g)
@@ -1939,7 +1942,7 @@ def main():
         sp_res = result_of(sp, gk) if sp else ""
         if show_sp:
             items.insert(0, f'<li><span class="tag obs" title="조건부 스프레드 픽 — 기록용 · 돈 아님 · 이길 팀 예측과 다른 장부">스프레드 픽</span> '
-                            + (f'<b title="{esc(sp.get("note", ""))}">{esc(sp["side"])}</b> {hit(sp_res)}' if sp else '<span class="muted">없음(걸린 조건 없음)</span>') + "</li>")
+                            + (f'<b title="{esc(sp.get("note", ""))}">{esc(sp["side"])}</b> {hit(sp_res)}' if sp else f'<span class="muted">{"없음(걸린 조건 없음)" if P.sp_active(g) else "중단(12/27)"}</span>') + "</li>")
         lines = f'<ul class="lines">{"".join(items)}</ul>' if items else ""
         if NEWTBL["on"]:   # 11/21 밤 — 주전 결장·팀별 기록 줄 → 팀 상태 표 · 관찰 목록 → 관찰 표(「해당 없음」 한 줄)
             orows, none_ = [], []
@@ -1954,9 +1957,9 @@ def main():
                 used_codes.update([_k] if _pl else [])
                 orows.append((f'스프레드 픽 <span class="muted">— {esc(_k)} {esc(_pl[0].replace(" 관찰", "")) if _pl else ""}</span>',
                               f'<b>{esc(sp["side"])}</b><span class="sub2">{esc(_why)}{(" · " + esc(N.SP_HIST[_k])) if _k in N.SP_HIST else ""}</span>',
-                              N._live_rec(_allp, lambda x: x.get("grade") == P.SP_GRADE)[0] + " · 판정 30픽", "기록용(돈 아님)", hit(sp_res)))
+                              N._live_rec(_allp, lambda x: x.get("grade") == P.SP_GRADE)[0] + " · 12/27 판정 = 폐기", "기록용(돈 아님)", hit(sp_res)))
             elif show_sp:
-                none_.append("스프레드 픽(걸린 조건 없음)")
+                none_.append("스프레드 픽(걸린 조건 없음)" if P.sp_active(g) else "스프레드 픽(12/27 중단)")
             for r in obs:
                 _why = re.sub(r"\s*·\s*\d{1,2}-\d{1,2} \d{1,2}:\d{2} PT 판$", "", r.get("note", ""))
                 if r["grade"].startswith("새 정보"):
@@ -1973,7 +1976,7 @@ def main():
                 orows.append((f'{esc(_k)} ' + (f'<abbr class="term" title="{esc(_pl[1])}">{esc(_pl[0].replace(" 관찰", ""))}</abbr>' if _pl else esc(r["grade"])),
                               f'<b>{esc(r["side"])}</b><span class="sub2">{esc(_why)}</span>',
                               _rec + (f" · 판정 {_tg}픽" if _tg else ""), N.ANGLE_USE.get(_k, "관찰 기록만"), hit(result_of(r, gk))))
-            obs_tbl = (('<div class="bth">관찰 각도 · 스프레드 픽 <span class="muted">— 돈 안 건 기록 · 성적은 올해</span></div><div class="bt obt"><table><thead><tr>'
+            obs_tbl = ((f'<div class="bth">관찰 각도{" · 스프레드 픽" if show_sp else ""} <span class="muted">— 돈 안 건 기록 · 성적은 올해</span></div><div class="bt obt"><table><thead><tr>'
                         '<th>항목</th><th>이 경기 쪽·라인</th><th>지금 성적</th><th>용도</th><th>결과</th></tr></thead><tbody>'
                         + "".join(f"<tr><td>{a1}</td><td data-l=\"쪽·라인\">{a2}</td><td class=\"num\" data-l=\"지금 성적\">{esc(a3)}</td><td data-l=\"용도\">{esc(a4)}</td><td data-l=\"결과\">{a5}</td></tr>" for a1, a2, a3, a4, a5 in orows)
                         + "</tbody></table></div>") if orows else "") + (f'<div class="none1">해당 없음 — {esc(" · ".join(none_))}</div>' if none_ else "")
@@ -2031,7 +2034,7 @@ def main():
                       f'<td data-s="{bp_ if bp_ is not None else ""}">{pub_cell}</td>' + so_cell +
                       f'<td data-s="{ml_s}"{ml_tt}>{esc(ml_txt)}</td>' + spr_cell +
                       f'<td>{esc(vw0) or "—"}</td>'
-                      + ((f'<td data-s="{esc(sp["side"])}">{esc(sp["side"])} {hit(sp_res)}</td>' if sp else '<td data-s=""><span class="muted">없음</span></td>') if show_sp else "")
+                      + ((f'<td data-s="{esc(sp["side"])}">{esc(sp["side"])} {hit(sp_res)}</td>' if sp else f'<td data-s=""><span class="muted">{"없음" if P.sp_active(g) else "중단"}</span></td>') if show_sp else "")
                       + f'<td data-s="{res_s}">{res_txt}</td></tr>'))
         wxc = weather_chip(g) if NEWTBL["on"] else ""
         xmeta = f'<div class="meta">{div}{neu}{wxc}</div>' if (div or neu or wxc) else ""
@@ -2058,7 +2061,7 @@ def main():
     cmp_tbl = ('<div class="tblwrap"><table class="cmp"><thead><tr><th>경기</th><th>시간(PT)</th><th>예측 승자(시장)</th><th>★</th><th>발행 예측</th><th title="주전(시즌 스냅 60%+) 중 결장 확정(공식 비활성·Out·IR) 수 — 킥오프 전 마지막 다이제스트 판 · 많이 빠진 쪽 굵게 · 마우스를 대면 이름">주전 결장</th>'
                f'<th>{term("ML")} 페이버릿</th><th title="시장 = DraftKings 스프레드(예측 기록 판 · 킥오프 때 동결) · 우리 = 우리 드라이브 모델 예상 점수 차 · 「KC -3」 = KC 가 3점 차 이상 이긴다는 뜻 · 표시용(이길 팀 예측·★과 무관)">스프레드 <small class="muted">시장 · 우리</small></th><th>판단</th>'
                + (f'<th title="조건부 스프레드 픽(사전 등록 SP) — 조건 셋 중 하나가 걸린 경기만 — 홈 언더독 +7 이상(A7) · 키 넘버 3·7 을 넘긴 라인 이동의 반대쪽(A6) · 주력 러셔가 빠져 러시 점수(육각형)가 10점+ 깎인 팀의 상대(A13) · '
-                  f'기록용(돈 아님) · 이길 팀 예측과 다른 장부 · 시즌 {sp_rec}(W-L-P · {sp_n}/30픽) · {esc(sp_ov_txt)}">스프레드 픽 <small class="muted">{sp_rec}</small></th>' if show_sp else "")
+                  f'기록용(돈 아님) · 이길 팀 예측과 다른 장부 · 시즌 {sp_rec}(W-L-P) · {SP_END} · {esc(sp_ov_txt)}">스프레드 픽 <small class="muted">{sp_rec}</small></th>' if show_sp else "")
                + f'<th title="끝난 경기: 최종 점수 · 시장 예측 맞힘/틀림 · 스프레드 어느 쪽 커버(초록 = 발행 예측 팀 커버 · 빨강 = 못 함 · 발행 없으면 무색) · 오버/언더 + 두 팀 합계(라인 = DK 마감, 채점 전엔 킥오프 전 마지막 수집 판)">결과</th></tr></thead>'
                '<tbody>%%ROWS%%</tbody></table></div>')
     # 미기록 경보(10/29 Paul 「넣기」 · NBA 1005810): 킥오프 15분 안 ~ 240분 지남인데 정식 발행 기록(predictions src=발행 · flag 없음)이 없는 경기 — 보드를 만든 순간 기준
@@ -2192,8 +2195,9 @@ def main():
             _gl.setdefault(k, N.ANGLE_PLAIN[k][0] + " — " + N.ANGLE_PLAIN[k][1])
         leg_new = ('<div><b>펼침 맨 위 표</b> — <b>팀 상태</b> = 전적(전체 · 홈 · 원정)·휴식·직전 경기·예상 선발 QB·주전 결장·팀별 기록을 두 팀 나란히(값만 · 예측 확률·★ 근거 아님). '
                    '주전 결장 = 시즌 스냅 60%+ 중 결장 확정(공식 비활성·Out·IR)만, 출전 불투명·미확인은 안 셈 · 킥오프 전 마지막 다이제스트 판 기준. 「모델 −4.5」 = 백업 QB 감점(우리 모델 점수에만 · 발행 확률은 시장 값). '
-                   '<b>관찰 각도 · 스프레드 픽</b> = 돈 안 건 기록 — 스프레드 픽은 조건부 · 기록용 · 사전 등록 SP · 30픽에서 판정 · 이길 팀 예측·★·ML 판단과 무관'
-                   f'(시즌 {esc(sp_rec)}(W-L-P) · {esc(sp_ov_txt)}). 발행문 명단은 팀별 표(★ = 주전 · 스냅 = 시즌 스냅 비율 · 주전 먼저), 「없음」 줄은 「해당 없음」 한 줄로 모았어요.</div>'
+                   + (f'<b>관찰 각도 · 스프레드 픽</b> = 돈 안 건 기록 — 스프레드 픽은 조건부 · 기록용 · {SP_END} · 이길 팀 예측·★·ML 판단과 무관'
+                      f'(시즌 {esc(sp_rec)}(W-L-P) · {esc(sp_ov_txt)}). ' if show_sp else '<b>관찰 각도</b> = 돈 안 건 기록 — 이길 팀 예측·★·ML 판단과 무관. ')
+                   + '발행문 명단은 팀별 표(★ = 주전 · 스냅 = 시즌 스냅 비율 · 주전 먼저), 「없음」 줄은 「해당 없음」 한 줄로 모았어요.</div>'
                    + ('<div><b>백업·대체 선수 기록</b>(16주차~ · 팀 상태 표 바로 아래) = 다이제스트 「백업·대체 선수 기록」 줄 그대로(킥오프 전 마지막 판 · 보드가 다시 계산하지 않음) — '
                       '백업 QB 가 「주로 던진 경기」(팀 드롭백의 절반 이상)의 팀 성적·패스 기록, 최근 경기·올해 팀 QB별 성적·대학 기록(눌러서 펼치기), '
                       '올해 기록이 얇은 대체 러닝백·리시버의 통산·역할이 컸던 경기 · 값만(예측 확률·★·판단·스프레드 픽 근거 아님) · 표본이 작아요.</div>' if a.week >= BB.FROM_WEEK else '')
@@ -2288,7 +2292,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
 {BF.CSS if BF.on(a.week) else ""}
 {BC.CSS if BC.on(a.week) else ""}
 {BT.CSS if BT.on(a.week) else ""}
-{BP.CSS if BP.on(a.week) else ""}
+{BP.css(show_sp) if BP.on(a.week) else ""}
 {BF.PHONE_CSS if BF.on(a.week) else ""}
 {BC.PHONE_CSS if BC.on(a.week) else ""}
 {logo_css}
@@ -2323,7 +2327,7 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
   <div><table class="tiers"><thead><tr><th>별</th><th>W-L</th><th>올해</th><th>2018~25 기대</th></tr></thead><tbody>{star_rows}</tbody></table>
   <p class="note">1~4주차 일부는 마감 배당으로 소급한 기록이에요. 표본이 작아 몇 주는 기대와 어긋나는 게 정상이에요.</p></div>
   <details class="more"><summary>숫자 자세히</summary>
-    <p>승자 예측 시즌 · 시장 {ms.get("w", 0)}-{ms.get("l", 0)} · 발행 {psum.get("발행", {}).get("w", 0)}-{psum.get("발행", {}).get("l", 0)} · 우리 모델 {psum.get("모델", {}).get("w", 0)}-{psum.get("모델", {}).get("l", 0)}{(f" · 스프레드 픽 {sp_rec}(W-L-P · 판정까지 {sp_n}/30픽) · " + esc(sp_ov_txt)) if show_sp else ""}</p>
+    <p>승자 예측 시즌 · 시장 {ms.get("w", 0)}-{ms.get("l", 0)} · 발행 {psum.get("발행", {}).get("w", 0)}-{psum.get("발행", {}).get("l", 0)} · 우리 모델 {psum.get("모델", {}).get("w", 0)}-{psum.get("모델", {}).get("l", 0)}{(f" · 스프레드 픽 {sp_rec}(W-L-P · {SP_END}) · " + esc(sp_ov_txt)) if show_sp else ""}</p>
   </details>
   {prev_week_link(a.week)}
   <p class="note">표시 전용 — 재계산 없음 · 정본은 다이제스트(DIGEST.md)·발행문·picks.csv · 배당은 DraftKings(ESPN), 경기가 시작되면 ESPN 에서 사라져 끝난 경기엔 표시하지 않아요.</p>
@@ -2332,6 +2336,8 @@ nav.weeks a{{color:var(--ink)}}nav.weeks b.cur{{color:var(--ink);text-decoration
         page = BC.finish(page)
     if BT.on(a.week):
         page = BT.finish(page)
+    if a.week >= 11 and not show_sp:   # 12/27 중단 — 여러 칸 캡션의 「값만(… · 판단·스프레드 픽 근거 아님)」 에서도 뺀다
+        page = page.replace("·판단·스프레드 픽 근거 아님", "·판단 근거 아님")
     out = a.out or os.path.join(os.path.dirname(HERE), "board", f"board-w{a.week:02d}.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(page)
