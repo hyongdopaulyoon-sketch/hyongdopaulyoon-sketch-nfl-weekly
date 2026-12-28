@@ -150,15 +150,17 @@ def _finals(week):
     return out
 
 
-def backfill(week):
+def backfill(week, final_only=False):
     """시장 예측 소급(2026-10-05 Paul 승인) — 킥오프 전 기록이 없는 경기만, nflverse 마감 ML·스프레드·총점으로.
-    made_at 「소급(마감)」 — 마감 값은 킥오프 직전 시장이라 그 시점 예측과 같은 성격이지만, 실시간 기록과 구분해 둔다. 발행·모델 행은 만들지 않는다."""
-    rows = [r for r in N.rd(path(week)) if not (r["src"] == "시장" and r["made_at"].startswith("소급"))]   # 소급 시장 행은 다시 만든다
+    made_at 「소급(마감)」 — 마감 값은 킥오프 직전 시장이라 그 시점 예측과 같은 성격이지만, 실시간 기록과 구분해 둔다. 발행·모델 행은 만들지 않는다.
+    final_only(2026-12-28) = 끝난 경기만 — 채점(weekly.py --grade) 때 자동으로 돈다: 기록 시점에 ML 이 내려가(OFF) 시장 행이 빠진 채 킥오프한 경기(8주차 ATL@TB)가 시즌 성적·팀별 기록에서 사라지던 것."""
+    rows = [r for r in N.rd(path(week)) if final_only or not (r["src"] == "시장" and r["made_at"].startswith("소급"))]   # 소급 시장 행은 다시 만든다(채점 때 자동 실행은 있던 행을 건드리지 않고 빠진 경기만)
     keep = {(r["game"], r["src"]): r for r in rows}; n = 0
+    fin = _finals(week) if final_only else None
     dk = {r["game"]: r for r in N.rd(os.path.join(N.week_dir(week), "closing.csv"))}   # DK 마감(ESPN pickcenter) 우선 — 4주차 실시간 기록과 같은 북
     for g in _cache_games(week):
         gk = f'{g["away_team"]}@{g["home_team"]}'
-        if (gk, "시장") in keep or g.get("game_type", "REG") != "REG":
+        if (gk, "시장") in keep or g.get("game_type", "REG") != "REG" or (final_only and gk not in fin):
             continue
         c = dk.get(gk)
         if c and N.fnum(c.get("spread_home")) is not None and N.fnum(c.get("total")) is not None and c.get("ml_home"):
@@ -331,6 +333,8 @@ def main():
         for wk in range(int(lo), int(hi or lo) + 1):
             backfill(wk); grade(wk)
         return
+    if a.cmd == "grade":
+        backfill(a.week, final_only=True)   # 끝났는데 시장 행이 없는 경기를 마감 값으로(2026-12-28)
     {"record": lambda: record(a.week), "grade": lambda: grade(a.week), "report": lambda: report(a.week)}[a.cmd]()
 
 

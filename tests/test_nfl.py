@@ -931,3 +931,23 @@ def test_board_team_state_expected_wins():
     m = lambda x: f'<br><span class="muted">시장 기대 {x}</span>'
     assert f'우리가 승자로 예측</td><td>4-2{m("3.4승, +0.6")}</td><td>9-1{m("7.0승, +2.0")}</td>' in h
     assert f'상대를 승자로 예측</td><td>0-0</td><td>2-1{m("1.8승, +0.2")}</td>' in h
+
+
+def test_backfill_fills_finished_game_without_market_row(tmp_path, monkeypatch):
+    """2026-12-28(보드 제보 · 8주차 ATL@TB): 기록 시점에 ML 이 내려가 시장 행이 없던 경기 — 채점 때 끝난 경기만 마감 값으로 채우고, 실시간 행과 아직 안 끝난 경기는 건드리지 않는다."""
+    import predictions as PR
+    live = {k: "" for k in PR.HDR} | dict(game_id="g1", week="8", game="CAR@GB", src="시장", pick="GB", p_pick="0.6220", made_at="10-29 16:24", line_home="-3.5", total_line="47.5")
+    PR.N.wcsv(str(tmp_path / "predictions.csv"), PR.HDR, [[live[k] for k in PR.HDR]])
+    PR.N.wcsv(str(tmp_path / "closing.csv"), ["game", "spread_home", "total", "ml_away", "ml_home"],
+              [["CAR@GB", "-4", "47", "+160", "-190"], ["ATL@TB", "-2.5", "43.5", "+110", "-130"], ["CHI@SEA", "-3", "44", "+130", "-150"]])
+    monkeypatch.setattr(PR.N, "week_dir", lambda w: str(tmp_path))
+    monkeypatch.setattr(PR, "_cache_games", lambda w: [{"away_team": g[:3], "home_team": g[4:], "game_id": g, "game_type": "REG"} for g in ("CAR@GB", "ATL@TB", "CHI@SEA")])
+    monkeypatch.setattr(PR, "_finals", lambda w: {"CAR@GB": (10.0, 20.0), "ATL@TB": (0.0, 16.0)})
+    for _ in range(2):   # 두 번 돌려도 같은 결과
+        PR.backfill(8, final_only=True); PR.grade(8)
+        R = {(r["game"], r["src"]): r for r in PR.N.rd(str(tmp_path / "predictions.csv"))}
+        assert set(R) == {("CAR@GB", "시장"), ("ATL@TB", "시장")}
+        assert R[("CAR@GB", "시장")]["p_pick"] == "0.6220" and R[("CAR@GB", "시장")]["made_at"] == "10-29 16:24" and R[("CAR@GB", "시장")]["result"] == "W"
+        assert R[("ATL@TB", "시장")]["pick"] == "TB" and R[("ATL@TB", "시장")]["result"] == "W" and R[("ATL@TB", "시장")]["made_at"] == "소급(DK 마감)" and 0.54 < float(R[("ATL@TB", "시장")]["p_pick"]) < 0.55
+    PR.backfill(8)
+    assert ("CHI@SEA", "시장") in {(r["game"], r["src"]) for r in PR.N.rd(str(tmp_path / "predictions.csv"))}
