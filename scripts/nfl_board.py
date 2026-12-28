@@ -1584,6 +1584,9 @@ def team_state_html(week, g, pk, so, so_src, inj, hexg=None, poly=({}, ""), fin=
         labs = [k for k, _ in tl[A] if k != "전적"] + [k for k, _ in tl[H] if k != "전적" and k not in [k2 for k2, _ in tl[A]]]
         for k in labs:
             da, dh = dict(tl[A]).get(k, "—"), dict(tl[H]).get(k, "—")
+            ek = {"우리가 승자로 예측": "for", "상대를 승자로 예측": "ag"}.get(k)   # 2026-12-28 Paul 「둘 다 이대로 진행해」 — 시장 기대 승수(값만 · 회색 꼬리 · 색 강조 없음)
+            if ek:
+                da, dh = [(v, TT.exp_txt(t, ek).strip("()")) for t, v in ((A, da), (H, dh))]
             rows.append((k, da, dh, "", "", "팀별 기록 — 추적기 엑셀 「팀별」 시트와 같은 값"))
     except Exception as e_:
         print("팀별 기록 생략:", e_, file=sys.stderr)
@@ -1911,7 +1914,7 @@ def main():
         if B3.on(a.week):   # 12/24 「보드 3d화」 — 기울인 바닥·두께·그림자(값·표는 그대로)
             hex_html = B3.hex3d(hex_html)
         try:   # 팀별 기록(11/16 Paul 「보드에도 팀별 기록 넣어줘」) — 값만, 설명은 머리 안내에 한 번
-            _tl = [TT.team_line(t).split(" — ", 1) for t in (A, H)]
+            _tl = [TT.team_line(t, True, True).split(" — ", 1) for t in (A, H)]
             _tb = TT.table()[0]
 
             def _wp(t):   # 전적 승률(무승부 = 반 승)
@@ -2205,6 +2208,7 @@ def main():
             _gl.setdefault(k, N.ANGLE_PLAIN[k][0] + " — " + N.ANGLE_PLAIN[k][1])
         leg_new = ('<div><b>펼침 맨 위 표</b> — <b>팀 상태</b> = 전적(전체 · 홈 · 원정)·휴식·직전 경기·예상 선발 QB·주전 결장·팀별 기록을 두 팀 나란히(값만 · 예측 확률·★ 근거 아님). '
                    '주전 결장 = 시즌 스냅 60%+ 중 결장 확정(공식 비활성·Out·IR)만, 출전 불투명·미확인은 안 셈 · 킥오프 전 마지막 다이제스트 판 기준. 「모델 −4.5」 = 백업 QB 감점(우리 모델 점수에만 · 발행 확률은 시장 값). '
+                   '<b>시장 기대</b> = 그 경기들의 시장 확률을 더한 승수(70%짜리 10경기면 7승), 뒤 숫자 = 실제 승 − 기대. 과거 검정에서 다음 경기로 이어진다고 볼 근거가 부족해 확률과 ★에는 넣지 않아요. '
                    + (f'<b>관찰 각도 · 스프레드 픽</b> = 돈 안 건 기록 — 스프레드 픽은 조건부 · 기록용 · {SP_END} · 이길 팀 예측·★·ML 판단과 무관'
                       f'(시즌 {esc(sp_rec)}(W-L-P) · {esc(sp_ov_txt)}). ' if show_sp else '<b>관찰 각도</b> = 돈 안 건 기록 — 이길 팀 예측·★·ML 판단과 무관. ')
                    + '발행문 명단은 팀별 표(★ = 주전 · 스냅 = 시즌 스냅 비율 · 주전 먼저), 「없음」 줄은 「해당 없음」 한 줄로 모았어요.</div>'

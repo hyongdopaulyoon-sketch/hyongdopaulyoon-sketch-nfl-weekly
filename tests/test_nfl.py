@@ -917,3 +917,17 @@ def test_board_marks_retired_angles():
     import nfl_board as B
     assert B.retired_note("A6") == "12/27 판정 = 폐기" and B.retired_note("A10") == "11/15 판정 = 폐기"
     assert B.retired_note("A8") == "" and B.retired_note("A9") == ""
+
+
+def test_board_team_state_expected_wins():
+    """2026-12-28 Paul 「둘 다 이대로 진행해」 — 팀 상태 표의 두 예측 행에 시장 기대 승수(회색 꼬리 · 색 강조 없음) · 기대가 없는 칸은 성적만."""
+    import nfl_board as B, team_track as TT
+    row = lambda t, f, ag, *e: [t, "11-3", f, "", ag, "", "", "", "7-6-1", "", "0-0", "", "0-0", "", "", "", "", *e]
+    TT._T["v"] = ({"NYG": row("NYG", "4-2", "0-0", 3.4, 0.6, None, None), "DET": row("DET", "9-1", "2-1", 7.0, 2.0, 1.8, 0.2)}, {})
+    try:
+        h = B.team_state_html(1, {"away": "NYG", "home": "DET"}, "DET", None, "", {})
+    finally:
+        TT._T.clear()
+    m = lambda x: f'<br><span class="muted">시장 기대 {x}</span>'
+    assert f'우리가 승자로 예측</td><td>4-2{m("3.4승, +0.6")}</td><td>9-1{m("7.0승, +2.0")}</td>' in h
+    assert f'상대를 승자로 예측</td><td>0-0</td><td>2-1{m("1.8승, +0.2")}</td>' in h
