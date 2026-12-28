@@ -43,7 +43,23 @@ G_HDR = ["주차", "경기", "시장 승자", "시장 %", "발행 예측", "발�
          "개장 스프레드(홈)", "조건부 스프레드 픽", "조건", "조건부 결과"]
 T_HDR = ["팀", "팀 전적", "승자로 예측 W-L", "적중%", "상대를 승자로 예측 W-L", "적중%", "이 팀 경기 예측 합", "적중%",
          "팀 스프레드 성적 W-L(-P)", "커버%", "스프레드 픽 = 이 팀 W-L(-P)", "적중%", "스프레드 픽 = 상대 W-L(-P)", "적중%",
-         "승자로 예측했을 때 커버 W-L(-P)", "커버%", "비고"]
+         "승자로 예측했을 때 커버 W-L(-P)", "커버%", "비고",
+         "승자로 예측 — 시장 기대 승", "실제−기대", "상대를 승자로 예측 — 시장 기대 승", "실제−기대"]
+
+
+def _ml_p(ml):
+    v = fnum(ml)
+    return None if not v else (-v / (-v + 100) if v < 0 else 100 / (v + 100))
+
+
+def closing_probs():
+    """{game_id: 홈 이길 확률(마감 ML 무비그 · nflverse 일정)} — 팀별 「시장 기대 승」(2026-12-28 · 과거 검정 team_carry_bt.py 와 같은 값)."""
+    out, p = {}, os.path.join(DATA, "cache", "games.csv")
+    for x in csv.DictReader(open(p, encoding="utf-8-sig", newline="")) if os.path.exists(p) else []:
+        a, h = _ml_p(x.get("away_moneyline")), _ml_p(x.get("home_moneyline"))
+        if a and h:
+            out[x["game_id"]] = h / (a + h)
+    return out
 
 
 def game_rows():
@@ -63,7 +79,7 @@ def game_rows():
             gm = x.get("game") or (f'{x.get("away")}@{x.get("home")}' if x.get("away") else "")
             if gm and fnum(x.get("open_spread_home")) is not None:
                 opens[(wk, gm)] = fnum(x["open_spread_home"])
-    out = []
+    out, cl = [], closing_probs()
     for gid, d in G.items():
         a, h = d["game"].split("@")
         mk, md, pb, mc = d.get("시장", {}), d.get("모델", {}), d.get("발행", {}), d.get("_model", {})
@@ -87,6 +103,10 @@ def game_rows():
                 side, line = (h, sp) if diff > 0 else (a, -sp)
                 sres = "" if cov is None else ("P" if cov == 0 else ("W" if (cov > 0) == (side == h) else "L"))
                 side_txt = f"{side} {line:+g}"
+        mp = cl.get(gid)   # 예측 승자의 시장 이길 확률: 마감 ML 무비그 · 없으면 기록된 시장 행
+        if mp is None and fnum(mk.get("p_pick")) is not None and mk.get("pick") in (a, h):
+            mp = fnum(mk["p_pick"]) if mk["pick"] == h else 1 - fnum(mk["p_pick"])
+        mp = None if mp is None or pw not in (a, h) else (mp if pw == h else 1 - mp)
         fc = "" if cov is None or pw not in (a, h) else ("P" if cov == 0 else ("W" if (cov > 0) == (pw == h) else "L"))
         # 조건부 스프레드 픽(2026-11-15 사전 등록 SP · 소급): A7 홈 언더독 +7 이상 → 홈 · A6 개장→마감이 3·7 을 넘겨 움직였으면 반대쪽 · 둘이 반대면 픽 없음
         op = opens.get((d["week"], d["game"])); cv = []
@@ -103,7 +123,7 @@ def game_rows():
                     "스프레드(홈)": sp if sp is not None else "", "모델 마진(홈)": round(mm, 1) if mm is not None else "", "차(모델−시장)": diff,
                     "스프레드 픽": side_txt if side else "", "실제 마진(홈)": act if act is not None else "", "스프레드 결과": sres, "예측 승자 커버": fc,
                     "개장 스프레드(홈)": op if op is not None else "", "조건부 스프레드 픽": ctxt, "조건": " + ".join(w for _, w in cv), "조건부 결과": cres,
-                    "_a": a, "_h": h, "_side": side, "_cov": cov})
+                    "_a": a, "_h": h, "_side": side, "_cov": cov, "_mp": mp})
     out.sort(key=lambda r: (r["주차"], r["경기"]))
     return out
 
@@ -120,6 +140,8 @@ def team_table(rows):
         if r["발행 적중"] in ("W", "L") and r["발행 예측"] in (a, h):
             pw = r["발행 예측"]; opp = h if pw == a else a
             T[pw]["for_" + r["발행 적중"]] += 1; T[opp]["ag_" + r["발행 적중"]] += 1
+            if r.get("_mp") is not None:   # 2026-12-28 Paul 「둘 다 이대로 진행해」: 시장 기대 승수(_e)와 센 경기 수(_n)
+                T[pw]["for_e"] += r["_mp"]; T[pw]["for_n"] += 1; T[opp]["ag_e"] += r["_mp"]; T[opp]["ag_n"] += 1
             if r["예측 승자 커버"]:
                 T[pw]["fc_" + r["예측 승자 커버"]] += 1
         cov = r["_cov"]
@@ -134,13 +156,17 @@ def team_table(rows):
 
     def wlp(d, k):
         return f'{d[k + "_W"]}-{d[k + "_L"]}' + (f'-{d[k + "_P"]}' if d[k + "_P"] else "")
+
+    def ex(d, k):   # (시장 기대 승수, 실제 − 기대) · 경기가 없거나 시장 확률이 빠진 경기가 있으면 빈칸
+        n = d[k + "_W"] + d[k + "_L"]
+        return [None, None] if not n or d[k + "_n"] != n else [round(d[k + "_e"], 1), round(d[k + "_W"] - round(d[k + "_e"], 1), 1)]
     out = []
     for t in sorted(T):
         d = T[t]; n = d["for_W"] + d["for_L"] + d["ag_W"] + d["ag_L"]
         out.append([t, f'{d["w"]}-{d["l"]}' + (f'-{d["t"]}' if d["t"] else ""), f'{d["for_W"]}-{d["for_L"]}', pct(d["for_W"], d["for_L"]), f'{d["ag_W"]}-{d["ag_L"]}', pct(d["ag_W"], d["ag_L"]),
                     f'{d["for_W"] + d["ag_W"]}-{d["for_L"] + d["ag_L"]}', pct(d["for_W"] + d["ag_W"], d["for_L"] + d["ag_L"]),
                     wlp(d, "ats"), pct(d["ats_W"], d["ats_L"]), wlp(d, "sp"), pct(d["sp_W"], d["sp_L"]), wlp(d, "spo"), pct(d["spo_W"], d["spo_L"]),
-                    wlp(d, "fc"), pct(d["fc_W"], d["fc_L"]), "표본 적음" if n < 5 else ""])
+                    wlp(d, "fc"), pct(d["fc_W"], d["fc_L"]), "표본 적음" if n < 5 else ""] + ex(d, "for") + ex(d, "ag"))
     return out
 
 
@@ -189,7 +215,7 @@ def pred_sheets(wb, head, fill):
         c.font = head; c.fill = fill; c.alignment = Alignment(horizontal="center", wrap_text=True)
     for row in team_table(rows):
         t.append(row)
-    t.append([]); t.append(["읽는 법", "승자 예측 = 정식 발행 + 소급(시장 값) · 스프레드 = DK 마감(소급 주)·기록 시점 홈 라인 · 스프레드 픽 = 모델 마진 쪽(소급 · 기록용 · 돈 아님) · 1주차는 모델 기록이 없어 스프레드 픽 없음 · 5경기 미만 표본 적음"])
+    t.append([]); t.append(["읽는 법", "시장 기대 승 = 그 경기들의 마감 시장 확률을 더한 승수(값만 — 12/28 과거 검정: 다음 경기로 이어진다고 볼 근거 부족) · 승자 예측 = 정식 발행 + 소급(시장 값) · 스프레드 = DK 마감(소급 주)·기록 시점 홈 라인 · 스프레드 픽 = 모델 마진 쪽(소급 · 기록용 · 돈 아님) · 1주차는 모델 기록이 없어 스프레드 픽 없음 · 5경기 미만 표본 적음"])
     t.freeze_panes = "B2"; t.row_dimensions[1].height = 44
     for i in range(1, len(T_HDR) + 1):
         t.column_dimensions[get_column_letter(i)].width = 7 if i == 1 else 12

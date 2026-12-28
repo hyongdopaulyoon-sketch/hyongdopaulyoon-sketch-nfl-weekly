@@ -229,6 +229,29 @@ def test_team_table_counts_ties():
     assert t["NYG"][1] == "1-0-1" and t["DAL"][1] == "0-0-1" and t["PHI"][1] == "0-1" and t["NYG"][8] == "2-0" and "SF" not in t
 
 
+def test_team_table_expected_wins():
+    """2026-12-28 Paul 「둘 다 이대로 진행해」: 팀별 기록에 시장 기대 승수 — 고른 팀·상대 양쪽 · 시장 확률이 빠진 경기가 있으면 표시하지 않음 · 줄 앞쪽 칸 순서는 그대로."""
+    import tracker_xlsx as TX, team_track as TT
+    g = lambda a, h, pick, win, mp: {"발행 적중": "W" if pick == win else "L", "발행 예측": pick, "예측 승자 커버": "", "스프레드 결과": "", "_side": "", "_a": a, "_h": h, "결과(승자)": win, "실제 마진(홈)": 3.0, "_cov": None, "_mp": mp}
+    t = {r[0]: r for r in TX.team_table([g("NYG", "DET", "DET", "DET", 0.7), g("CHI", "DET", "DET", "CHI", 0.6), g("DET", "GB", "DET", "DET", 0.52), g("SF", "SEA", "SEA", "SEA", None)])}
+    assert t["DET"][2] == "2-1" and t["DET"][17:] == [1.8, 0.2, None, None] and t["CHI"][17:] == [None, None, 0.6, -0.6] and t["SEA"][17:19] == [None, None]
+    assert len(TX.T_HDR) == len(t["DET"]) == 21 and t["SEA"][16] == "표본 적음"
+    TT._T["v"] = (t, {})
+    try:
+        ln = TT.digest_line("NYG", "DET")
+        assert "DET — 전적 2-1 · 우리가 승자로 예측 2-1(시장 기대 1.8승, +0.2) · 상대를 승자로 예측 0-0 · 팀 스프레드" in ln and ln.count("): ") == 1
+        assert "시장 기대" not in TT.team_line("DET")   # 보드의 비교 표는 W-L 로 끝나는 조각만 읽는다
+    finally:
+        TT._T.clear()
+
+
+def test_team_carry_backtest_uses_only_earlier_weeks():
+    """2026-12-28 과거 검정: 그 주 전 8경기+ · 기대와 10%p 넘게 벗어난 팀만 · 같은 주는 서로의 기록에 안 들어감."""
+    import team_carry_bt as B
+    R = [{"season": 1, "t": i, "pick": "A", "opp": "Z", "p": 0.6, "won": 0} for i in range(1, 9)] + [{"season": 1, "t": 9, "pick": "A", "opp": "Z", "p": 0.7, "won": 0}]
+    assert B.carry(R) == [(1, -1, 0, 0.7)] and round(B.summ(B.carry(R))["mean"], 3) == 0.7 and B.carry(R[:8]) == []
+
+
 def test_carry_ir_rows_keeps_ir_pushed_out_of_espn_list():
     """2026-11-22: ESPN 25건 밖으로 밀린 IR 선수(PHI Hurts)는 앞 판 행을 이어 붙인다 · 이번 판에 다시 나온 선수·IR 아닌 Out·이번 판에 행이 없는 팀은 건드리지 않는다."""
     import nfl_pull as P
