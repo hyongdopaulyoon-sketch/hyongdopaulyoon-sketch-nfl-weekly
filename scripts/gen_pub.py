@@ -397,7 +397,7 @@ def short_block(key, A, H, day, pt, W, P, ST, nv, sp, tot, mlA, mlH, judge, tr, 
         var.append('  - 서술 전용 관찰(판단 근거 아님): ' + ' / '.join(desc_only) + '.')
     other = []
     if mlo and tto:
-        other.append(f'개장 뒤 ML {mlo.group(1)} {mlo.group(2)} → {mlo.group(3)} · 총점 {tto.group(1)} → {tto.group(2)}')
+        other.append(f'훨씬 앞서 걸린 것으로 보이는 개장값 대비 ML {mlo.group(1)} {mlo.group(2)} → {mlo.group(3)} · 총점 {tto.group(1)} → {tto.group(2)}')
     km = re.search(r'Kalshi 승패 가격은 (.*?)입니다', kalshi_text(sec) or '')
     if km:
         other.append(f'Kalshi {km.group(1).replace(" 사는 값", "")}(수수료 미반영)')
@@ -569,7 +569,7 @@ for key in ORDER:
             else:
                 var.append(f'  - {head}: 이 경기 {clean(side)}' + (f' · {clean(rest)}' if rest else '') + '.')
     if mlo and tto:
-        var.append(f'  - 개장 뒤 ML 이 {mlo.group(1)} {mlo.group(2)} → {mlo.group(3)}, 총점이 {tto.group(1)} → {tto.group(2)} 로 움직였습니다(시장이 이미 소화한 이동 · 값만).')
+        var.append(f'  - 훨씬 앞서 걸린 것으로 보이는 개장값 대비 ML 은 {mlo.group(1)} {mlo.group(2)} → {mlo.group(3)}, 총점은 {tto.group(1)} → {tto.group(2)} 입니다(이번 주에 움직인 폭으로 읽지 않는다 · 값만).')
     ks = kalshi_text(sec)
     if ks:
         var.append(f'  - {ks}')
