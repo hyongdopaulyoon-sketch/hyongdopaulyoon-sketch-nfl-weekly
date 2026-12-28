@@ -21,20 +21,20 @@ def table():
     return _T["v"]
 
 
-def team_line(t):
+def team_line(t, show_sp=True):
     tb, sp = table()
     r = tb.get(t)
     if not r:
         return f"{t} — 기록 없음"
     bits = [f"전적 {r[1]}", f"우리가 승자로 예측 {r[2]}", f"상대를 승자로 예측 {r[4]}", f"팀 스프레드 {r[8]}"]
-    if t in sp:
+    if show_sp and t in sp:   # 2026-12-27 스프레드 픽 중단 — 그 뒤 킥오프 경기는 digest_line 이 뺀다
         d = sp[t]; bits.append(f"스프레드 픽이 이 팀일 때 {d['W']}-{d['L']}" + (f"-{d['P']}" if d["P"] else ""))
     return f"{t} — " + " · ".join(bits) + (" · 표본 적음" if r[16] else "")
 
 
-def digest_line(a, h):
+def digest_line(a, h, show_sp=True):
     return ("- 📒 팀별 기록(올 시즌 · 우리 예측 = 정식 발행 + 발행 기록 없던 주는 시장 승자 소급 · 값만 — 예측 확률·★·판단 근거 아님 · 추적기 엑셀 「팀별」 시트와 같은 값): "
-            + team_line(a) + " / " + team_line(h))
+            + team_line(a, show_sp) + " / " + team_line(h, show_sp))
 
 
 if __name__ == "__main__":
