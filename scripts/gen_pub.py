@@ -388,7 +388,9 @@ def short_block(key, A, H, day, pt, W, P, ST, nv, sp, tot, mlA, mlH, judge, tr, 
                 var.append('  - 백업 QB 감점(N4 — 주전이 아닌 QB 면 모델에서 4.5점 뺌)이 ' + ('·'.join(tms) or clean(side).split(':')[0]) + ' 에 걸림 · 발행 확률은 시장 값 그대로.')
             else:
                 var.append(f'  - {head}: 이 경기 {clean(side)}' + (f' · {clean(rest)}' if rest else '') + '.')
-    if conflict:
+    if conflict and not spk:
+        var.insert(0, '  - 스프레드 관찰(관찰 기록만 · 판단 근거 아님): ' + ', '.join(conflict) + '.')
+    elif conflict:
         lead = ('스프레드 관찰이 서로 반대쪽이라 스프레드 픽이 없음: ' if spk.startswith('없음') else '위 스프레드 픽의 사유: ')
         var.insert(0, '  - ' + lead + ', '.join(conflict) + '. 이길 팀 판단과는 무관.')
     if desc_only:
@@ -427,8 +429,7 @@ def short_block(key, A, H, day, pt, W, P, ST, nv, sp, tot, mlA, mlH, judge, tr, 
 - 시장: 스프레드 홈 {sp} · 총점 {tot} · ML {A} {mlA} / {H} {mlH}
 - 판단: {judge}
 - 팀별 기록: {tr_short(tr)}
-- 스프레드 픽: {spk_short(spk)}
-- 새 정보: {newl}
+{f'- 스프레드 픽: {spk_short(spk)}' + chr(10) if spk else ''}- 새 정보: {newl}
 - 명단:
 ''' + '\n'.join(ros) + f'''
 - 맞대결: {h2h}
@@ -480,7 +481,7 @@ for key in ORDER:
     cand = re.search(r'새 정보 후보\([^)]*\): (.*?) · 관찰 각도', concl)
     cand = cand.group(1) if cand else '없음'
     spk = get(sec, '- 📏 스프레드 픽:')
-    spk = clean(spk[len('- 📏 스프레드 픽:'):]) if spk else '없음'
+    spk = clean(spk[len('- 📏 스프레드 픽:'):]) if spk else None   # 2026-12-27 Paul 「중단하자」: 📏 줄이 없는 경기(12/27 뒤 킥오프)는 스프레드 픽 줄 자체를 쓰지 않는다
     tr = get(sec, '- 📒 팀별 기록')
     tr = tr[tr.index('): ') + 3:]
     tt = table_after(sec, '🏟️ **팀 비교')[0]
@@ -554,6 +555,8 @@ for key in ORDER:
                     var.append(f'  - {head}이 {side} 쪽입니다. 예측 승자({W})와 같은 쪽' + ('이지만 소급 발행이라 관심 판단을 남기지 않습니다.' if RETRO else '이라 소액 관심 근거입니다(페이퍼).'))
                 else:
                     var.append(f'  - {head}이 {side} 쪽입니다. 예측 승자({W})의 반대쪽이라 판단 근거로 쓰지 않습니다.')
+            elif code in ('A6', 'A7', 'A13') and not spk:
+                var.append(f'  - {head}이 {side} 쪽입니다. 관찰 기록만 하고 판단 근거로 쓰지 않습니다.')
             elif code in ('A6', 'A7', 'A13') and spk.startswith('없음'):
                 var.append(f'  - {head}이 {side} 쪽입니다. 스프레드 픽 조건이지만 반대쪽 조건과 상충해 이번 경기는 스프레드 픽이 없습니다. 이길 팀 판단(ML)과는 무관합니다.')
             elif code in ('A6', 'A7', 'A13'):
@@ -609,8 +612,7 @@ for key in ORDER:
 - 시장: 스프레드 홈 {sp} · 총점 {tot} · ML {A} {mlA} / {H} {mlH}
 - 판단: {judge}
 - 팀별 기록: {tr}
-- 스프레드 픽: {spk}
-- 새 정보: 없음
+{f'- 스프레드 픽: {spk}' + chr(10) if spk else ''}- 새 정보: 없음
 - 명단:
   - {CFG["ROSTER_FIRST"]}
   - {A}: {inj[A]}
@@ -648,7 +650,7 @@ for key in ORDER:
                           rules, mlsame, mlo, tto, dmT, dmP, dm, ctx, rk, jl)
     blocks.append(blk)
     why = ['시장 그대로'] + bq
-    if not spk.startswith('없음'):
+    if spk and not spk.startswith('없음'):
         why.append(f'스프레드 픽 {spk.split(" — ")[0]}(기록용)')
     if RETRO:
         why += [m + ' 같은 쪽(소급 — 판단 안 함)' for m in mlsame]
