@@ -411,7 +411,7 @@ def _price_block(a, h, g, hist):
         if g.get("open_spread_home") or g.get("open_total"):
             L.append(f"    ↳ 개장 → 지금: 스프레드 {h} {g.get('open_spread_home') or '?'}({g.get('open_sp_home_odds') or '?'}) → {hl:+g}({g.get('sp_home_odds') or '?'})"
                      f" · 총점 {g.get('open_total') or '?'}(O {g.get('open_over_odds') or '?'}) → {g.get('total')}(O {g.get('over_odds') or '?'})"
-                     f" · ML {h} {g.get('open_ml_home') or '?'} → {g.get('ml_home') or '?'}")
+                     f" · ML {h} {g.get('open_ml_home') or '?'} → {g.get('ml_home') or '?'} · 주의: 올해 ESPN 개장값은 이번 주가 아니라 훨씬 앞서 걸린 값으로 보임(12/27 재점검)")
     L += _poly_lines(a, h, g)
     pts = [x for x in hist if x.get("sp_home_odds")]
     if pts:
