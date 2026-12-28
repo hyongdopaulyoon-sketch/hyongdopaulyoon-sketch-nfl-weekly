@@ -1690,6 +1690,15 @@ def freeze_started(wd, games, inj, inact, hexv, now=None):
 SP_END = "12/27 판정 = 폐기(14-20-4 · 41% · 기준 52.4% 미달)"   # 조건부 스프레드 픽 사전 등록 30픽 판정(picks.SP_VERDICT 와 같은 값)
 
 
+
+def retired_note(k):
+    """폐기한 각도면 「12/27 판정 = 폐기」, 아니면 "" — 정본 = picks.RETIRED_KEYS · ANGLE_VERDICT(12/27 Paul 「A6 종결하자」)."""
+    if k not in P.RETIRED_KEYS:
+        return ""
+    m = re.match(r"폐기\(\d{4}-(\d\d)-(\d\d)", P.ANGLE_VERDICT.get(k, ""))
+    return (f"{int(m.group(1))}/{int(m.group(2))} " if m else "") + "판정 = 폐기"
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--week", type=int, required=True); ap.add_argument("--out")
     ap.add_argument("--hub-out", default=os.path.join(BOARD_DIR, "hub.html"))
@@ -1975,7 +1984,8 @@ def main():
                 _tg = P.ANGLE_TARGET.get(_k)
                 orows.append((f'{esc(_k)} ' + (f'<abbr class="term" title="{esc(_pl[1])}">{esc(_pl[0].replace(" 관찰", ""))}</abbr>' if _pl else esc(r["grade"])),
                               f'<b>{esc(r["side"])}</b><span class="sub2">{esc(_why)}</span>',
-                              _rec + (f" · 판정 {_tg}픽" if _tg else ""), N.ANGLE_USE.get(_k, "관찰 기록만"), hit(result_of(r, gk))))
+                              _rec + (f" · {retired_note(_k)}" if retired_note(_k) else f" · 판정 {_tg}픽" if _tg else ""),
+                              "값만(폐기 · 새 기록 없음)" if retired_note(_k) else N.ANGLE_USE.get(_k, "관찰 기록만"), hit(result_of(r, gk))))
             obs_tbl = ((f'<div class="bth">관찰 각도{" · 스프레드 픽" if show_sp else ""} <span class="muted">— 돈 안 건 기록 · 성적은 올해</span></div><div class="bt obt"><table><thead><tr>'
                         '<th>항목</th><th>이 경기 쪽·라인</th><th>지금 성적</th><th>용도</th><th>결과</th></tr></thead><tbody>'
                         + "".join(f"<tr><td>{a1}</td><td data-l=\"쪽·라인\">{a2}</td><td class=\"num\" data-l=\"지금 성적\">{esc(a3)}</td><td data-l=\"용도\">{esc(a4)}</td><td data-l=\"결과\">{a5}</td></tr>" for a1, a2, a3, a4, a5 in orows)
@@ -2207,7 +2217,7 @@ def main():
                       '값만(예측 확률·★·판단·스프레드 픽 근거 아님).</div>' if a.week >= WB.FROM_WEEK else '')
                    + (PB.LEGEND if a.week >= PB.FROM_WEEK else '')
                    + (('<details class="more"><summary>규칙 코드 풀이 — 발행문 괄호 속 코드(점선 밑줄)의 뜻</summary><ul>'
-                       + "".join(f"<li><b>{esc(k)}</b> — {esc(v)}</li>" for k, v in sorted(_gl.items(), key=lambda kv: (kv[0][0], int(re.sub(r'\D', '', kv[0]) or 0))))
+                       + "".join(f"<li><b>{esc(k)}</b> — {(f'<b>{retired_note(k)}</b> · ' if retired_note(k) else '')}{esc(v)}</li>" for k, v in sorted(_gl.items(), key=lambda kv: (kv[0][0], int(re.sub(r'\D', '', kv[0]) or 0))))
                        + "</ul></details>") if _gl else ""))
     page = f'''<!DOCTYPE html>
 <meta charset="utf-8">{BP.META if BP.on(a.week) else ""}<title>NFL {a.week}주차 보드</title>

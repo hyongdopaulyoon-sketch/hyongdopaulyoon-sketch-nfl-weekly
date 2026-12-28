@@ -887,3 +887,10 @@ def test_a6_retired():
     import picks as P
     assert "A6" in P.RETIRED_KEYS and P.ANGLE_VERDICT["A6"].startswith("폐기")
     assert not {"A7", "A8", "A9", "A11", "A12", "A13", "A14"} & set(P.RETIRED_KEYS)
+
+
+def test_board_marks_retired_angles():
+    """2026-12-27 Paul 「A6 종결하자」 — 보드 관찰 표·코드 풀이에서 폐기한 각도는 「판정 20픽」 대신 「판정 = 폐기」 로 보인다."""
+    import nfl_board as B
+    assert B.retired_note("A6") == "12/27 판정 = 폐기" and B.retired_note("A10") == "11/15 판정 = 폐기"
+    assert B.retired_note("A8") == "" and B.retired_note("A9") == ""
