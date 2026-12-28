@@ -10,8 +10,6 @@
 "out": {
 "CIN": [
 "Cedric Johnson",
-"Chase Brown",
-"Colbie Young",
 "Kyle Dugger",
 "Swayze Bozeman"
 ],
@@ -40,7 +38,6 @@
 ],
 "NYJ": [
 "Anez Cooper",
-"Dylan Parham",
 "Tyler Baron"
 ]
 }
@@ -58,16 +55,11 @@
 "Cole Van Lanen",
 "Daniel Faalele",
 "LeQuint Allen Jr.",
-"Matt Dickerson",
-"Travis Hunter",
 "Zach Durfee"
 ],
 "DAL": [
 "Camden Brown",
-"LT Overton",
-"Malik Hooker",
-"Otito Ogbonnia",
-"TJ Bass"
+"Otito Ogbonnia"
 ]
 }
 },
@@ -81,18 +73,14 @@
 },
 "out": {
 "CLE": [
-"Carson Schwesinger",
 "Mike Hall Jr.",
 "Tyson Campbell"
 ],
 "BAL": [
 "Devontez Walker",
 "Jaylinn Hawkins",
-"Keyon Martin",
 "Mike Green",
-"Nate Wiggins",
-"Rashod Bateman",
-"Trey Hendrickson"
+"Rashod Bateman"
 ]
 }
 },
@@ -113,7 +101,6 @@
 ],
 "MIN": [
 "Gavin Bartholomew",
-"James Pierre",
 "Josh Oliver",
 "Kyle Van Noy"
 ]
@@ -160,9 +147,7 @@
 "ATL": [
 "Bijan Robinson",
 "Billy Bowman Jr.",
-"C.J. Henderson",
-"Drake London",
-"Michael Penix Jr."
+"Drake London"
 ]
 }
 },
@@ -210,7 +195,6 @@
 "Warren McClendon Jr."
 ],
 "SEA": [
-"Irvin Charles",
 "Josh Jobe",
 "Julian Neal",
 "Zach Charbonnet"
@@ -235,7 +219,6 @@
 ],
 "LV": [
 "Jeremy Chinn",
-"Maxx Crosby",
 "Michael Mayer"
 ]
 }
@@ -253,41 +236,13 @@
 "Daiyan Henley",
 "Denzel Perryman",
 "Isaiah World",
-"R.J. Mickens",
 "Tre Harris"
 ],
 "MIA": [
-"Chris Johnson",
 "Chukwuebuka Godrick",
 "Jalen Reagor",
 "Jonah Savaiinaea",
-"Julius Brents",
-"Rodney McGraw",
 "Zayne Anderson"
-]
-}
-},
-"NYG@DET": {
-"spread_home": "-6.5",
-"total": "50.5",
-"ml": "+261/-323",
-"qb": {
-"NYG": "J.J. McCarthy",
-"DET": "Jared Goff"
-},
-"out": {
-"NYG": [
-"Bryan Hudson",
-"Darnell Mooney",
-"Deonte Banks",
-"Jon Runyan",
-"Paulson Adebo"
-],
-"DET": [
-"Blake Miller",
-"Giovanni Manu",
-"Penei Sewell",
-"Thomas Harper"
 ]
 }
 },
@@ -306,13 +261,11 @@
 "Karson Sharar",
 "Kedon Slovis",
 "L.J. Collier",
-"Teagan Quitoriano",
-"Wydett Williams Jr."
+"Teagan Quitoriano"
 ],
 "NO": [
 "Anfernee Jennings",
 "Barion Brown",
-"CJ Donaldson",
 "Martin Emerson",
 "Tyler Shough"
 ]
@@ -328,12 +281,10 @@
 },
 "out": {
 "SF": [
-"C.J. West",
 "Deebo Samuel Sr.",
 "Deommodore Lenoir",
 "Dominick Puni",
 "Isaac Guerendo",
-"Malik Mustapha",
 "Mike Evans"
 ],
 "KC": [
@@ -357,7 +308,6 @@
 "Ed Ingram",
 "Henry To'oTo'o",
 "Marlin Klein",
-"Tank Dell",
 "Tommy Togiai"
 ],
 "PHI": [
@@ -366,10 +316,33 @@
 "Jalyx Hunt",
 "Joe Milton III",
 "Jonathan Greenard",
-"Jonathan Jones",
 "Riq Woolen",
 "Saquon Barkley",
 "Will Shipley"
+]
+}
+},
+"NYG@DET": {
+"spread_home": "-7.0",
+"total": "50.5",
+"ml": "+260/-322",
+"qb": {
+"NYG": "J.J. McCarthy",
+"DET": "Jared Goff"
+},
+"out": {
+"NYG": [
+"Bryan Hudson",
+"Darnell Mooney",
+"Deonte Banks",
+"Jon Runyan",
+"Paulson Adebo"
+],
+"DET": [
+"Blake Miller",
+"Giovanni Manu",
+"Penei Sewell",
+"Thomas Harper"
 ]
 }
 },
@@ -383,9 +356,7 @@
 },
 "out": {
 "CAR": [
-"Darren Waller",
 "Feleipe Franks",
-"Ikem Ekwonu",
 "Jaycee Horn",
 "Patrick Jones II"
 ],
@@ -399,5 +370,5 @@
 ]
 }
 },
-"_stamp": "12-27 21:35"
+"_stamp": "12-28 13:43"
 }
