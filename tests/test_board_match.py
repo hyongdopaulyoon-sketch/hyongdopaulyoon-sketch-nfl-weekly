@@ -24,11 +24,25 @@ def test_switch():
 
 
 def test_css_closed_and_no_cell_background():
-    css = BM.CSS + BM.PHONE_CSS + BM.HUB_CSS
+    css = BM.CSS + BM.PHONE_CSS + BM.OPEN_CSS + BM.HUB_CSS
     assert css.count("{") == css.count("}") and "url(" not in css and "gradient" not in css
-    for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):      # 표 칸 배경 색 없음(11/15) — 펼친 줄 바탕(xrow)만 예외
-        if re.search(r"\b(td|th)\b", sel) and "xrow" not in sel:
-            assert "background" not in body, sel
+    for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):      # 표 칸 배경 색 없음(11/15) — 펼친 줄 바탕(xrow)과 펼치기 단추(::after)만 예외
+        cells = [x for x in re.sub(r":is\((?:[^()]|\([^()]*\))*\)", "", sel).split(",") if re.search(r"\b(td|th)\b", x) and "xrow" not in x and "::after" not in x]
+        assert not cells or "background" not in body.replace("background:none", ""), sel
+
+
+def test_rows_and_folds_show_what_to_press_and_what_is_open():
+    """12/28 Paul 「드롭다운 클릭하면 밑에랑 위에 구분가게 나눠야지」 「색으로 차이를주면될듯」 — 회색 단추 = 접힘 · 노랑 = 펼친 곳."""
+    old = ('<details class="ptd"><summary>선수 표 펼치기 — 왼쪽 NYG</summary>표</details><details class="ptd"><summary>수비 표 펼치기 — 왼쪽 NYG</summary>표</details>'
+           '<details class="bkd"><summary>자세히 — 최근 경기 <span class="muted">(눌러서 펼치기)</span></summary>(눌러서 펼치기)</details><details class="gloss"><summary>용어(눌러서 펼치기)</summary>글</details>')
+    h = BM.finish(PAGE.replace("</div>", old + "</div>", 1))
+    assert h.count('id="match-open"') == 1 and h.count(BM.SCRIPT) == 1 and h.endswith(BM.SCRIPT)
+    assert "<summary>선수 표 — 왼쪽 NYG</summary>" in h and "<summary>수비 표 — 왼쪽 NYG</summary>" in h
+    assert "<summary>자세히 — 최근 경기</summary>(눌러서 펼치기)</details>" in h and "<summary>용어</summary>" in h      # 제목에서만 뺀다(펼친 뒤에도 남던 말)
+    css = BM.OPEN_CSS
+    assert "%%" not in css and "%s" not in css and css.count("--op:") == 1 and css.count("--opb:") == 3      # 밝은 · 어두운 화면 색
+    assert 'content:"펼치기 ▾"' in css and 'content:"접기 ▴"' in css and "nth-child(11)" in css      # 10칸(17주차~) 표도 단추 자리가 있다
+    assert "table.cmp>tbody>tr[data-g]" in BM.SCRIPT and "aria-expanded" in BM.SCRIPT
 
 
 def test_axis_becomes_two_sided_bars():
