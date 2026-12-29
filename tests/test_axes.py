@@ -346,3 +346,23 @@ def test_publication_reads_the_digest_block(monkeypatch):
     assert ns["axis_text"](["## NYG@DET  Mon", "- 🧭 축 비교: 계산 실패(KeyError)", "- 📊 **스탯 비교**:"]) == "- 축 비교: 없음(다이제스트에서 계산되지 않음).\n"
     assert ns["axis_text"](["## NYG@DET  Mon", "- 🧭 축 비교: 계산 불가(모델 파일 없음)"]).startswith("- 축 비교: 없음")
     assert ns["axis_text"](["## NYG@DET  Mon", "- 📊 **스탯 비교**:"]) == "" and ns["axis_note"](["- 📊"]) == ""      # 블록이 없는 옛 판
+
+
+def test_axis_record_is_shown_with_the_market_expectation(monkeypatch):
+    assert AX.rec_text([100, 52, 99.1, 152]) == "100승 52패(시장 기대 99.1승, +0.9)"
+    assert AX.rec_text([64, 63, 67.5, 127]) == "64승 63패(시장 기대 67.5승, -3.5)"
+    assert AX.rec_text([10, 5, 8.0, 12]) == "10승 5패(시장 값 있는 12경기 기대 8.0승)"       # 시장 값이 빠진 경기가 있으면 차를 적지 않는다
+    assert AX.rec_text([60, 40]) == "60승 40패" and AX.rec_text(None) == "—" and AX.rec_text([3, 1, 0.0, 0]) == "3승 1패"
+    v = _v(SA, SH, rec={ax: [100, 52, 99.1, 152] for ax in AX.AXES})
+    monkeypatch.setitem(AX._LIVE, 95, {"NYG@DET": v})
+    monkeypatch.setitem(AX._MODEL, "m", {})
+    L = AX.digest_lines("NYG", "DET", 95)
+    assert "| QB | 쿼터백이 던질 때마다 보탠 점수 가치 | 24 | 92 | DET +68 | 100승 52패(시장 기대 99.1승, +0.9) | — |" in L
+    assert "시장 기대」 = 그 경기들의 마감 시장 확률을 더한 승수" in "\n".join(L)
+    frag = AX.board_html("NYG", "DET", "DET", v)
+    assert "올 시즌 이 축이 가리킨 팀 100승 52패(시장 기대 99.1승, +0.9)" in frag and "시장이 본 승수" in AX.LEGEND
+    d = {"r": {"season": 2026}, "sa": {"QB": 30}, "sh": {"QB": 70}, "y": 1.0, "pm": 0.7}
+    monkeypatch.setitem(AX._MODEL, "m", {"base": {"qb": [0.0]}})
+    monkeypatch.setattr(AX, "season_rows", lambda season, build=True: [1])
+    monkeypatch.setattr(AX, "score_rows", lambda rows, base: [d, dict(d, y=0.0, pm=None)])
+    assert AX.season_record(2026)["QB"] == [1, 1, 0.7, 1]             # 승 · 패 · 시장 기대 승수 · 시장 값 있는 경기 수

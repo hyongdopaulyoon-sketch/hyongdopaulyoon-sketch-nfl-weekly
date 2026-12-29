@@ -480,7 +480,7 @@ def backtest():
     wf = fit([d["x"] for s in sorted(by) if s < last for d in by[s] if d["y"] is not None], [d["y"] for s in sorted(by) if s < last for d in by[s] if d["y"] is not None])
     ll0 = _ll(pa, ys)
     L += ["", "## 4. 축별(참고 · 판정 아님)", "",
-          "| 축 | 재료 | 점수 차 15+ 인 팀 승-패 | 승률 | 시장 기대 | 차 | z | 25점 앞설 때 승률 변화(다른 축 같을 때) | 이 축을 빼면 로그손실 변화(×1000 · +면 나빠짐) | 올 시즌 승-패 |", "|---|---|---|---|---|---|---|---|---|---|"]
+          "| 축 | 재료 | 점수 차 15+ 인 팀 승-패 | 승률 | 시장 기대 | 차 | z | 25점 앞설 때 승률 변화(다른 축 같을 때) | 이 축을 빼면 로그손실 변화(×1000 · +면 나빠짐) | 올 시즌 승-패(시장 기대) |", "|---|---|---|---|---|---|---|---|---|---|"]
     hist_ax = {}
     for i, ax in enumerate(AXES):
         its = axis_items(ev, ax); allw = sum(x[1] for x in its)
@@ -492,7 +492,7 @@ def backtest():
         hist_ax[ax] = {"w": int(allw), "l": int(len(its) - allw), "resid": round(c["resid"], 4), "z": round(c["z"], 2), "dll": round(dll, 2), "eff": round(eff, 1),
                        "rate": round(c["w"] / max(1, c["n"]), 4), "exp": round(c["exp"] / max(1, c["n"]), 4)}
         L.append(f"| {ax} | {' · '.join(LAB[k] for k, _ in MATS[ax])} | {int(allw)}-{int(len(its) - allw)} | {100 * allw / max(1, len(its)):.1f}% | {100 * c['exp'] / max(1, c['n']):.1f}% | {100 * c['resid']:+.1f}%p | {c['z']:+.2f} | "
-                 f"{eff:+.1f}%p | {dll:+.2f} | {int(sum(x[1] for x in cur))}-{int(len(cur) - sum(x[1] for x in cur))} |")
+                 f"{eff:+.1f}%p | {dll:+.2f} | {rec_text([int(sum(x[1] for x in cur)), int(len(cur) - sum(x[1] for x in cur)), round(sum(x[2] for x in cur if x[2] is not None), 1), sum(1 for x in cur if x[2] is not None)])} |")
     comp = []
     for lab, ms in (("색 허용률만", [("sack", False)]), ("공격 라인 스냅 몫만", [("olsh", True)])):      # QB 보호를 재료별로 — 어느 쪽에서 나온 값인지
         keep = MATS["QB 보호"]; MATS["QB 보호"] = ms
@@ -556,7 +556,8 @@ def ol_table(season):
 
 
 def season_record(season=None, build=True):
-    """올 시즌 축별 기록 {축: [승, 패]} — 점수 차 15+ 인 팀의 승-패(끝난 경기 · 실제로 뛴 선수 기준). 못 만들면 {}."""
+    """올 시즌 축별 기록 {축: [승, 패, 시장 기대 승수, 시장 값이 있는 경기 수]} — 점수 차 15+ 인 팀의 승-패(끝난 경기 · 실제로 뛴 선수 기준)와
+    그 경기들의 마감 시장 확률을 더한 승수(승-패만 보면 시장보다 잘 맞히는 축처럼 읽힌다 — 2026-12-28 보드 세션 지적 · 📒 팀별 기록과 같은 표기). 못 만들면 {}."""
     m = model()
     if not m.get("base"):
         return {}
@@ -568,8 +569,21 @@ def season_record(season=None, build=True):
     for ax in AXES:
         its = axis_items(ev, ax)
         w = sum(x[1] for x in its)
-        out[ax] = [int(w), int(len(its) - w)]
+        mk = [x[2] for x in its if x[2] is not None]
+        out[ax] = [int(w), int(len(its) - w), round(sum(mk), 1), len(mk)]
     return out
+
+
+def rec_text(r):
+    """축 기록 한 칸 — 「100승 52패(시장 기대 99.1승, +0.9)」 · 시장 값이 빠진 경기가 있으면 「(시장 값 있는 150경기 기대 97.0승)」 · 옛 모양 [승, 패] 는 승-패만 · 없으면 「—」."""
+    if not r:
+        return "—"
+    s = f"{r[0]}승 {r[1]}패"
+    if len(r) < 4 or r[2] is None or not r[3]:
+        return s
+    if r[3] != r[0] + r[1]:
+        return s + f"(시장 값 있는 {r[3]}경기 기대 {r[2]:.1f}승)"
+    return s + f"(시장 기대 {r[2]:.1f}승, {r[0] - r[2]:+.1f})"
 
 
 def week_axes(week, write=True, record=True):
@@ -698,14 +712,15 @@ def digest_lines(a, h, week):
         r, x = rec.get(ax), hax.get(ax) or {}
         miss = lambda t: "(자료 없음 → 50)" if ax in v[t].get("miss", []) else ""
         hc = f"{100 * x['rate']:.1f}%({100 * x['exp']:.1f}%)" if x.get("rate") is not None and x.get("exp") is not None else "—"
-        L.append(f"| {ax} | {PLAIN[ax]} | {sa[ax]}{miss(a)} | {sh[ax]}{miss(h)} | {w} | {f'{r[0]}승 {r[1]}패' if r else '—'} | {hc} |")
+        L.append(f"| {ax} | {PLAIN[ax]} | {sa[ax]}{miss(a)} | {sh[ax]}{miss(h)} | {w} | {rec_text(r)} | {hc} |")
     val = lambda t, k: FMT[k].format(v[t]["mat"][k]) if k in v[t]["mat"] else "—"
     L += ["", "  ↳ 실제 값(" + a + " / " + h + "): " + " · ".join(f"{LAB[k]} {val(a, k)} / {val(h, k)}" for ax in AXES for k, _ in MATS[ax])]
     loss = [f"{t} {ax} −{v[t]['full'][ax] - v[t]['scores'][ax]}(전원 가용이면 {v[t]['full'][ax]})" for t in (a, h) for ax in AXES if v[t]["full"][ax] - v[t]["scores"][ax] >= 5]
     lost = [f"{t} " + ", ".join(f"{nm}({n}스냅)" for nm, n in v[t]["lost"]) for t in (a, h) if v[t].get("lost")]
     L.append("  ↳ 결장으로 깎인 축: " + (" · ".join(loss) if loss else "없음") + (" · 빠지는 공격 라인(최근 3경기 스냅): " + " / ".join(lost) if lost else ""))
     hn = hist_note()
-    L += ["  ↳ 읽는 법: 「올 시즌 이 축이 가리킨 팀」 = 그 축 점수가 15점 이상 앞선 팀의 올 시즌 승-패(끝난 경기 · 실제로 뛴 선수 기준) · 「역사」 칸 = 같은 조건의 승률과 그 경기들의 시장 기대 승률 — 둘이 비슷하면 시장이 이미 아는 값이다 · "
+    L += ["  ↳ 읽는 법: 「올 시즌 이 축이 가리킨 팀」 = 그 축 점수가 15점 이상 앞선 팀의 올 시즌 승-패(끝난 경기 · 실제로 뛴 선수 기준) · 괄호의 「시장 기대」 = 그 경기들의 마감 시장 확률을 더한 승수와 실제 승수의 차 · "
+          "「역사」 칸 = 같은 조건의 승률과 그 경기들의 시장 기대 승률 — 실제와 시장 기대가 비슷하면 시장이 이미 아는 값이다 · "
           "축 확률은 축 점수 차만으로 낸 값이고 시장을 대신하지 않는다" + (f" · {hn}" if hn else ""), ""]
     return L
 
@@ -723,7 +738,7 @@ def board_html(A, H, pick, v):
         w = A if a > h else H if h > a else ""
         num = lambda x, t: f'<td class="n">{"<span class=better>" + str(x) + "</span>" if w == t else x}</td>'
         r = rec.get(k)
-        sub = PLAIN[k] + (f" · 올 시즌 이 축이 가리킨 팀 {r[0]}승 {r[1]}패" if r else "") + ("".join(f" · {t} 자료 없음(50 으로 계산)" for t in (A, H) if k in v[t].get("miss", [])))
+        sub = PLAIN[k] + (f" · 올 시즌 이 축이 가리킨 팀 {rec_text(r)}" if r else "") + ("".join(f" · {t} 자료 없음(50 으로 계산)" for t in (A, H) if k in v[t].get("miss", [])))
         trs += (f'<tr><td><b>{esc(k)}</b><span class="sub2">{esc(sub)}</span></td>{num(a, A)}{num(h, H)}'
                 f'<td class="w">{f"{esc(w)} +{abs(a - h)}" if w else "같음"}</td></tr>')
     th = lambda t, side: f'<th class="n">{side} <b{" class=pkw" if t == pick else ""}>{esc(t)}</b></th>'
@@ -744,6 +759,7 @@ def board_axis(week, A, H, pick=""):
 LEGEND = ('<div><b>축 비교 · 선수 프롭</b>(펼친 줄 맨 위) — 왼쪽은 두 팀을 축 8개로 견준 점수(0~100 · 50 = 리그 평균 · 이번 주에 뛰는 선수만)이고, 「어느 쪽」은 점수가 높은 팀과 점수 차예요. '
           '맨 윗줄 「축 8개만으로 계산하면」 은 축 점수 차만으로 낸 이길 확률이고 시장 확률을 옆에 적어요. QB·리시버·러시·QB 압박·패스 수비는 아래 육각형과 같은 값이고, '
           'QB 보호는 공격 라인 스냅 가운데 이번 주에 뛰는 선수 몫으로 계산해 육각형의 패스 보호와 숫자가 다를 수 있어요. 러시 수비·스페셜팀은 팀 단위 값이에요. '
+          '축 이름 아래 「올 시즌 이 축이 가리킨 팀」 은 그 축 점수가 15점 이상 앞선 팀의 올 시즌 승-패이고, 괄호의 「시장 기대」 는 그 경기들에서 시장이 본 승수예요 — 둘이 비슷하면 시장이 이미 아는 값이에요. '
           '오른쪽은 이길 팀으로 본 팀 선수의 바닥선(최근 12경기에서 늘 넘긴 낮은 기준)과, 같은 선수·항목으로 시장에 올라온 라인 중 바닥선에 가장 가까운 것 하나의 「예」 가격이에요. '
           '둘 다 값만 보여 줘요(예측 확률·★·판단 근거 아님).</div>')
 
