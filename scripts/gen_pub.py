@@ -312,6 +312,33 @@ def comp_short(A, H, st, sec):
         s += f' 스페셜팀 경기당 기대 점수 {sm.group(1)} {sm.group(2)}({sm.group(3)}위) vs {sm.group(4)} {sm.group(5)}({sm.group(6)}위)(값만).'
     return s
 
+def axis_text(sec):
+    """「- 축 비교」 줄 + 표(축 | 두 팀 | 어느 쪽) — 다이제스트 🧭 블록 값 그대로. 2026-12-28 Paul 「NFL 축 이대로 진행해」 · 값만(확률·★·판단 근거 아님) · 블록이 없는 옛 판이면 빈 글."""
+    i = next((k for k, l in enumerate(sec) if l.startswith('- 🧭')), None)
+    if i is None:
+        return ''
+    blk = [sec[i]]
+    for l in sec[i + 1:]:
+        if l.startswith(('- ', '## ')):
+            break
+        blk.append(l)
+    rows_ = [[c.strip() for c in l.strip('|').split('|')] for l in blk if l.startswith('|')]
+    if len(rows_) < 3 or rows_[0][0] != '축' or '**: ' not in blk[0]:
+        print(f'[알림] 축 비교 값 없음: {blk[0][:80]}')
+        return '- 축 비교: 없음(다이제스트에서 계산되지 않음).\n'
+    out_ = '- 축 비교(값만): ' + clean(blk[0].split('**: ', 1)[1]) + '.'
+    loss = next((l.split('결장으로 깎인 축: ', 1)[1] for l in blk if '결장으로 깎인 축: ' in l), '')
+    loss = loss.split(' · 빠지는 공격 라인')[0].strip()
+    if loss and loss != '없음':
+        out_ += f' 결장으로 깎인 축: {clean(loss)}.'
+    pick = lambda r: f'| {r[0]} | {r[2]} | {r[3]} | {r[4]} |'
+    return out_ + '\n\n' + '\n'.join([pick(rows_[0]), '|---|---|---|---|'] + [pick(r) for r in rows_[2:]]) + '\n\n'
+
+def axis_note(ls):
+    """축 비교의 과거 검정 한 토막 — 다이제스트 🧭 「읽는 법」 줄 값(「역사 … 축 쪽 팀은 n승 n패 — 시장 기대보다 ±x%p … 판정 「…」」)."""
+    m = next((m for l in ls if '축 쪽 팀은' in l for m in [re.search(r'축과 시장이 5%p 넘게 어긋난 (\d+)경기에서 축 쪽 팀은 (\d+승 \d+패) — 시장 기대보다 ([+-][\d.]+%p).*?판정 「([^」]+)」', l)] if m), None)
+    return f' · 과거 검정: 축과 시장이 5%p 넘게 어긋난 {m.group(1)}경기에서 축 쪽 팀 {m.group(2)}, 시장 기대보다 {m.group(3)} — {m.group(4)}' if m else ''
+
 def players_short(pm, kick):
     s = ''
     q = re.match(r'(\w+) (\S+) \(예상 선발\) EPA (\d+/\d+위)[^ ]* vs (\w+) (\S+) \(예상 선발\) EPA (\d+/\d+위)', pm.group(1)) if pm else None
@@ -437,7 +464,7 @@ def short_block(key, A, H, day, pt, W, P, ST, nv, sp, tot, mlA, mlH, judge, tr, 
 - 명단:
 ''' + '\n'.join(ros) + f'''
 - 맞대결: {h2h}
-- 팀 비교: {comp_short(A, H, st, sec)}
+{axis_text(sec)}- 팀 비교: {comp_short(A, H, st, sec)}
 - 선수 비교: {players_short(pm, kick)}
 '''+ (f'- 선수 프롭{pp}\n' if (pp := props_text(sec)) else '') + f'''- 선수 표: 보드에 실림(값만 · 이 경기 칸).
 - 수비 표: 보드에 실림(값만 · 이 경기 칸).
@@ -627,7 +654,7 @@ for key in ORDER:
 
 {{{{H2H:{key}}}}}
 
-- 팀 비교(2025 시즌 {y25[0]} / {y25[1]}):
+{axis_text(sec)}- 팀 비교(2025 시즌 {y25[0]} / {y25[1]}):
 ''' + ('\n'.join(comp) if comp else '  - 차이가 큰 항목 없음(전부 차이 없음)') + f'''
 - 선수 비교:
   - QB: {pm.group(1)}
@@ -664,6 +691,7 @@ for key in ORDER:
     rows.append(f'| {key} | {day} {pt} | {A} {recA} / {H} {recH} | {y25[0]} / {y25[1]} | {W} {P}% {ST} | {"소액 관심" if judge != "패스" else "패스"} | {" · ".join(why)} |')
 
 body = re.sub(r'(?m)^(- 팀별 기록: .*시장 기대 .*)$', r'\1 · 시장 기대 = 그 경기들의 시장 확률을 더한 승수(값만)', '\n'.join(blocks), count=1)   # 뜻풀이는 파일에서 처음 나오는 곳 한 번만
+body = re.sub(r'^- 축 비교\(값만\): ', '- 축 비교(이번 주에 뛰는 선수만 · 점수 0~100 · 50 = 리그 평균 · 값만 — 확률·★·판단 근거 아님' + axis_note(lines) + '): ', body, count=1, flags=re.M)   # 뜻은 파일에서 처음 나오는 곳에 한 번
 out = CFG['HEAD'] + body + '''
 | 경기 | 킥오프(PT) | 2026 전적 | 2025 시즌 | 예측(승자 % ★) | 판단 | 한 줄 이유 |
 |---|---|---|---|---|---|---|
