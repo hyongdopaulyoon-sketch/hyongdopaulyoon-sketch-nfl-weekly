@@ -24,14 +24,14 @@ NYG@DET,NYG,Cam Skattebo,RB,Active,,,2026-12-20T23:13,1,0,53
 NYG@DET,NYG,Jevon Holland,S,Active,,,2026-12-20T20:30,1,1,89
 NYG@DET,NYG,Theo Johnson,TE,Active,,,2026-12-20T16:52,1,0,8
 NYG@DET,NYG,Xavier Gipson,WR,Active,,,2026-12-19T01:27,1,0,14
-NYG@DET,DET,Tyrus Wheat,LB,Out,Coach's Decision,Not Specified,2026-12-28T23:52,1,0,42
-NYG@DET,DET,Ennis Rakestraw Jr.,CB,Out,Coach's Decision,,2026-12-28T23:52,1,0,
-NYG@DET,DET,Isaac TeSlaa,WR,Out,Coach's Decision,,2026-12-28T23:52,1,1,64
-NYG@DET,DET,Blake Miller,OT,Out,Knee,Not Specified,2026-12-28T23:52,1,0,54
+NYG@DET,DET,Tyler Lacy,DT,Active,,,2026-12-29T00:06,1,0,49
+NYG@DET,DET,Isaac TeSlaa,WR,Out,Coach's Decision,Not Specified,2026-12-28T23:52,1,1,64
 NYG@DET,DET,Isiah Pacheco,RB,Out,Ankle,Sprain,2026-12-28T23:52,1,0,42
+NYG@DET,DET,Tyrus Wheat,LB,Out,Coach's Decision,Not Specified,2026-12-28T23:52,1,0,42
+NYG@DET,DET,Ennis Rakestraw Jr.,CB,Out,Coach's Decision,Not Specified,2026-12-28T23:52,1,0,
+NYG@DET,DET,Blake Miller,OT,Out,Knee,Not Specified,2026-12-28T23:52,1,0,54
 NYG@DET,DET,Devin Cochran,OT,Out,Knee - Meniscus,Surgery,2026-12-28T23:52,1,1,92
 NYG@DET,DET,Trevor Nowaske,LB,Active,,,2026-12-28T23:52,1,0,48
-NYG@DET,DET,Tyler Lacy,DT,Active,,,2026-12-28T23:52,1,0,49
 NYG@DET,DET,Christian Izien,S,Active,,,2026-12-28T23:52,1,0,5
 NYG@DET,DET,Keith Abney II,CB,Out,Coach's Decision,Not Specified,2026-12-28T23:52,1,0,1
 NYG@DET,DET,Amon-Ra St. Brown,WR,Active,,,2026-12-28T23:48,1,1,71
@@ -251,8 +251,8 @@ LA@SEA,SEA,DeMarcus Lawrence,LB,Active,,,2026-12-23T01:17,0,0,38
 LA@SEA,SEA,Ty Okada,S,Active,,,2026-12-23T01:11,0,1,84
 LA@SEA,SEA,George Holani,RB,Out,IR · Knee - MCL,Sprain,2026-12-22T00:25,0,0,
 LA@SEA,SEA,Jarran Reed,DT,Active,,,2026-12-19T20:47,0,0,36
-CIN@IND,CIN,Colbie Young,WR,InGame,Ribs,Not Specified,2026-12-28T18:26,0,0,36
 CIN@IND,CIN,Swayze Bozeman,LB,InGame,Neck,Not Specified,2026-12-28T18:26,0,0,10
+CIN@IND,CIN,Colbie Young,WR,InGame,,,2026-12-28T18:26,0,0,36
 CIN@IND,CIN,Jacob Bayer,C,Active,,,2026-12-28T18:26,0,0,
 CIN@IND,CIN,Brian Parker II,OT,Active,,,2026-12-28T18:26,0,0,
 CIN@IND,CIN,Landon Robinson,DT,Active,,,2026-12-28T18:26,0,0,
@@ -569,7 +569,6 @@ CAR@PIT,CAR,Bryce Young,QB,Active,,,2026-12-27T21:54,0,1,96
 CAR@PIT,CAR,Tetairoa McMillan,WR,Active,,,2026-12-27T21:47,0,1,83
 CAR@PIT,CAR,Chuba Hubbard,RB,Active,,,2026-12-27T21:42,0,1,76
 CAR@PIT,CAR,Jaycee Horn,CB,Out,IR · Quadriceps,Strain,2026-12-26T22:47,0,0,
-CAR@PIT,CAR,David Moore,WR,Active,,,2026-12-26T22:32,0,0,6
 CAR@PIT,CAR,Devin Lloyd,LB,Active,,,2026-12-25T23:00,0,1,67
 CAR@PIT,CAR,Brycen Tremayne,WR,Active,,,2026-12-23T02:41,0,0,35
 CAR@PIT,CAR,Trevor Etienne,RB,Active,,,2026-12-23T02:32,0,0,3
@@ -579,6 +578,7 @@ CAR@PIT,CAR,John Metchie III,WR,Active,,,2026-12-21T02:07,0,0,32
 CAR@PIT,CAR,Feleipe Franks,TE,Out,IR · Wrist,Not Specified,2026-12-20T00:55,0,0,1
 CAR@PIT,CAR,Derrick Brown,DT,Active,,,2026-12-18T22:17,0,1,67
 CAR@PIT,CAR,Xavier Legette,WR,Out,IR · Knee,Not Specified,2026-12-17T17:28,0,0,
+CAR@PIT,CAR,Ja'Tavion Sanders,TE,Active,,,2026-12-13T17:32,0,0,13
 CAR@PIT,PIT,Mason Rudolph,QB,InGame,Hamstring,Strain,2026-12-28T21:58,0,1,100
 CAR@PIT,PIT,Cooper Rush,QB,Active,,,2026-12-28T18:41,0,0,
 CAR@PIT,PIT,Dean Lowry,DE,Active,,,2026-12-28T18:41,0,0,
