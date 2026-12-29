@@ -310,3 +310,39 @@ def test_board_axis_is_off_before_the_first_week(monkeypatch):
     assert AX.board_axis(17, "NYG", "DAL", "DAL") is None                       # 그 경기 값이 없으면 종전 표
     monkeypatch.setattr(AX.N, "SEASON", 2027)
     assert AX.active(1) is True
+
+
+def _gen_pub_defs(*names):
+    """gen_pub.py 는 인자를 받아 바로 도는 스크립트라 import 하지 못한다 — 최상위 함수 글만 떼어 실행한다. 함수가 없으면(발행 세션이 이름을 바꿈) 건너뛴다."""
+    import io, re
+    src = io.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "gen_pub.py"), encoding="utf-8").read()
+    ns = {"re": re}
+    for nm in names:
+        m = re.search(rf"(?ms)^def {nm}\(.*?(?=^\S)", src)
+        if not m:
+            pytest.skip(f"gen_pub.py 에 {nm} 가 없다")
+        exec(m.group(0), ns)
+    return ns
+
+
+def test_publication_reads_the_digest_block(monkeypatch):
+    """발행문 「- 축 비교」(gen_pub.axis_text · 발행 세션 파일)가 다이제스트 🧭 블록(axes.digest_lines)을 그대로 읽는가 — 두 파일의 약속."""
+    ns = _gen_pub_defs("clean", "axis_text", "axis_note")
+    v = _v(SA, SH)
+    v["DET"]["full"]["QB 보호"] = 52; v["DET"]["lost"] = [["Blake Miller", 69]]
+    monkeypatch.setitem(AX._LIVE, 96, {"NYG@DET": v})
+    monkeypatch.setitem(AX._MODEL, "m", {"hist": {"eval": [2019, 2026], "n": 1900, "c1_seasons": 8, "verdict": "통과 못 함",
+                                                  "c1": {"n": 500, "w": 240, "l": 260, "resid": -0.012, "plus": 3}}})
+    sec = ["## NYG@DET  Mon", "- 📒 팀별 기록: 값"] + AX.digest_lines("NYG", "DET", 96) + ["- 📊 **스탯 비교(말로)**:", "", "| 항목 | NYG | DET | 뜻 |", "|---|---|---|---|", "| 득점 | 1 | 2 | 뜻 |"]
+    out = ns["axis_text"](sec)
+    assert out.startswith("- 축 비교(값만): 축 8개만으로 계산하면 DET 71% · 시장 DET 77% · 차 6%p(축은 시장보다 NYG 쪽) · 시장 승자 DET 쪽 축 4개 · 반대 축 3개(")
+    assert "결장으로 깎인 축: DET QB 보호 −14(전원 가용이면 52)." in out and "Blake Miller" not in out
+    rows = [l for l in out.split("\n") if l.startswith("|")]
+    assert rows[0] == "| 축 | NYG | DET | 어느 쪽 |" and len(rows) == 10 and rows[2] == "| QB | 24 | 92 | DET +68 |" and "| 득점 |" not in out
+    assert ns["axis_note"](sec) == " · 과거 검정: 축과 시장이 5%p 넘게 어긋난 500경기에서 축 쪽 팀 240승 260패, 시장 기대보다 -1.2%p — 통과 못 함"
+    v["DET"]["full"]["QB 보호"] = 38                                   # 깎인 축이 없으면 그 문장이 없다
+    monkeypatch.setitem(AX._LIVE, 96, {"NYG@DET": v})
+    assert "결장으로 깎인 축" not in ns["axis_text"](["## NYG@DET  Mon"] + AX.digest_lines("NYG", "DET", 96) + ["- 📊 **스탯 비교**:"])
+    assert ns["axis_text"](["## NYG@DET  Mon", "- 🧭 축 비교: 계산 실패(KeyError)", "- 📊 **스탯 비교**:"]) == "- 축 비교: 없음(다이제스트에서 계산되지 않음).\n"
+    assert ns["axis_text"](["## NYG@DET  Mon", "- 🧭 축 비교: 계산 불가(모델 파일 없음)"]).startswith("- 축 비교: 없음")
+    assert ns["axis_text"](["## NYG@DET  Mon", "- 📊 **스탯 비교**:"]) == "" and ns["axis_note"](["- 📊"]) == ""      # 블록이 없는 옛 판
