@@ -59,3 +59,19 @@ def test_h2h_neutral_site_is_not_home(monkeypatch):
     body = "\n".join(CB.h2h_block("SF", "KC"))
     assert "전적 SF 0-2 KC(2경기)" in body and "KC 홈에서 SF 0-0 KC(0경기 · 중립 구장 1경기 제외)" in body
     assert "Allegiant Stadium(중립 · 명목상 홈 KC · dome)" in body and "Levi's(SF 홈 · outdoors)" in body
+
+
+def test_changes_line_old_state_out_drop_is_not_release():
+    """2026-12-29: 수정 전 판의 상태 파일(rw 칸 없음)과 맞댈 때 Out 목록에서 빠진 이름은 「해제」 가 아니다(지난주 지정이 섞였던 판) — 두 판 모두 rw 가 있으면 종전대로."""
+    old = {"spread_home": "-8.5", "total": "51.5", "ml": "+359/-463", "qb": {"BAL": "Jacoby Brissett", "CIN": "Joe Burrow"},
+           "out": {"BAL": ["Devontez Walker", "Jaylinn Hawkins", "Mike Green", "Rashod Bateman"], "CIN": ["Cedric Johnson", "Kyle Dugger", "Swayze Bozeman"]}}
+    cur = dict(old, out={"BAL": ["Devontez Walker", "Mike Green", "Rashod Bateman", "New Ir Guy"], "CIN": ["Kyle Dugger"]}, rw={"BAL": "", "CIN": ""})
+    ln = CB.changes_line(old, cur, "12-29 06:06")
+    assert "Out 해제" not in ln and "BAL Out 추가 New Ir Guy" in ln
+    assert "BAL 직전 판 Out 목록에서 빠짐 Jaylinn Hawkins(해제 아님" in ln and "CIN 직전 판 Out 목록에서 빠짐 Cedric Johnson, Swayze Bozeman(해제 아님" in ln
+    nxt = dict(cur, out={"BAL": ["Devontez Walker", "Rashod Bateman", "New Ir Guy"], "CIN": ["Kyle Dugger"]}, rw={"BAL": "17", "CIN": "17"})
+    assert "BAL Out 해제 Mike Green" in CB.changes_line(cur, nxt, "12-30 09:00")
+    g = {"away": "BAL", "home": "CIN", "ml_away": "+359", "ml_home": "-463"}
+    s = CB.snapshot(g, {"mkt_spread_home": "-8.5", "mkt_total": "51.5"}, {"BAL": {"expected_qb": "Jacoby Brissett", "out": "Rashod Bateman(WR · ★스냅 61% · EXE)", "report_week": ""},
+                                                                    "CIN": {"expected_qb": "Joe Burrow", "out": "", "report_week": "17"}})
+    assert s["rw"] == {"BAL": "", "CIN": "17"} and s["out"] == {"BAL": ["Rashod Bateman"], "CIN": []}

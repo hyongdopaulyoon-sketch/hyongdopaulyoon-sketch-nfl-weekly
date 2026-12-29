@@ -99,7 +99,8 @@ def attribution(k, body, dsec):
             o = h_ if t == a_ else a_
             bad.append(f"{k}: {t} 매치업 수치(공격 {m.group(2)} · 수비 {m.group(3)} · 순마진 {m.group(4)}) ≠ 기준판 다이제스트 레이팅"
                        + (f" — {o} 값과 같음(팀 바꿔 씀)" if same(ratings.get(o)) else ""))
-    inj_line = {t: (re.search(rf"(?m)^- 부상·QB {t}:[^\n]*", dsec) or [""])[0] for t in (a_, h_)}
+    # 2026-12-29: 「- 부상 참고 T(…)」 줄(이번 주 부상 보고 전 참고 값 — ESPN 이번 주 표시·지난 보고 주차 지정)도 그 팀 부상 줄로 본다
+    inj_line = {t: " ".join(re.findall(rf"(?m)^- 부상(?:·QB {t}:| 참고 {t}\()[^\n]*", dsec)) for t in (a_, h_)}
     for m in re.finditer(rf"\b([A-Z]{{2,3}}) {POS} ([A-Z][\w.'’\-]+(?: [A-Z][\w.'’\-]+){{0,2}})(\(★?\s*(\d+)%\))?", body):
         t, name, snap = m.group(1), m.group(2), m.group(4)
         if t not in (a_, h_):

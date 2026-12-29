@@ -969,3 +969,150 @@ def test_backfill_fills_finished_game_without_market_row(tmp_path, monkeypatch):
         assert R[("ATL@TB", "시장")]["pick"] == "TB" and R[("ATL@TB", "시장")]["result"] == "W" and R[("ATL@TB", "시장")]["made_at"] == "소급(DK 마감)" and 0.54 < float(R[("ATL@TB", "시장")]["p_pick"]) < 0.55
     PR.backfill(8)
     assert ("CHI@SEA", "시장") in {(r["game"], r["src"]) for r in PR.N.rd(str(tmp_path / "predictions.csv"))}
+
+
+def test_report_week_no_fallback_to_last_week(tmp_path, monkeypatch):
+    """2026-12-29(발행 세션 제보 · 17주차 12-29 06:06판 BAL@CIN): 이번 주 부상 보고 행이 없으면 지난주 지정을 이번 주 지정으로 읽지 않는다 —
+    전 팀 「보고 없음」(최종 지정 0팀) · QB 보고 표시 없음 · 지난 보고의 Out/Doubtful 은 prev_* 참고 열로만. 이번 주 행이 오면 종전대로."""
+    import nfl_pull as N, adv_players as AP
+    assert N._report_week(17, [15, 16]) is None and N._report_week(16, [15, 16]) == 16 and N._report_week(1, []) is None
+    cache, wd = tmp_path / "cache", tmp_path / "w17"
+    cache.mkdir(); wd.mkdir()
+    hdr = ["season", "team", "week", "position", "full_name", "report_status", "practice_status"]
+
+    def inj_file(rows):
+        N.wcsv(str(cache / f"injuries_{N.SEASON}.csv"), hdr, [[N.SEASON] + r for r in rows])
+    last = [["BAL", 16, "S", "Jaylinn Hawkins", "Out", "Did Not Participate In Practice"], ["BAL", 16, "CB", "Nate Wiggins", "Doubtful", "Limited Participation in Practice"],
+            ["BAL", 16, "CB", "Marlon Humphrey", "Questionable", "Limited Participation in Practice"], ["PHI", 16, "QB", "Joe Milton III", "Out", "Did Not Participate In Practice"],
+            ["CIN", 14, "LB", "Old Bye Guy", "Out", ""]]
+    N.wcsv(str(wd / "games.csv"), ["away", "home", "away_qb", "home_qb", "kickoff_utc"],
+           [["PHI", "SF", "Tanner McKee", "Brock Purdy", "2026-12-31T01:15Z"], ["BAL", "CIN", "Jacoby Brissett", "Joe Burrow", "2027-01-03T21:25Z"]])
+    monkeypatch.setattr(N, "CACHE", str(cache)); monkeypatch.setattr(N, "week_dir", lambda w: str(wd))
+    for f, v in (("_qb1_by_team", ({}, {})), ("_last_starter_by_team", {}), ("_qb_depth_order", {}), ("_snap_pct", {("BAL", "jaylinn hawkins"): 0.75})):
+        monkeypatch.setattr(N, f, lambda v=v: v)
+    monkeypatch.setattr(AP, "reserve_players", lambda t: {})
+    monkeypatch.setattr(N, "ph_inactives", lambda *a, **k: None)
+    inj_file(last)
+    N.ph_injuries(17)
+    R = {r["team"]: r for r in N.rd(str(wd / "injuries.csv"))}
+    assert {r["final_pending"] for r in R.values()} == {"보고 없음"} and {r["report_week"] for r in R.values()} == {""}
+    b = R["BAL"]
+    assert (b["n_out"], b["n_doubtful"], b["n_questionable"], b["n_starters_missing"], b["out"], b["doubtful"]) == ("0", "0", "0", "0", "", "")
+    assert (b["prev_week"], b["prev_out"], b["prev_doubtful"]) == ("16", "Jaylinn Hawkins(S · ★스냅 75%)", "Nate Wiggins(CB)")
+    assert R["PHI"]["qb_report"] == "" and R["PHI"]["qb_flag"] == "" and R["PHI"]["prev_out"] == "Joe Milton III(QB)"
+    assert (R["CIN"]["prev_week"], R["CIN"]["prev_out"]) == ("14", "Old Bye Guy(LB)") and R["SF"]["prev_week"] == ""     # 행이 없는 주(바이)는 건너뛴다 · 보고가 없던 팀은 빈 값
+    # 이번 주 행이 오면: 지정이 온 팀 = 최종 · 연습 보고만 온 팀 = 미발표 · 행이 없는(더 늦게 킥오프하는) 팀 = 보고 없음(지난 보고는 참고 열에만)
+    inj_file(last + [["CIN", 17, "CB", "Dax Hill", "", "Did Not Participate In Practice"], ["PHI", 17, "QB", "Joe Milton III", "Out", "Did Not Participate In Practice"]])
+    N.ph_injuries(17)
+    R = {r["team"]: r for r in N.rd(str(wd / "injuries.csv"))}
+    assert R["CIN"]["final_pending"] == "미발표" and R["CIN"]["report_week"] == "17" and R["CIN"]["prev_week"] == ""
+    assert R["BAL"]["final_pending"] == "보고 없음" and R["BAL"]["out"] == "" and R["BAL"]["prev_out"].startswith("Jaylinn Hawkins")
+    assert R["PHI"]["final_pending"] == "" and R["PHI"]["qb_report"] == "Joe Milton III Out" and R["PHI"]["qb_flag"] == "QB 보고 Joe Milton III Out" and R["PHI"]["prev_out"] == ""
+
+
+def test_inj_ref_line_is_separate_from_injury_line():
+    """2026-12-29: 「- 부상 참고 T」 줄 = 보고 없음 팀의 ESPN 이번 주 표시·지난 보고 주차 지정(표시 전용). 부상·QB 줄과 따로라
+    재발행 판정(repub_check)·발행문 명단(gen_pub.roster_short)이 그 이름을 결장으로 읽지 않는다."""
+    import nfl_pull as N, repub_check as RC
+    x = {"final_pending": "보고 없음", "prev_week": "16", "prev_out": "Jaylinn Hawkins(S · ★스냅 75%)", "prev_doubtful": "Nate Wiggins(CB · ★스냅 65%)",
+         "espn_week_doubtful": "", "espn_week_questionable": "Jaylinn Hawkins(S · ★스냅 75%) · Kyle Hamilton(S · ★스냅 82%)"}
+    ln = N._inj_ref_line("BAL", x)
+    assert ln == ("- 부상 참고 BAL(이번 주 부상 보고 전 · 값만 — ★주전 결장 수·육각형·축·모델에 안 넣음 · 발행 세션 웹 확인 대상): "
+                  "ESPN 이번 주 표시(구단 지정 아님) Questionable 2: Jaylinn Hawkins(S · ★스냅 75%) · Kyle Hamilton(S · ★스냅 82%) // "
+                  "16주차 지정(지난 보고 · 이번 주 지정 아님) Out 1: Jaylinn Hawkins(S · ★스냅 75%) / Doubtful 1: Nate Wiggins(CB · ★스냅 65%)")
+    assert N._inj_ref_line("BAL", dict(x, final_pending="")) == "" and N._inj_ref_line("BAL", dict(x, final_pending="미발표")) == ""
+    assert N._inj_ref_line("BAL", {"final_pending": "보고 없음"}) == ""
+    assert N._inj_ref_line("BAL", dict(x, espn_week_questionable="", prev_doubtful="")).endswith("): 16주차 지정(지난 보고 · 이번 주 지정 아님) Out 1: Jaylinn Hawkins(S · ★스냅 75%)")
+    bal = ("예상 QB Jacoby Brissett(시즌 주전 J.Brissett) · ⚠️ 이번 주 부상 보고 아직 없음(첫 연습 보고 전이거나 부상 보고 자료 갱신 전 — 월요일 경기·주 초 첫 판 등) — 발행 세션 웹 확인 필수"
+           " — Out: Rashod Bateman(WR · ★스냅 61% · EXE) · Devontez Walker(WR · ★스냅 60% · IR) · ★주전급(스냅 60%+) IR·명단 결장(이번 주 보고 전) 2명")
+    sec = ("## BAL@CIN  x\n| 주전 결장(스냅 60%+) | ★주전 IR·명단 결장(이번 주 보고 전) 2명 | ★주전 IR·명단 결장(이번 주 보고 전) 0명 | 0 |\n"
+           f"- 부상·QB BAL: {bal}\n"
+           "- 부상·QB CIN: 예상 QB Joe Burrow(시즌 주전 J.Burrow) · ⚠️ 이번 주 부상 보고 아직 없음(첫 연습 보고 전이거나 부상 보고 자료 갱신 전 — 월요일 경기·주 초 첫 판 등) — 발행 세션 웹 확인 필수\n"
+           + ln + "\n")
+    v = RC.digest_values(sec)
+    assert v["miss"] == (2, 0) and v["miss_final"] == (False, False) and v["qb"] == ("Jacoby Brissett", "Joe Burrow")
+    assert [sorted(s) for s in v["miss_names"]] == [["Devontez Walker", "Rashod Bateman"], []]
+    G = _gen_pub_funcs()
+    s = G["roster_short"]("BAL", G["clean"](bal))
+    assert "이번 주 부상 보고 전." in s and "Bateman(WR)" in s and "Walker(WR)" in s and "Hawkins" not in s
+
+
+def test_espn_week_marks_only_no_report_teams(tmp_path):
+    """2026-12-29: 보고 없음 팀에만 ESPN 이번 주(직전 경기 다음 날부터 킥오프 전) Doubtful/Questionable 을 참고 열에 —
+    부상자 명단·감독 결정·지난주 행·킥오프 뒤 행·이미 결장 목록에 있는 선수는 제외 · ★주전 결장 수는 그대로."""
+    import nfl_pull as N
+    wd = str(tmp_path)
+    N.wcsv(os.path.join(wd, "games.csv"), ["kickoff_utc", "kickoff_et", "away", "home", "away_rest", "home_rest"],
+           [["2027-01-01T01:15Z", "Thu 12-31 20:15", "BAL", "CIN", "4", "4"]])
+
+    def row(t, pl, pos, st, when, reason="Knee", star="0", snap=""):
+        return {"team": t, "player": pl, "pos": pos, "status": st, "reason": reason, "announced_utc": when, "star": star, "snap_pct": snap}
+    rows = [row("BAL", "Jaylinn Hawkins", "S", "Questionable", "2026-12-29T02:10", star="1", snap="75"),
+            row("BAL", "Old Q", "CB", "Questionable", "2026-12-27T20:00"),                          # 직전 경기 날(일요일) 행 → 지난주 것
+            row("BAL", "Ir Back", "WR", "Questionable", "2026-12-29T02:10", reason="IR · Hamstring"),
+            row("BAL", "Rest Vet", "DE", "Questionable", "2026-12-29T02:10", reason="Coach's Decision"),
+            row("BAL", "Already Out", "LB", "Questionable", "2026-12-29T02:10"),
+            row("BAL", "Late Tag", "G", "Doubtful", "2027-01-01T02:00"),                              # 킥오프 뒤
+            row("BAL", "Active Guy", "TE", "Active", "2026-12-29T02:10"),
+            row("CIN", "Shemar Stewart", "DE", "Doubtful", "2026-12-28T15:00", snap="21"), row("CIN", "Dax Hill", "CB", "Questionable", "2026-12-29T02:10", star="1", snap="75")]
+    xs = [{"team": "BAL", "final_pending": "보고 없음", "out": "Already Out(LB · 스냅 30% · IR)", "doubtful": "", "questionable": "", "espn_only_out": "", "n_starters_missing": "1"},
+          {"team": "CIN", "final_pending": "미발표", "out": "", "doubtful": "", "questionable": "", "espn_only_out": ""}]
+    assert N._espn_week_marks(wd, xs, rows) == 1
+    assert xs[0]["espn_week_questionable"] == "Jaylinn Hawkins(S · ★스냅 75%)" and xs[0]["espn_week_doubtful"] == "" and xs[0]["n_starters_missing"] == "1"
+    assert xs[1]["espn_week_doubtful"] == "" and xs[1]["espn_week_questionable"] == ""               # 연습 보고가 온 팀은 연습 보고(DNP·Limited)가 정본
+    xs[1]["final_pending"] = "보고 없음"
+    assert N._espn_week_marks(wd, xs, rows) == 2
+    assert xs[1]["espn_week_doubtful"] == "Shemar Stewart(DE · 스냅 21%)" and xs[1]["espn_week_questionable"] == "Dax Hill(CB · ★스냅 75%)"
+
+
+def test_props_bad_no_report_reference_columns():
+    """2026-12-29: 보고 없음 팀은 ESPN 이번 주 Doubtful/Questionable·지난 보고 주차 Out/Doubtful 선수도 프롭 후보에서 뺀다(열이 비면 영향 없음)."""
+    import props_floor as PF
+    row = {"final_pending": "보고 없음", "espn_week_questionable": "Samaje Perine(RB · 스냅 44%)", "espn_week_doubtful": "Some Guy(WR)",
+           "prev_out": "Will Shipley(RB · 스냅 37%)", "prev_doubtful": ""}
+    assert PF._bad("Samaje Perine", row) is True and PF._bad("Will Shipley", row) is True and PF._bad("Some Guy", row) is True
+    assert PF._bad("Chase Brown", row) is False and PF._bad("Samaje Perine", {"final_pending": ""}) is False
+
+
+def test_check_attribution_reads_injury_ref_line():
+    """2026-12-29: 「- 부상 참고 T」 줄의 선수도 그 팀 부상 줄로 본다 — 발행문이 그 선수 스냅을 적어도 「부상 줄에 없음」 경고가 안 뜨고, 상대 팀에 붙이면 귀속 오류."""
+    import check_nfl as CK
+    dsec = ("- 부상·QB BAL: 예상 QB Jacoby Brissett(시즌 주전 J.Brissett) · ⚠️ 이번 주 부상 보고 아직 없음\n- 부상·QB CIN: 예상 QB Joe Burrow(시즌 주전 J.Burrow)\n"
+            "- 부상 참고 BAL(이번 주 부상 보고 전 · 값만): ESPN 이번 주 표시(구단 지정 아님) Questionable 1: Jaylinn Hawkins(S · ★스냅 75%)\n")
+    bad, warn = CK.attribution("BAL@CIN", "BAL S Hawkins(★ 75%) 는 ESPN Questionable 이다.", dsec)
+    assert not bad and not warn
+    bad, warn = CK.attribution("BAL@CIN", "CIN S Hawkins(★ 75%) 가 빠진다.", dsec)
+    assert bad and "귀속 오류" in bad[0]
+
+
+def test_overlay_no_report_team_counts_espn_out_this_week(tmp_path):
+    """2026-12-29: 「보고 없음」 팀은 ESPN 이 이번 주(직전 경기 다음 날~)에 부상으로 Out 내린 선수를 out 열·★주전 결장 수에 넣는다(표 = 🏥 줄).
+    그 주 시작 전 Out(지난주 값)·IR·감독 결정·올해 스냅 없는 선수는 「ESPN 명단에만 Out」 그대로 · 연습 보고만 온 팀(미발표)은 손대지 않는다 · 지난 보고 참고 열에서 같은 선수는 뺀다."""
+    wd = str(tmp_path / "2026-w17"); os.makedirs(wd)
+    N.wcsv(os.path.join(wd, "games.csv"), ["kickoff_utc", "kickoff_et", "away", "home", "away_rest", "home_rest"],
+           [["2027-01-03T18:00Z", "Sun 01-03 13:00", "CLE", "PIT", "7", "7"]])     # 이번 주 시작 = 12-28 06:00Z(직전 경기 12-27 다음 날)
+    hdr = ["team", "report_week", "expected_qb", "depth_qb1", "season_main_qb", "qb_report", "qb_flag", "qb_note", "n_out", "n_doubtful", "n_questionable",
+           "out", "doubtful", "questionable", "final_pending", "n_dnp", "n_limited", "dnp", "limited", "n_starters_missing", "espn_only_out",
+           "prev_week", "prev_out", "prev_doubtful", "espn_week_doubtful", "espn_week_questionable"]
+    N.wcsv(os.path.join(wd, "injuries.csv"), hdr,
+           [["CLE", "", "QB One", "QB One", "Q.One", "", "", "", 1, 0, 0, "Ir Guy(DT · ★스냅 70% · IR)", "", "", "보고 없음", 0, 0, "", "", 1, "",
+             "16", "Collins Like(DT · ★스냅 67%) · Other Prev(CB · ★스냅 80%)", "", "", ""],
+            ["PIT", "17", "QB Two", "QB Two", "Q.Two", "", "", "", 0, 0, 0, "", "", "", "미발표", 1, 0, "Some Dnp(T · ★스냅 90%)", "", 1, "", "", "", "", "", ""]])
+    N.wcsv(os.path.join(wd, "inactives.csv"), ["game", "team", "player", "pos", "status", "reason", "detail", "announced_utc", "official", "star", "snap_pct"],
+           [["CLE@PIT", "CLE", "Collins Like", "DT", "Out", "Achilles", "", "2026-12-28T15:40", "0", "1", "67"],       # 이번 주 부상 Out ★ = out 열 · ★ 수 +1
+            ["CLE@PIT", "CLE", "Old Out", "LB", "Out", "Knee", "", "2026-12-26T23:40", "0", "1", "74"],                # 이번 주 시작 전 = 지난주 값 → 꼬리 그대로
+            ["CLE@PIT", "CLE", "Ir New", "C", "Out", "IR · Knee", "", "2026-12-29T00:20", "0", "1", "62"],             # IR 사유 → 꼬리 그대로(명단 자료가 맡는다)
+            ["CLE@PIT", "CLE", "Scratch", "RB", "Out", "Coach's Decision", "", "2026-12-29T00:20", "0", "0", "20"],
+            ["CLE@PIT", "CLE", "No Snap", "WR", "Out", "Ankle", "", "2026-12-29T00:20", "0", "0", ""],
+            ["CLE@PIT", "CLE", "Bench Hurt", "G", "Out", "Ankle", "", "2026-12-29T01:00", "0", "0", "30"],              # 이번 주 부상 Out · 주전 아님 = out 열만
+            ["CLE@PIT", "CLE", "Week Q", "S", "Questionable", "Groin", "", "2026-12-29T00:42", "0", "1", "85"],
+            ["CLE@PIT", "PIT", "Pit Hurt", "QB", "Out", "Hamstring", "", "2026-12-28T21:58", "0", "1", "100"]])        # 연습 보고만 온 팀 = 그대로
+    assert N._overlay_official_out(wd) == 2
+    R = {r["team"]: r for r in N.rd(os.path.join(wd, "injuries.csv"))}
+    c = R["CLE"]
+    assert c["out"] == "Ir Guy(DT · ★스냅 70% · IR) · Collins Like(DT · ★스냅 67% · ESPN Out) · Bench Hurt(G · 스냅 30% · ESPN Out)"
+    assert (str(c["n_out"]), str(c["n_starters_missing"]), c["final_pending"]) == ("3", "2", "보고 없음")
+    assert c["espn_only_out"] == "Old Out · Ir New · Scratch · No Snap"
+    assert (c["prev_week"], c["prev_out"]) == ("16", "Other Prev(CB · ★스냅 80%)") and c["espn_week_questionable"] == "Week Q(S · ★스냅 85%)"
+    p = R["PIT"]
+    assert p["out"] == "" and p["espn_only_out"] == "Pit Hurt" and str(p["n_starters_missing"]) == "1" and p["final_pending"] == "미발표"

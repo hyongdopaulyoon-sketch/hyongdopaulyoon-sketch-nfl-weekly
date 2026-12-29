@@ -350,7 +350,9 @@ def snapshot(g, m, inj):
         import re as _re   # 2026-11-15: 「이름(포지션 · ★스냅 n%)」 를 " · " 로 쪼개 「★스냅 82%)」 조각이 이름으로 들어가던 것 → 닫는 괄호 뒤에서만 쪼갠다
         return sorted(n.split("(")[0].strip() for n in _re.split(r"(?<=\))\s*·\s*", str(x.get("out") or "")) if n.strip())
     return {"spread_home": m.get("mkt_spread_home", ""), "total": m.get("mkt_total", ""), "ml": f'{g.get("ml_away") or "?"}/{g.get("ml_home") or "?"}',
-            "qb": {t: (inj.get(t) or {}).get("expected_qb") or "?" for t in (a, h)}, "out": {t: outs(t) for t in (a, h)}}
+            "qb": {t: (inj.get(t) or {}).get("expected_qb") or "?" for t in (a, h)}, "out": {t: outs(t) for t in (a, h)},
+            # rw = 그 판이 읽은 부상 보고 주차("" = 이번 주 보고 없음). 2026-12-29 수정(이번 주 행이 없으면 지난주 지정을 안 씀)부터 적는다 — 이 칸이 없는 상태 파일 = 수정 전 판
+            "rw": {t: str((inj.get(t) or {}).get("report_week") or "") for t in (a, h)}}
 
 
 def changes_line(prev, cur, stamp):
@@ -367,7 +369,11 @@ def changes_line(prev, cur, stamp):
         _cl = lambda xs: {n for n in xs if n and "스냅" not in n and not n.endswith(")") and "(" not in n}   # 옛 판 상태 파일의 조각(「★스냅 82%)」「IR)」) 걸러 내기
         po = _cl(prev.get("out", {}).get(t, [])); no = _cl(o)
         if no - po: d.append(f"{t} Out 추가 {', '.join(sorted(no - po))}")
-        if po - no: d.append(f"{t} Out 해제 {', '.join(sorted(po - no))}")
+        if po - no:
+            # 2026-12-29: 직전 판이 수정 전 판(rw 칸 없음)이면 그 Out 목록에 지난주 부상 보고 지정이 섞여 있었을 수 있다(17주차 12-29 06:06판 — 전 팀이 16주차 지정) →
+            # 빠진 이름을 「해제」 로 단정하지 않는다(이름은 그대로 보인다 · 다음 판부터는 두 판 모두 rw 칸이 있어 종전대로 「Out 해제」)
+            d.append(f"{t} 직전 판 Out 목록에서 빠짐 {', '.join(sorted(po - no))}(해제 아님 — 직전 판은 지난주 부상 보고 지정을 이번 주 것으로 읽은 판 · 12/29 수정 · 「부상 참고」 줄 확인)"
+                     if "rw" not in prev else f"{t} Out 해제 {', '.join(sorted(po - no))}")
     return f"- 🆕 직전 판({stamp}) 대비 변동: " + (" · ".join(d) if d else "없음")
 
 

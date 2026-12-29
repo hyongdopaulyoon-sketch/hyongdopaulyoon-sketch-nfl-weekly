@@ -1256,12 +1256,32 @@ def _no_report_pending(t, by, games):
     return NO_REPORT
 
 
+def _report_week(week, weeks):
+    """부상 보고를 읽을 주차 — 파일에 이번 주 행이 있을 때만 그 주, 없으면 None(지난주 지정을 이번 주 지정으로 쓰지 않는다).
+    2026-12-29(발행 세션 제보 · 17주차 12-29 06:06판 BAL@CIN): 종전엔 이번 주 행이 없으면 「최신 주」(16주차) 지정을 그대로 읽고 final_pending 을 빈 값(= 최종 지정)으로
+    적었다 → 수집 점검 「최종 지정 32팀」·★주전 결장 수·육각형·축·선수 표 상태·프롭 후보 제외·🔁 재발행 판정이 지난주 Out/Doubtful 을 이번 주 것으로 셈
+    (BAL Hawkins 지난주 Out → 이번 주 ESPN Questionable · PHI Joe Milton III 지난주 Out → 「QB 보고」 표시로 모델 −4.5). 이번 주 행이 없으면 전 팀 「보고 없음」
+    (12/24 규칙 그대로) · 지난 보고는 참고 열(prev_week·prev_out·prev_doubtful)로만 남긴다."""
+    return week if week in weeks else None
+
+
+def _prev_report(t, inj_rows, week):
+    """그 팀의 이번 주보다 앞선 가장 늦은 보고 주차와 그 주 최종 지정 → (주차 | None, [Out 행], [Doubtful 행]). 행이 하나도 없는 주(바이)는 건너뛴다.
+    참고 표시 전용(2026-12-29) — 결장 수·육각형·축·모델·각도 입력이 아니다."""
+    mine = [r for r in inj_rows if r.get("team") == t and str(r.get("week") or "").isdigit() and int(r["week"]) < int(week)]
+    if not mine:
+        return None, [], []
+    pw = max(int(r["week"]) for r in mine)
+    rs = [r for r in mine if int(r["week"]) == pw]
+    return pw, [r for r in rs if r.get("report_status") == "Out"], [r for r in rs if r.get("report_status") == "Doubtful"]
+
+
 def ph_injuries(week, force=False):
-    """nflverse 부상 보고(해당 주, 없으면 최신 주) + 뎁스차트 QB1 → data/2026-wNN/injuries.csv (팀별 한 줄)"""
+    """nflverse 부상 보고(해당 주만 — 이번 주 행이 없으면 전 팀 「보고 없음」 · 지난 보고는 prev_* 참고 열로만 · 2026-12-29) + 뎁스차트 QB1 → data/2026-wNN/injuries.csv (팀별 한 줄)"""
     wd = week_dir(week)
     inj = rd(os.path.join(CACHE, f"injuries_{SEASON}.csv"))
     weeks = sorted({int(r["week"]) for r in inj})
-    use = week if week in weeks else (max(weeks) if weeks else None)
+    use = _report_week(week, weeks)
     by, prac = defaultdict(list), defaultdict(list)
     for r in inj:
         if use is not None and int(r["week"]) == use:
@@ -1354,7 +1374,7 @@ def ph_injuries(week, force=False):
                 else:
                     flag = f"백업 QB 선발 — 시즌 주전 {main_qb[t]}{(' ' + _mst) if _mst else ''} 대신 예상 선발 {exp}(뎁스차트 QB1 · {_starts_phrase(_n_st, _true_start_count(t, exp))})"
         if qb_rep and ("Out" in qb_rep or "Doubtful" in qb_rep):
-            flag = (flag + " · " if flag else "") + f"QB 보고 {qb_rep}" + (f"({use}주차 보고 — 잠정)" if use and int(use) != int(week) else "")
+            flag = (flag + " · " if flag else "") + f"QB 보고 {qb_rep}"
         # 최종 지정(Out/Q) 전엔 nflverse 가 연습 보고만 올린다 → 「Out 0」이 아니라 「미발표」(2026-10-01 PIT@CLE: 다이제스트 0, 실제 C·G·WR Out)
         _fz = _final_report_out(t, by, prac, games)
         pending = "" if (by[t] or _fz) else ("미발표" if prac[t] else _no_report_pending(t, by, games))
@@ -1371,11 +1391,21 @@ def ph_injuries(week, force=False):
             note = (note + " · " if note else "") + sched_note
         if _fz:
             note = (note + " · " if note else "") + f"최종 부상 보고 지정 0명(같은 시각·이후 킥오프 팀은 지정이 올라와 있음 — 주중 연습 DNP {len(dnp)}·Limited {len(lim)} 는 지정 없이 끝남)"
+        # 2026-12-29: 이번 주 보고가 없는 팀은 지난 보고 주차의 Out/Doubtful 을 참고 열(prev_*)로만 남긴다 — 표시 전용(「- 부상 참고」 줄 · 프롭 후보 제외), 결장 수·육각형·축·모델엔 안 들어간다
+        pv_w, pv_out, pv_dbt = "", [], []
+        if pending == NO_REPORT:
+            _pw, _po, _pd = _prev_report(t, inj, week)
+            _have = {x_.split("(")[0].strip().lower() for x_ in out}
+            pv_out = [nm(r) for r in _po if r["full_name"].lower() not in _have]
+            pv_dbt = [nm(r) for r in _pd if r["full_name"].lower() not in _have]
+            pv_w = _pw if (pv_out or pv_dbt) else ""
         rows.append([t, use or "", exp, d1, main_qb.get(t, ""), qb_rep, flag, note, len(out), len(dbt), len(q),
-                     " · ".join(out), " · ".join(dbt), " · ".join(q), pending, len(dnp), len(lim), " · ".join(dnp), " · ".join(lim), starters, ""])
+                     " · ".join(out), " · ".join(dbt), " · ".join(q), pending, len(dnp), len(lim), " · ".join(dnp), " · ".join(lim), starters, "",
+                     pv_w, " · ".join(pv_out), " · ".join(pv_dbt), "", ""])
     wcsv(os.path.join(wd, "injuries.csv"), ["team", "report_week", "expected_qb", "depth_qb1", "season_main_qb", "qb_report", "qb_flag", "qb_note",
                                              "n_out", "n_doubtful", "n_questionable", "out", "doubtful", "questionable",
-                                             "final_pending", "n_dnp", "n_limited", "dnp", "limited", "n_starters_missing", "espn_only_out"], rows)
+                                             "final_pending", "n_dnp", "n_limited", "dnp", "limited", "n_starters_missing", "espn_only_out",
+                                             "prev_week", "prev_out", "prev_doubtful", "espn_week_doubtful", "espn_week_questionable"], rows)
     ph_inactives(week, games, snap)
 
 
@@ -1657,6 +1687,47 @@ def _espn_final_fill(wd, inj, rows):
     return n
 
 
+def _espn_week_marks(wd, inj, rows):
+    """「보고 없음」 팀(이번 주 부상 보고 행 0개)에 ESPN 이 이번 주 — 그 팀 직전 경기 다음 날(_week_window_start)부터 킥오프 전까지 — 올린 Doubtful/Questionable 을
+    espn_week_doubtful·espn_week_questionable 열에 적는다(제자리 수정 · 그 밖의 팀은 빈 값). 2026-12-29(발행 세션 제보 · 17주차 BAL@CIN 첫 판): 주 초엔 구단 보고가
+    자료에 없어 이번 주 정보가 ESPN 표시뿐이다. 표시 전용(「- 부상 참고」 줄 · 프롭 후보 제외) — 구단 지정이 아니라 결장 수·육각형·축·모델·각도 입력은 안 바꾼다.
+    inj = injuries.csv dict 행들 · rows = inactives.csv dict 행들. 채운 팀 수를 돌려준다."""
+    start = {}
+    for g in rd(os.path.join(wd, "games.csv")):
+        st = _final_report_start(g)
+        if st:
+            for t_, rest_ in ((g["away"], g.get("away_rest")), (g["home"], g.get("home_rest"))):
+                start[t_] = (g.get("kickoff_utc") or "", _week_window_start(st, g.get("kickoff_utc") or "", rest_))
+
+    def _split(s_):
+        return [y.strip() for y in re.split(r"(?<=\))\s*·\s*", str(s_ or "")) if y.strip()]
+    n = 0
+    for x in inj:
+        x["espn_week_doubtful"] = x["espn_week_questionable"] = ""
+        t = x["team"]
+        if x.get("final_pending") != NO_REPORT or t not in start:
+            continue
+        ko, wk0 = start[t]
+        have = {_norm_name(y.split("(")[0]) for col in ("out", "doubtful", "questionable") for y in _split(x.get(col))}
+        have |= {_norm_name(y) for y in str(x.get("espn_only_out") or "").split(" · ") if y.strip()}
+        got = {"Doubtful": [], "Questionable": []}
+        for r in rows:
+            if r.get("team") != t or r.get("status") not in got or str(r.get("reason") or "").startswith(("IR", "Coach")):
+                continue
+            try:
+                when = datetime.strptime(r.get("announced_utc") or "", "%Y-%m-%dT%H:%M")
+            except Exception:
+                continue
+            if when < wk0 or (ko and when.strftime("%Y-%m-%dT%H:%MZ") > ko) or _norm_name(r["player"]) in have:
+                continue
+            v = r.get("snap_pct") or ""
+            got[r["status"]].append(f'{r["player"]}({r.get("pos") or "?"}' + (f' · {"★" if r.get("star") == "1" else ""}스냅 {v}%' if v else "") + ")")
+            have.add(_norm_name(r["player"]))
+        x["espn_week_doubtful"], x["espn_week_questionable"] = " · ".join(got["Doubtful"]), " · ".join(got["Questionable"])
+        n += bool(got["Doubtful"] or got["Questionable"])
+    return n
+
+
 def _main_qb_out_flag(inj, rows):
     """2026-12-25(수집·보드 제보 · 16주차 NE): 「QB 교체 정착 — 시즌 드롭백 최다 D.Maye(결장 아님) … 감점 없음」 이 Maye Out(Lower Leg) 과 한 줄에 같이 나옴.
     N4 개정(11/22)은 「시즌 주전이 결장이 아닐 때만」 교체 정착으로 본다 — ph_injuries 는 IR·nflverse 주간 보고만 봐서, ESPN 이 부상으로 Out/Doubtful 내린 주전
@@ -1758,11 +1829,13 @@ def _overlay_official_out(wd):
     offs = defaultdict(set); _irn = set(); _espn = set(); _epos = defaultdict(dict)
     # 2026-12-26(수집·재발행 값 보고 · 16주차 CAR Ekwonu·Horn · SF Guerendo): ESPN Out 행의 발표 시각이 구단 최종 부상 보고보다 앞서면 그 Out 은 옛 값이다 —
     # 이번 주 최종 지정(Questionable/Doubtful)이 와 있는 팀은 구단 지정을 따른다(Out 으로 옮기지 않음). 최종 보고 뒤에 내려진 ESPN Out(토요일 강등)·당일 공식 비활성은 종전대로 옮긴다.
-    _fst = {}; _stale = {}
+    _fst = {}; _stale = {}; _wk0 = {}
     for g in rd(os.path.join(wd, "games.csv")):
         _s0 = _final_report_start(g)
         if _s0:
             _fst[g["away"]] = _fst[g["home"]] = _s0
+            for _t0, _r0 in ((g["away"], g.get("away_rest")), (g["home"], g.get("home_rest"))):
+                _wk0[_t0] = _week_window_start(_s0, g.get("kickoff_utc") or "", _r0)   # 그 팀 「이번 주」 시작(직전 경기 다음 날) — 보고 없음 팀의 이번 주 ESPN Out 기준(2026-12-29)
     _wkm = re.search(r"w(\d+)$", os.path.basename(os.path.normpath(wd)))
     for r in rd(os.path.join(wd, "inactives.csv")):
         _ir = str(r.get("reason") or "").startswith("IR")
@@ -1826,10 +1899,16 @@ def _overlay_official_out(wd):
     # 2026-12-26(수집·보드 값 보고 · 16주차 BAL S Hawkins ★75% · Back): 주간 보고에 없던 선수가 최종 보고 **뒤** ESPN 에서 부상으로 Out 이 되면(당일 공식 비활성 포함)
     # 「ESPN 명단에만 Out(건강 제외·스냅 없는 장기 결장 등)」 꼬리로만 가서 부상·QB 줄·표의 ★주전 결장 수(4)와 🏥 줄·보드(5)가 달랐다 →
     # 올해 스냅이 있고 사유가 부상(IR·감독 결정 아님)이며 발표가 최종 보고 뒤(또는 공식 비활성)인 선수는 out 열로 옮긴다. 최종 지정이 와 있는 팀만.
+    # 2026-12-29(17주차 첫 판 — 지난주 지정을 뺀 뒤): 이번 주 부상 보고가 아직 없는 팀(「보고 없음」)도 같은 규칙, 기준 시각만 「이번 주 시작」(그 팀 직전 경기 다음 날).
+    # 구단 보고가 없는 주 초엔 ESPN 이 이번 주에 내린 부상 Out 이 유일한 이번 주 값이다(CLE Collins ★67% Achilles · PIT Rudolph · LV Linderbaum 등 7명이 「ESPN 명단에만 Out」
+    # 꼬리로만 가서 표의 ★주전 결장 수가 🏥 줄·육각형보다 적었다). 그 주 시작 전에 내려진 ESPN Out(지난주 값)·IR·감독 결정·올해 스냅 없는 선수는 종전대로 꼬리에 남는다.
+    # 연습 보고만 온 팀(「미발표」)은 종전대로 손대지 않는다(연습 불참 수가 그 단계의 값).
     for x in inj:
         t_ = x["team"]
-        if x.get("final_pending") or t_ not in _fst:
+        _nor = x.get("final_pending") == NO_REPORT
+        if (x.get("final_pending") and not _nor) or t_ not in _fst:
             continue
+        _thr = _wk0.get(t_, _fst[t_]) if _nor else _fst[t_]
         cells = [y for col in ("out", "doubtful", "questionable") for y in _split(x.get(col))]
         al_ = _espn_name_map(cells, _epos.get(t_) or {})
         have_ = {al_.get(_norm_name(y.split("(")[0]), _norm_name(y.split("(")[0])) for y in cells}
@@ -1840,7 +1919,7 @@ def _overlay_official_out(wd):
                 continue
             if r.get("official") != "1":
                 try:
-                    if datetime.strptime(r.get("announced_utc") or "", "%Y-%m-%dT%H:%M") < _fst[t_]:
+                    if datetime.strptime(r.get("announced_utc") or "", "%Y-%m-%dT%H:%M") < _thr:
                         continue
                 except Exception:
                     continue
@@ -1873,6 +1952,21 @@ def _overlay_official_out(wd):
         _al2 = _espn_name_map(_cells, _epos.get(x["team"]) or {})
         have = {_al2.get(_norm_name(y.split("(")[0]), _norm_name(y.split("(")[0])) for y in _cells}
         x["espn_only_out"] = " · ".join(nm for nm in eo.get(x["team"], []) if _norm_name(nm) not in have)
+    # 2026-12-29: 「보고 없음」 팀에 ESPN 이 이번 주에 올린 Doubtful/Questionable — 표시 전용 열(「- 부상 참고」 줄 · 프롭 후보 제외) · 결장 수·모델·각도·육각형·축 입력은 안 바꾼다
+    for _c in ("espn_week_doubtful", "espn_week_questionable"):
+        if _c not in hdr:
+            hdr.append(_c)
+    for x in inj:   # 지난 보고 주차 참고 열(prev_*) — 위에서 out 열로 들어간 선수(이번 주 ESPN Out)는 뺀다(같은 선수를 Out 과 「지난 보고 지정」 에 두 번 적지 않는다)
+        if x.get("prev_out") or x.get("prev_doubtful"):
+            _ho = {_norm_name(y.split("(")[0]) for y in _split(x.get("out"))}
+            for _c in ("prev_out", "prev_doubtful"):
+                x[_c] = " · ".join(y for y in _split(x.get(_c)) if _norm_name(y.split("(")[0]) not in _ho)
+            if not (x["prev_out"] or x["prev_doubtful"]):
+                x["prev_week"] = ""
+    try:
+        _espn_week_marks(wd, inj, rd(os.path.join(wd, "inactives.csv")))
+    except Exception as e:
+        print(f"  ESPN 이번 주 표시 채우기 실패({type(e).__name__}: {e})")
     wcsv(p, hdr, [[x.get(k, "") for k in hdr] for x in inj])
     return n
 
@@ -1924,6 +2018,26 @@ def _angles_line(week, g):
 
 
 _ESPN_ONLY = {}
+
+
+def _inj_ref_line(t, x):
+    """「- 부상 참고 T」 줄 — 이번 주 부상 보고가 아직 없는 팀(final_pending 「보고 없음」)의 참고 값 두 가지(2026-12-29 · 표시 전용 — ★주전 결장 수·육각형·축·모델·각도에 안 넣는다):
+    ① ESPN 이 이번 주에 올린 Doubtful/Questionable(구단 지정 아님) ② 지난 보고 주차의 Out/Doubtful(이번 주 지정 아님). 둘 다 없으면 "".
+    부상·QB 줄 안에 넣지 않는 이유: 발행문 생성(gen_pub.roster_short)·재발행 판정(repub_check)이 그 줄의 「— Out: 이름(포지션 …)」 토막을 줄 끝까지 결장 명단으로 읽는다."""
+    if x.get("final_pending") != NO_REPORT:
+        return ""
+    cells = lambda s: [y.strip() for y in re.split(r"(?<=\))\s*·\s*", str(s or "")) if y.strip()]
+    grp = lambda pairs: " / ".join(f"{lab} {len(v)}: {' · '.join(v)}" for lab, v in pairs if v)
+    parts = []
+    e = grp((("Doubtful", cells(x.get("espn_week_doubtful"))), ("Questionable", cells(x.get("espn_week_questionable")))))
+    if e:
+        parts.append("ESPN 이번 주 표시(구단 지정 아님) " + e)
+    p = grp((("Out", cells(x.get("prev_out"))), ("Doubtful", cells(x.get("prev_doubtful")))))
+    if p and x.get("prev_week"):
+        parts.append(f'{x["prev_week"]}주차 지정(지난 보고 · 이번 주 지정 아님) ' + p)
+    if not parts:
+        return ""
+    return f"- 부상 참고 {t}(이번 주 부상 보고 전 · 값만 — ★주전 결장 수·육각형·축·모델에 안 넣음 · 발행 세션 웹 확인 대상): " + " // ".join(parts)
 
 
 def _espn_only_out(wd, t, x):
@@ -2345,7 +2459,7 @@ def ph_digest(week, force=False):
         for t, x in ((a, ia), (h, ih)):
             L.append(f'- 부상·QB {t}: 예상 QB {x.get("expected_qb") or "?"}(시즌 주전 {x.get("season_main_qb") or "?"})'
                      + (f' ⚠️ {x["qb_flag"]}' if x.get("qb_flag") else "") + (f' · ⓘ {x["qb_note"]}' if x.get("qb_note") else "")
-                     + (' · ⚠️ 이번 주 부상 보고 아직 없음(첫 연습 보고 전 — 월요일 경기 등) — 발행 세션 웹 확인 필수' if x.get("final_pending") == NO_REPORT else
+                     + (' · ⚠️ 이번 주 부상 보고 아직 없음(첫 연습 보고 전이거나 부상 보고 자료 갱신 전 — 월요일 경기·주 초 첫 판 등) — 발행 세션 웹 확인 필수' if x.get("final_pending") == NO_REPORT else
                         f' · ⚠️ 최종 지정 미발표 — 연습 보고 DNP {x.get("n_dnp", 0)}' + (f'({x["dnp"]})' if x.get("dnp") else "")
                         + f' · Limited {x.get("n_limited", 0)}' + (f'({x["limited"]})' if x.get("limited") else "") + ' — 발행 세션 웹 확인 필수'
                         if x.get("final_pending") else
@@ -2356,6 +2470,10 @@ def ph_digest(week, force=False):
                         if str(x.get("n_starters_missing") or "0") not in ("0", "") else "")
                      + ((lambda _eo: f' · ESPN 명단에만 Out {len(_eo)}: {" · ".join(_eo)}(주간 부상 보고 밖 — 건강 제외·스냅 없는 장기 결장 등 · 🏥 줄 Out 수엔 포함)' if _eo else "")(_espn_only_out(wd, t, x)))
                      + (f' (보고 {x.get("report_week")}주차)' if x.get("report_week") and str(x.get("report_week")) != str(week) else ""))
+        for t, x in ((a, ia), (h, ih)):   # 2026-12-29: 이번 주 부상 보고가 없는 팀의 참고 값(ESPN 이번 주 표시 · 지난 보고 주차 지정) — 표시 전용 줄
+            _rl = _inj_ref_line(t, x)
+            if _rl:
+                L.append(_rl)
         try:   # 🧾 백업·대체 선수 기록 — 2026-12-24 Paul 「백업 쿼터백이 뛸 때 성적 · 대학 성적이라도 · 다른 선수들도」(값만 · scripts/backup_log.py)
             import backup_log as _BL
             L += _BL.digest_lines(a, h, ia, ih, week=week)
