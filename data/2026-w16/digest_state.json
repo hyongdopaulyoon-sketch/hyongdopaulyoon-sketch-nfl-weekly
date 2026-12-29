@@ -325,7 +325,7 @@
 "NYG@DET": {
 "spread_home": "-7.0",
 "total": "50.5",
-"ml": "+261/-323",
+"ml": "+275/-342",
 "qb": {
 "NYG": "J.J. McCarthy",
 "DET": "Jared Goff"
@@ -340,7 +340,9 @@
 ],
 "DET": [
 "Blake Miller",
+"Devin Cochran",
 "Giovanni Manu",
+"Isiah Pacheco",
 "Penei Sewell",
 "Thomas Harper"
 ]
@@ -370,5 +372,5 @@
 ]
 }
 },
-"_stamp": "12-28 15:18"
+"_stamp": "12-28 16:08"
 }
