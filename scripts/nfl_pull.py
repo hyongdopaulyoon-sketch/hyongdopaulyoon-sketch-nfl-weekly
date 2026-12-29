@@ -2393,6 +2393,12 @@ def ph_digest(week, force=False):
             L.append(f'- 🌍 **국제·중립 경기**: {g.get("venue", "?")} · 킥오프 {g.get("kickoff_pt", "?")} PT({g.get("kickoff_et", "?")} ET) · 홈 이점 0(모델 반영) · 양 팀 모두 원정·시차 — '
                      '2018~25 중립 경기 37: 페이버릿 ML 24-13(실제 65% vs 시장 63%) · ATS 19-18 · 언더 21-16 = 시장대로(축 아님) · '
                      '**발행은 전날(토요일)** — 킥오프(런던 06:30 PT) 뒤 발행은 기록용(집계 제외)')
+        try:   # 🧭 축 비교 8개 — 2026-12-28 Paul 「nfl은 축을만들어서 다시 개조」「농구나 야구처럼」「NFL 축 이대로 진행해」(값만 — 예측 확률·★·판단 근거 아님 · 사전 등록 c9e2b94 · scripts/axes.py · 2026 시즌 17주차부터)
+            import axes as _AX
+            if _AX.active(week):
+                L += _AX.digest_lines(a, h, week)
+        except Exception as _e:
+            L.append(f"- 🧭 축 비교: 계산 실패({type(_e).__name__})")
         L += SC.build(a, h, RS, PRO, rt, inj, g)   # 📊 스탯 비교(말로) — 2026-10-10 Paul 「숫자만 있어 이해 어려움」
         L += SC.player_tables(a, h, RS, inj, g)    # 🧑‍🤝‍🧑 팀별 선수 표 — 2026-10-12 Paul 「선수별 스탯 표로」
         L += SC.defense_tables(a, h, RS, inj, g, week)   # 🛡️ 수비 선수 표 — 2026-10-18 Paul 「수비 비교는 안 해도 되나」
