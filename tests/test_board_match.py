@@ -75,3 +75,12 @@ def test_words_links_and_moved_note():
     live = PAGE.replace("지켜보기 종료(12/26 Paul)", "지켜보기 중")
     assert BM.finish(live).index("공격 색 허용률 차(두 팀") < BM.finish(live).index("숫자 자세히")      # 진행 중인 지켜보기는 그대로 맨 위
     assert BM.LEGEND in h
+
+
+def test_axis_row_keeps_the_side_on_the_name_line():
+    """작은 글이 길어도 「어느 쪽」 이 다음 줄로 밀리지 않는다 — 이름 줄 = 이름 | 작은 글 | 어느 쪽 세 칸(12/28 보드 세션: 축 8개 화면 1400px 에서 QB·스페셜팀 줄만 밀려 128줄 중 25줄의 높이가 달랐다)."""
+    row, sub, em = (re.search(sel + r"\{([^}]*)\}", BM.CSS).group(1) for sel in (r"\.bft", r"\.bft \.sub2", r"\.bft em"))
+    assert "display:grid" in row and "grid-template-columns:auto minmax(0,1fr) auto" in row and "flex" not in row
+    assert "grid-column:3" in em and "grid-row:1" in em and "white-space:nowrap" in em      # 어느 쪽 = 이름 줄 오른쪽 고정
+    assert "grid-column:2" in sub and "word-break:keep-all" in sub and "overflow-wrap:anywhere" in sub      # 작은 글만 접힌다 · 띄어쓰기에서만(낱말 중간 끊김 없음) · 넘침 방지
+    assert ".bft .sub2{grid-column:1/-1;grid-row:2}" in BM.PHONE_CSS      # 핸드폰: 작은 글은 이름 줄 아래 한 줄 전체

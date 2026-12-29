@@ -39,12 +39,12 @@ table.cmp tr.xrow>td{background:var(--panel)}
 .axp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 44px;margin:6px 0 4px}
 .axp.one{grid-template-columns:minmax(0,1fr)}
 .axp .axs{margin:10px 0 6px;font-size:.92rem;color:var(--muted)}.axp .axc{margin:10px 0 0}
-/* 축 비교 = 양방향 막대 */
+/* 축 비교 = 양방향 막대 · 이름 줄 = 이름 | 작은 글 | 어느 쪽(오른쪽 고정 — 작은 글이 길어도 다음 줄로 밀리지 않는다 · 12/28) · 작은 글은 띄어쓰기에서만 접힌다 */
 .bfh{display:flex;justify-content:space-between;padding:4px 0 7px;border-bottom:1px solid var(--line);font-size:.98rem}
 .bfb{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:0 12px;align-items:center}
 .bfr{padding:11px 0 12px;border-bottom:1px solid var(--line)}.bfr:last-child{border-bottom:0}
-.bft{display:flex;flex-wrap:wrap;gap:1px 9px;align-items:baseline;margin-bottom:5px}.bft b{font-size:.98rem}
-.bft .sub2{display:inline;font-size:.8rem;color:var(--muted)}.bft em{margin-left:auto;font-style:normal;font-size:.88rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.bft{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1px 9px;align-items:baseline;margin-bottom:5px}.bft b{grid-column:1;grid-row:1;font-size:.98rem}
+.bft .sub2{grid-column:2;display:block;font-size:.8rem;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.bft em{grid-column:3;grid-row:1;font-style:normal;font-size:.88rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .bfv{font-family:var(--mono);font-size:1.42rem;font-weight:600;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}.bfv:last-child{text-align:right}
 .bfv.up,.bfv.up .better{font-weight:800;color:var(--ink)}
 .bf{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;height:14px}
@@ -67,7 +67,7 @@ PHONE_CSS = """
 <style id="match-phone">
 @media (max-width:640px){
 .xbody{gap:20px;padding:12px 4px 20px}
-.bft .sub2{order:3;flex-basis:100%}
+.bft .sub2{grid-column:1/-1;grid-row:2}
 .axp .obt tr{padding:11px 0 10px}.axp .obt td{padding:2px 14px 2px 0;vertical-align:baseline}
 table.cmp>tbody>tr[data-g]>td>div.tcm{border:0;outline:0;border-radius:10px}
 }
