@@ -630,11 +630,20 @@ def _starts_phrase(n_db, n_true):
 def _is_qb_return(team, exp, main):
     """예상 선발 exp 가 「주전 복귀」 인가 — 올해 시즌 주전(드롭백 최다 main)의 첫 선발보다 **먼저** 선발한 적이 있을 때만 참.
     2026-11-19(수집 세션 제보 · 11주차 백업 7팀이 「주전 복귀」 로 찍혀 N4 −4.5 가 0): 주전이 IR·결장·교체돼 뎁스차트 QB1 으로 올라온 백업은
-    주전보다 먼저 선발한 적이 없다 → 복귀가 아니라 백업 선발(벌점)."""
+    주전보다 먼저 선발한 적이 없다 → 복귀가 아니라 백업 선발(벌점).
+    2026-12-29(17주차 PHI — Hurts 1~5주 → McKee 6~8주 → Milton 9~15주(드롭백 최다 = 시즌 주전) → McKee 16주~ · Hurts·Milton 둘 다 IR 인데 McKee 가
+    「주전 복귀」 로 찍혀 N4 −4.5 가 0 · 16주차엔 Milton 이 부상 보고 Out 이라 다른 가지로 벌점이 붙어 있었다): 주전보다 먼저 선발한 QB 가 여럿이면
+    그중 선발이 가장 많은 QB(원래 주전)만 복귀 — 그 사이에 잠깐 선발한 백업은 백업 선발(벌점). 동률이면 종전대로 복귀."""
     st = _STARTS.get(team) or {}
     mw = [w for w, n in st.items() if n == main]
     ew = [w for w, n in st.items() if _same_person(n, exp)]
-    return bool(mw and ew and min(ew) < min(mw))
+    if not (mw and ew and min(ew) < min(mw)):
+        return False
+    cnt = defaultdict(int)
+    for w, n in st.items():
+        if w < min(mw):
+            cnt[n] += 1
+    return sum(c for n, c in cnt.items() if _same_person(n, exp)) >= max(cnt.values())
 
 
 def _same_person(short, full):
@@ -1373,8 +1382,18 @@ def ph_injuries(week, force=False):
                     note = f"QB 교체 정착 — 시즌 드롭백 최다 {main_qb[t]}(결장 아님) 대신 {exp} 가 최근 {_run}경기 연속 선발 · 새 주전으로 봄 · 감점 없음"
                 else:
                     flag = f"백업 QB 선발 — 시즌 주전 {main_qb[t]}{(' ' + _mst) if _mst else ''} 대신 예상 선발 {exp}(뎁스차트 QB1 · {_starts_phrase(_n_st, _true_start_count(t, exp))})"
-        if qb_rep and ("Out" in qb_rep or "Doubtful" in qb_rep):
-            flag = (flag + " · " if flag else "") + f"QB 보고 {qb_rep}"
+        # ⓑ 2026-12-29: 「QB 보고」 벌점은 보고에 오른 QB 가 **예상 선발 본인**일 때만(대신 뛸 QB 를 못 찾아 예상 선발로 남은 경우). 종전엔 보고의 첫 QB 가 누구든 벌점 →
+        # 주전이 그대로 뛰는데 백업 QB 가 Out/Doubtful 이면 −4.5(5·6·7주차 CLE Gabriel · 5주차 LAC Lance · 6주차 WAS Mariota — 5건), 돌아온 원래 주전 대신 뛰던 QB 가 Out 이어도 −4.5(5주차 WAS).
+        # 시즌 주전이 Out/Doubtful 이고 다른 QB 가 선발이면 위 ⓐ 가 「백업 QB 선발」 로 이미 잡는다(주전 복귀만 예외). 벌점이 이미 있으면 꼬리 문구는 종전대로(문구만).
+        _own = next((r for r in by[t] if r["position"] == "QB" and r["report_status"] in ("Out", "Doubtful", "Questionable")
+                     and exp and (_same_person(exp, r["full_name"]) or _same_person(r["full_name"], exp))), None)
+        if _own:
+            qb_rep = f'{_own["full_name"]} {_own["report_status"]}'   # 예상 선발 본인 행이 대표(종전: 보고의 첫 QB — 백업이 먼저 실리면 선발의 지정이 가려졌다)
+        if qb_rep and qb_rep.rsplit(" ", 1)[-1] in ("Out", "Doubtful"):
+            if flag or _own or not exp:
+                flag = (flag + " · " if flag else "") + f"QB 보고 {qb_rep}"
+            else:
+                note = (note + " · " if note else "") + f"QB 보고 {qb_rep} — 예상 선발 {exp} 본인이 아님(뛰는 QB 그대로) · 감점 없음"
         # 최종 지정(Out/Q) 전엔 nflverse 가 연습 보고만 올린다 → 「Out 0」이 아니라 「미발표」(2026-10-01 PIT@CLE: 다이제스트 0, 실제 C·G·WR Out)
         _fz = _final_report_out(t, by, prac, games)
         pending = "" if (by[t] or _fz) else ("미발표" if prac[t] else _no_report_pending(t, by, games))
@@ -1676,13 +1695,21 @@ def _espn_final_fill(wd, inj, rows):
         x["n_out"], x["n_doubtful"], x["n_questionable"] = len(out), len(dbt), len(q)
         x["n_starters_missing"] = sum(1 for y in out + dbt if "★" in y)
         x["final_pending"] = ""
-        qb = next((r for r in wk if r.get("pos") == "QB"), None)
+        # 2026-12-29: 「QB 보고」 벌점은 예상 선발 본인이 Doubtful 일 때만(ph_injuries ⓑ 와 같은 규칙) — 백업 QB 의 Doubtful 은 메모만. 예상 선발 본인 행이 있으면 그 행이 대표
+        _e = str(x.get("expected_qb") or "").strip()
+        _qbs = [r for r in wk if r.get("pos") == "QB"]
+        _ownq = next((r for r in _qbs if _e and (_same_person(_e, r["player"]) or _same_person(r["player"], _e))), None)
+        qb = _ownq or (_qbs[0] if _qbs else None)
+        _qbn = []
         if qb:
             x["qb_report"] = f'{qb["player"]} {qb["status"]}'
             if qb["status"] == "Doubtful":
-                x["qb_flag"] = ((x.get("qb_flag") or "") + " · " if x.get("qb_flag") else "") + f'QB 보고 {qb["player"]} Doubtful'
+                if x.get("qb_flag") or _ownq or not _e:
+                    x["qb_flag"] = ((x.get("qb_flag") or "") + " · " if x.get("qb_flag") else "") + f'QB 보고 {qb["player"]} Doubtful'
+                else:
+                    _qbn = [f'QB 보고 {qb["player"]} Doubtful — 예상 선발 {_e} 본인이 아님(뛰는 QB 그대로) · 감점 없음']
         keep = [s_ for s_ in str(x.get("qb_note") or "").split(" · ") if s_ and "최종 지정 미발표" not in s_]
-        x["qb_note"] = " · ".join(keep + [f"최종 지정 = ESPN 기준(Out {len(out)} · Doubtful {len(dbt)} · Questionable {len(q)} · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전)"])
+        x["qb_note"] = " · ".join(keep + _qbn + [f"최종 지정 = ESPN 기준(Out {len(out)} · Doubtful {len(dbt)} · Questionable {len(q)} · nflverse 부상 보고 갱신 전 — 주중 연습만 있고 지정 없는 선수는 출전)"])
         n += 1
     return n
 

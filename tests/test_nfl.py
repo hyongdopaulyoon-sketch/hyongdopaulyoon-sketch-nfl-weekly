@@ -1007,7 +1007,9 @@ def test_report_week_no_fallback_to_last_week(tmp_path, monkeypatch):
     R = {r["team"]: r for r in N.rd(str(wd / "injuries.csv"))}
     assert R["CIN"]["final_pending"] == "미발표" and R["CIN"]["report_week"] == "17" and R["CIN"]["prev_week"] == ""
     assert R["BAL"]["final_pending"] == "보고 없음" and R["BAL"]["out"] == "" and R["BAL"]["prev_out"].startswith("Jaylinn Hawkins")
-    assert R["PHI"]["final_pending"] == "" and R["PHI"]["qb_report"] == "Joe Milton III Out" and R["PHI"]["qb_flag"] == "QB 보고 Joe Milton III Out" and R["PHI"]["prev_out"] == ""
+    # 2026-12-29 QB 보고 벌점 = 예상 선발 본인일 때만: 이 틀은 예상 선발 McKee · 보고 Milton → 메모만(실제 자료에선 시즌 주전 Out + 다른 QB 선발 = 「백업 QB 선발」 벌점이 따로 붙는다)
+    assert R["PHI"]["final_pending"] == "" and R["PHI"]["qb_report"] == "Joe Milton III Out" and R["PHI"]["qb_flag"] == "" and R["PHI"]["prev_out"] == ""
+    assert "QB 보고 Joe Milton III Out — 예상 선발 Tanner McKee 본인이 아님" in R["PHI"]["qb_note"]
 
 
 def test_inj_ref_line_is_separate_from_injury_line():
@@ -1116,3 +1118,76 @@ def test_overlay_no_report_team_counts_espn_out_this_week(tmp_path):
     assert (c["prev_week"], c["prev_out"]) == ("16", "Other Prev(CB · ★스냅 80%)") and c["espn_week_questionable"] == "Week Q(S · ★스냅 85%)"
     p = R["PIT"]
     assert p["out"] == "" and p["espn_only_out"] == "Pit Hurt" and str(p["n_starters_missing"]) == "1" and p["final_pending"] == "미발표"
+
+
+def test_qb_return_needs_most_starts_before_season_main():
+    """2026-12-29(17주차 PHI): 원래 주전 Hurts(1~5주) → 백업 McKee(6~8주) → Milton(9~15주 · 드롭백 최다 = 시즌 주전) → McKee. McKee 는 Milton 보다 먼저
+    선발했지만 「주전 복귀」 가 아니다 — 주전보다 먼저 선발한 QB 가 여럿이면 그중 선발이 가장 많은 QB(원래 주전)만 복귀. 동률은 종전대로 복귀."""
+    import nfl_pull as N
+    old = dict(N._STARTS)
+    try:
+        N._STARTS.clear()
+        N._STARTS.update({"PHI": {1: "J.Hurts", 2: "J.Hurts", 3: "J.Hurts", 4: "J.Hurts", 5: "J.Hurts", 6: "T.McKee", 7: "T.McKee", 8: "T.McKee",
+                                  9: "J.Milton", 11: "J.Milton", 12: "J.Milton", 13: "J.Milton", 14: "J.Milton", 15: "J.Milton", 16: "T.McKee"},
+                          "CHI": {1: "C.Williams", 2: "C.Williams", 3: "C.Keenum", 4: "T.Bagent", 5: "T.Bagent"},
+                          "WAS": {1: "J.Daniels", 2: "J.Daniels", 3: "M.Mariota", 4: "A.Kaliakmanis"},
+                          "TIE": {1: "A.One", 2: "B.Two", 3: "C.Main", 4: "C.Main"}})
+        assert not N._is_qb_return("PHI", "Tanner McKee", "J.Milton")     # 그 사이에 잠깐 선발한 백업 → 백업 선발(벌점)
+        assert N._is_qb_return("PHI", "Jalen Hurts", "J.Milton")           # 원래 주전 → 복귀
+        assert N._is_qb_return("CHI", "Caleb Williams", "T.Bagent") and not N._is_qb_return("CHI", "Case Keenum", "T.Bagent")
+        assert N._is_qb_return("WAS", "Jayden Daniels", "M.Mariota")
+        assert N._is_qb_return("TIE", "Al One", "C.Main") and N._is_qb_return("TIE", "Bob Two", "C.Main")   # 동률 → 종전대로
+    finally:
+        N._STARTS.clear(); N._STARTS.update(old)
+
+
+def test_qb_report_penalty_only_for_expected_starter(tmp_path, monkeypatch):
+    """2026-12-29: 「QB 보고」 벌점(모델 −4.5)은 보고에 오른 QB 가 예상 선발 본인일 때만 — 주전이 그대로 뛰는데 백업 QB 가 Out 이면 메모만(5~7주차 CLE Gabriel 등 5건).
+    보고에 백업이 먼저 실리고 선발도 Doubtful 이면 선발 행이 대표(종전엔 첫 QB 만 봐서 선발의 지정이 가려졌다)."""
+    import nfl_pull as N, adv_players as AP
+    cache, wd = tmp_path / "cache", tmp_path / "w17"
+    cache.mkdir(); wd.mkdir()
+    hdr = ["season", "team", "week", "position", "full_name", "report_status", "practice_status"]
+    rows = [["CLE", 17, "QB", "Dillon Gabriel", "Out", ""], ["CLE", 17, "LB", "Some Guy", "Questionable", ""],
+            ["WAS", 17, "QB", "Jayden Daniels", "Out", ""],
+            ["LAC", 17, "QB", "Trey Lance", "Out", ""], ["LAC", 17, "QB", "Justin Herbert", "Doubtful", ""],
+            ["DEN", 17, "QB", "Sam Ehlinger", "Questionable", ""]]
+    N.wcsv(str(cache / f"injuries_{N.SEASON}.csv"), hdr, [[N.SEASON] + r for r in rows])
+    N.wcsv(str(wd / "games.csv"), ["away", "home", "away_qb", "home_qb", "kickoff_utc"],
+           [["CLE", "WAS", "Deshaun Watson", "Jayden Daniels", "2027-01-03T18:00Z"], ["LAC", "DEN", "Justin Herbert", "Bo Nix", "2027-01-03T21:25Z"]])
+    monkeypatch.setattr(N, "CACHE", str(cache)); monkeypatch.setattr(N, "week_dir", lambda w: str(wd))
+    for f, v in (("_qb1_by_team", ({}, {})), ("_last_starter_by_team", {}), ("_qb_depth_order", {}), ("_snap_pct", {})):
+        monkeypatch.setattr(N, f, lambda v=v: v)
+    monkeypatch.setattr(AP, "reserve_players", lambda t: {})
+    monkeypatch.setattr(N, "ph_inactives", lambda *a, **k: None)
+    N.ph_injuries(17)
+    R = {r["team"]: r for r in N.rd(str(wd / "injuries.csv"))}
+    c = R["CLE"]      # 백업만 Out · 주전 Watson 그대로 → 벌점 없음 · 메모만
+    assert c["expected_qb"] == "Deshaun Watson" and c["qb_flag"] == "" and c["qb_report"] == "Dillon Gabriel Out"
+    assert "QB 보고 Dillon Gabriel Out — 예상 선발 Deshaun Watson 본인이 아님" in c["qb_note"] and "감점 없음" in c["qb_note"]
+    w = R["WAS"]      # 예상 선발 본인이 Out(대신 뛸 QB 를 모름) → 벌점
+    assert w["expected_qb"] == "Jayden Daniels" and w["qb_flag"] == "QB 보고 Jayden Daniels Out"
+    l = R["LAC"]      # 백업 Out 이 먼저 실려도 선발 Doubtful 행이 대표 → 벌점
+    assert l["qb_report"] == "Justin Herbert Doubtful" and l["qb_flag"] == "QB 보고 Justin Herbert Doubtful"
+    d = R["DEN"]      # Questionable 은 종전대로 벌점·메모 없음
+    assert d["qb_flag"] == "" and "QB 보고" not in d["qb_note"]
+
+
+def test_espn_final_fill_backup_qb_doubtful_is_note_only(tmp_path):
+    """2026-12-29: ESPN 최종 지정으로 채우는 팀도 같은 규칙 — 백업 QB 의 Doubtful 은 메모만, 예상 선발 본인의 Doubtful 만 벌점."""
+    import nfl_pull as N
+    wd = str(tmp_path)
+    N.wcsv(os.path.join(wd, "games.csv"), ["kickoff_utc", "kickoff_et", "away", "home"], [["2026-12-25T21:30Z", "Fri 12-25 16:30", "BUF", "DEN"]])
+
+    def inj(t, exp):
+        return {"team": t, "final_pending": "미발표", "out": "", "doubtful": "", "questionable": "", "n_out": "0", "n_doubtful": "0", "n_questionable": "0",
+                "n_starters_missing": "0", "expected_qb": exp, "qb_report": "", "qb_flag": "", "qb_note": "", "dnp": ""}
+
+    def row(t, pl, st, when):
+        return {"team": t, "player": pl, "pos": "QB", "status": st, "reason": "Knee", "announced_utc": when, "star": "0", "snap_pct": ""}
+    xs = [inj("DEN", "Bo Nix"), inj("BUF", "Josh Allen")]
+    assert N._espn_final_fill(wd, xs, [row("DEN", "Sam Ehlinger", "Doubtful", "2026-12-24T21:00"),
+                                       row("BUF", "Mitchell Trubisky", "Doubtful", "2026-12-24T21:00"), row("BUF", "Josh Allen", "Doubtful", "2026-12-24T21:05")]) == 2
+    d, b = xs
+    assert d["qb_flag"] == "" and d["qb_report"] == "Sam Ehlinger Doubtful" and "QB 보고 Sam Ehlinger Doubtful — 예상 선발 Bo Nix 본인이 아님" in d["qb_note"]
+    assert b["qb_report"] == "Josh Allen Doubtful" and b["qb_flag"] == "QB 보고 Josh Allen Doubtful" and "본인이 아님" not in b["qb_note"]
