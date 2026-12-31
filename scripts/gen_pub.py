@@ -353,46 +353,29 @@ def players_short(pm, kick):
     return s.strip() or '값 없음'
 
 def props_text(sec):
-    """다이제스트 「🧱 바닥선 선수 프롭」 ↳ 확실 줄 → 한 줄(값만). Kalshi 꼬리는 그 라인이 우리 바닥선 이하일 때만."""
-    i = next((k for k, l in enumerate(sec) if l.startswith('- 🧱 바닥선 선수 프롭')), None)
-    if i is None or any(b in sec[i] for b in BAD + ('싣는 항목 없음',)):
-        return ''
-    import math
-    pc = [float(x) for x in re.findall(r'([\d.]+)%', sec[i].split('적중', 1)[-1].split('러싱 야드')[0])]
-    rate = f'{math.floor(min(pc))}~{math.ceil(max(pc))}%' if pc else '95% 이상'
-    sure = next((l for l in sec[i + 1:i + 4] if l.startswith('    ↳ 확실: ')), None)
-    if not sure:
-        return ''
-    mk = {}
-    ml = next((l for l in sec[i + 1:i + 5] if l.startswith('    ↳ 시장 라인')), None)
-    s0 = re.search(r' — (?:Polymarket US|Kalshi) [\d.]+ 이상 예 ', ml) if ml else None
-    if s0:   # 2026-12-28 보드 세션 제보: Polymarket 첫 라인만 적어 더 가까운 Kalshi 라인을 놓쳤다 → 두 곳의 라인을 다 모아 바닥선에 가장 가까운 것
-        for it in ml[ml.rfind('): ', 0, s0.start()) + 3:].split(' | '):
-            pm_ = re.match(r'(.+?) (패스 시도|패스 성공|러시 시도|패싱 야드|리셉션) — (.*)$', it.strip())
-            for book in (pm_.group(3).split(' / ') if pm_ else []):
-                bn = re.match(r'(Polymarket US|Kalshi) ', book)
-                if bn:
-                    mk.setdefault((pm_.group(1), pm_.group(2)), []).extend((bn.group(1),) + g for g in re.findall(r'([\d.]+) 이상 예 ([\d~]+센트)\((\d+/\d+)\)', book))
-    out, last = [], None
-    for it in sure[len('    ↳ 확실: '):].split(' | '):
-        m = re.match(r"(.+?)\(([A-Z]+)\) (.+?) ([\d.]+) 이상\((.*)\)$", it.strip())
-        if not m:
-            continue
-        nm, pos, item, line, det = m.groups()
-        txt = f'{item} {line} 이상'
-        k = re.search(r'Kalshi 최저 라인 ([\d.]+) 이상 예 ([\d~]+센트)', det)
-        if mk.get((nm, item)):
-            bk_, ln_, pr_, hit_ = min(mk[(nm, item)], key=lambda x: abs(float(x[1]) - float(line)))   # 같은 거리면 Polymarket US 먼저
-            txt += f'({bk_} {ln_} 이상 예 {pr_} · 넘긴 횟수 {hit_})'
-        elif k and float(k.group(1)) <= float(line):
-            txt += f'(Kalshi {k.group(1)} 이상 예 {k.group(2)})'
-        who = sur(nm)
-        out.append(txt if who == last else f'{who} {txt}')
-        last = who
-    if not out:
-        return ''
-    tail = ' — 괄호는 가장 가까운 시장 라인 값(추천 아님 · 넘긴 횟수 = 최근 12경기)' if mk else ''
-    return f'(값만 · 최근 12경기 최저값의 75% · 과거 같은 식 {rate} 적중 · 예측·판단 근거 아님{tail}): ' + ' · '.join(out)
+    """다이제스트 「🧱 바닥선 선수 프롭」 → 한 줄(값만 · 추천 아님). 2026-12-30 Paul 「확실한게 우리쪽에서만 있고 실제로 폴리마켔에선 없음」 → 「NFL도 못했던작업 밤사이에하자」:
+    폴리마켓에 실제로 있는 줄 먼저, 우리 계산 줄은 끝에 참고로 — 고르기와 글은 props_floor.pub_text 가 정본."""
+    import props_floor as PF
+    t = PF.pub_text(sec, sur)
+    if t and any('킥오프 때 기록된 줄' in l for l in sec if l.startswith('- 🧱 바닥선 선수 프롭')):   # 킥오프 뒤 판은 시장이 안 열린 게 아니라 값을 안 실은 것
+        t = t.replace('폴리마켓에 이 선수들 줄이 아직 안 열림', '킥오프 뒤 판이라 폴리마켓 값은 싣지 않음')
+    return t
+
+def props_once(body):
+    """선수 프롭 줄의 긴 설명은 파일에서 처음 나오는 곳에만 — 그 뒤 경기는 짧게(「추천 아님」 은 남긴다)."""
+    full, ref = [], []
+    def f(m):
+        l = m.group(0)
+        if l.startswith('- 선수 프롭(폴리마켓에 실제로 있는 줄과 사는 값 '):
+            if full:
+                l = '- 선수 프롭(폴리마켓 줄과 사는 값 · 추천 아님): ' + l.split('): ', 1)[1]
+            full.append(1)
+        if '우리 계산 줄(참고 · 폴리마켓에 거의 없음)' in l:
+            if ref:
+                l = l.replace('우리 계산 줄(참고 · 폴리마켓에 거의 없음)', '우리 계산 줄(참고)')
+            ref.append(1)
+        return l
+    return re.sub(r'(?m)^- 선수 프롭\(.*$', f, body)
 
 def short_block(key, A, H, day, pt, W, P, ST, nv, sp, tot, mlA, mlH, judge, tr, spk, inj, h2h, st, pm, kick, sec,
                 rules, mlsame, mlo, tto, dmT, dmP, dm, ctx, rk, jl):
@@ -692,6 +675,7 @@ for key in ORDER:
 
 body = re.sub(r'(?m)^(- 팀별 기록: .*시장 기대 .*)$', r'\1 · 시장 기대 = 그 경기들의 시장 확률을 더한 승수(값만)', '\n'.join(blocks), count=1)   # 뜻풀이는 파일에서 처음 나오는 곳 한 번만
 body = re.sub(r'^- 축 비교\(값만\): ', '- 축 비교(이번 주에 뛰는 선수만 · 점수 0~100 · 50 = 리그 평균 · 값만 — 확률·★·판단 근거 아님' + axis_note(lines) + '): ', body, count=1, flags=re.M)   # 뜻은 파일에서 처음 나오는 곳에 한 번
+body = props_once(body)
 out = CFG['HEAD'] + body + '''
 | 경기 | 킥오프(PT) | 2026 전적 | 2025 시즌 | 예측(승자 % ★) | 판단 | 한 줄 이유 |
 |---|---|---|---|---|---|---|

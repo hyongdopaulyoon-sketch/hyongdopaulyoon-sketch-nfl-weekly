@@ -576,7 +576,8 @@ def pub_text(sec, short=lambda nm: nm):
         ref.append(("" if who == last2 else who + " ") + f'{r["item"]} {r["floor"]} 이상'); last2 = who
     tail = "우리 계산 줄(참고 · 폴리마켓에 거의 없음): " + " · ".join(ref)
     if not real:
-        return f"(폴리마켓에 이 선수들 줄이 아직 안 열림 · 추천 아님): {tail}"
+        kicked = any("킥오프 때 기록된 줄" in x for x in sec if x.strip().startswith("- 🧱 바닥선 선수 프롭"))   # 2026-12-30 발행 세션 제보: 킥오프 뒤 판은 안 열린 게 아니라 값을 안 실은 것
+        return f"({'킥오프 뒤 판이라 폴리마켓 값은 싣지 않음' if kicked else '폴리마켓에 이 선수들 줄이 아직 안 열림'} · 추천 아님): {tail}"
     return f"(폴리마켓에 실제로 있는 줄과 사는 값 · 최근 {WINDOW}경기에 넘긴 횟수 · {PUB_NOTE}): " + " · ".join(real) + f" / {tail}"
 
 

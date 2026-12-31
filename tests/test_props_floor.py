@@ -34,6 +34,8 @@ def test_lines_that_exist_on_polymarket_come_first():
     assert r[0]["pm"][0] == {"line": 32.0, "bid": 53, "ask": 72, "n": 7}
     t = PF.pub_text(SEC, lambda n: n.split()[-1])
     assert "): Burrow 패스 시도 32 이상 72센트(12경기 중 7번 · 평균 36) / 우리 계산 줄(참고" in t and t.endswith("Burrow 패스 시도 14 이상 · Brown 러시 시도 3 이상") and "추천 아님" in t
+    late = [SEC[0], PF.HEAD + " · 픽 팀 CIN(킥오프 때 기록된 줄 그대로 · 시장 가격은 경기 중이라 안 실음):", SEC[2]]
+    assert PF.pub_text(late).startswith("(킥오프 뒤 판이라 폴리마켓 값은 싣지 않음 · 추천 아님): 우리 계산 줄")
     assert PF.pub_text(SEC[:3] + SEC[4:]).startswith("(폴리마켓에 이 선수들 줄이 아직 안 열림") and PF.pub_text(["- 다른 줄"]) == "" == PF.pub_text([SEC[1].split("(")[0] + ": 해당 없음(픽 팀 CIN — 조건을 채운 줄 없음)"])
 
 
