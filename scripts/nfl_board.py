@@ -170,6 +170,7 @@ table.cmp tr.open>td{background:var(--soft)}table.cmp tr.open>td:first-child{box
 .bt th{font-size:.76rem;color:var(--muted);font-weight:600}
 .bt td.k{color:var(--muted);font-weight:600;white-space:nowrap}
 .bt .sub2{display:block;color:var(--muted);font-size:.76rem}
+.bt .rfl+.rfl{margin-top:7px}
 .bt2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;align-items:start}
 .bt2>div{min-width:0}
 .bth{font-size:.82rem;font-weight:700;margin:8px 0 2px}
@@ -1476,7 +1477,7 @@ def _aw_off():
     return _AWO[0]
 
 
-def team_state_html(week, g, pk, so, so_src, inj, hexg=None, poly=({}, ""), fin=None):
+def team_state_html(week, g, pk, so, so_src, inj, hexg=None, poly=({}, ""), fin=None, ref=None):
     """펼침 맨 위 「팀 상태」 표 — 두 팀 나란히(행 = 항목 · 열 = 원정 | 홈) · 값만. 초록 = 더 좋은 값 · 빨강 = 주전 결장 많은 쪽 · 파랑 = 예측 승자."""
     A, H = g["away"], g["home"]
     rows = []
@@ -1520,6 +1521,12 @@ def team_state_html(week, g, pk, so, so_src, inj, hexg=None, poly=({}, ""), fin=
         mx = max(n_.values())
         rows.append(("주전 결장", f"{n_[A]}명" + (": " + ", ".join(so[A]) if so[A] else ""), f"{n_[H]}명" + (": " + ", ".join(so[H]) if so[H] else ""),
                      (A if n_[A] > n_[H] else H) if n_[A] != n_[H] and mx else "", "worse", f"확정만 · {so_src.replace('.md', '')} 기준"))
+    # 12/30 Paul 「NFL도 못했던작업 밤사이에하자」 — 이번 주 부상 보고 전 참고 값(결장 수·육각형·축에 안 넣음)
+    if ref:
+        mk = re.match(r"DIGEST-(\d\d)(\d\d)-(\d\d)(\d\d)", so_src or "")
+        keep = lambda x: x.replace("★스냅 ", "★\u2060스냅\u00a0")      # 「★ / 스냅 75%」 로 줄이 갈리지 않게
+        rows.append(("부상 참고\n이번 주 부상 보고 전 · 참고 값" + (f"\n{mk[1]}-{mk[2]} {mk[3]}:{mk[4]}판 기준" if mk else ""), [(t, *map(keep, ref[t])) for t in (A, H) if t in ref], None, "", "",
+                     f"다이제스트 「부상 참고」 줄 그대로 · 주전 결장 수·육각형·축에 안 넣음 · 이번 주 보고가 들어오면 이 줄은 빠진다 · {so_src.replace('.md', '')} 기준"))
     if hexg:   # ④ 육각형 결장 깎임 — 전원 가용 가정 → 이번 주 뛰는 선수만(hex.json full → scores)
         def _loss(t):
             d = hexg.get(t) or {}
@@ -1600,7 +1607,9 @@ def team_state_html(week, g, pk, so, so_src, inj, hexg=None, poly=({}, ""), fin=
         return main + (f'<br><span class="muted">{esc(extra)}</span>' if extra else "")
     pkc = {t: (' class="pkw"' if t == pk else "") for t in (A, H)}
     hd = "".join(f'<th>{"원정" if t == A else "홈"} <b{pkc[t]}>{esc(t)}</b> <span class="muted">{esc(name_kr(t))}</span></th>' for t in (A, H))
-    tb = "".join(f'<tr><td class="k" title="{esc(tip)}">{esc(k)}</td><td>{cell(va, A, sd, cls)}</td><td>{cell(vh, H, sd, cls)}</td></tr>'
+    lab = lambda k: esc(k.split("\n")[0]) + "".join(f'<span class="sub2">{esc(x)}</span>' for x in k.split("\n")[1:])   # 칸 이름 아래 작은 글
+    wide = lambda li: '<td colspan="2">' + "".join(f'<div class="rfl"><b{pkc[t]}>{esc(t)}</b> {esc(v)}' + (f'<br><span class="muted">{esc(x)}</span>' if x else "") + "</div>" for t, v, x in li) + "</td>"   # 글이 긴 줄 = 두 칸을 합쳐 팀마다 한 줄
+    tb = "".join(f'<tr><td class="k" title="{esc(tip)}">{lab(k)}</td>' + (wide(va) if vh is None else f'<td>{cell(va, A, sd, cls)}</td><td>{cell(vh, H, sd, cls)}</td>') + "</tr>"
                  for k, va, vh, sd, cls, tip in rows)
     return (f'<div class="bth">팀 상태 <span class="muted">— 값만(예측 확률·★·판단 근거 아님)</span></div>'
             f'<div class="bt"><table><thead><tr><th>항목</th>{hd}</tr></thead><tbody>{tb}</tbody></table></div>')
@@ -1637,6 +1646,19 @@ def _parse_starters(ln, A, H):
             if k in seen:
                 continue
             seen.add(k); out[t].append(f"{nm}({pos})")
+    return out
+
+
+def injury_ref(wd, g, src):
+    """「- 부상 참고 T(…): …」 줄(이번 주 부상 보고가 아직 없는 팀 · nfl_pull._inj_ref_line) → {팀: (ESPN 이번 주 표시, 지난 보고 주차 지정)} · src = starters_out 이 읽은 판(킥오프 전 마지막).
+    그 판에 줄이 없는 팀은 뺀다 — 이번 주 보고가 들어오면 보드에서도 저절로 빠진다. 글은 다이제스트 그대로."""
+    txt = _DIG_CACHE.get(os.path.join(wd, src), "")
+    sec = re.search(rf"(?ms)^## {re.escape(g['away'])}@{re.escape(g['home'])} .*?(?=^## |\Z)", txt)
+    out = {}
+    for m in re.finditer(r"(?m)^- 부상 참고 ([A-Z]{2,3})\([^\n]*?\): ([^\n]+)$", sec.group(0) if sec else ""):
+        ps = [x.strip() for x in m.group(2).split(" // ")]
+        now = [x for x in ps if x.startswith("ESPN")]
+        out[m.group(1)] = (" / ".join(now) or "ESPN 이번 주 표시 없음", " / ".join(x for x in ps if x not in now))
     return out
 
 
@@ -1999,10 +2021,10 @@ def main():
             _lv = live.get(gk) or {}
             _fin = (N.fnum(_lv.get("sa")), N.fnum(_lv.get("sh"))) if _lv.get("state") == "STATUS_FINAL" else None
             _fin = _fin if _fin and None not in _fin else None
-            so_line, tt_line, lines = team_state_html(a.week, g, pick_t, so, so_src, inj, (hexv or {}).get(gk), poly_ml(g, wd), _fin), "", obs_tbl
+            so_line, tt_line, lines = team_state_html(a.week, g, pick_t, so, so_src, inj, (hexv or {}).get(gk), poly_ml(g, wd), _fin, ref=injury_ref(wd, g, so_src)), "", obs_tbl
         if a.week >= TB.FROM_WEEK:   # 12/28 Paul 「위쪽에」 — 팀 카드 바로 아래 · 팀 상태 표 위(값은 육각형·선수 프롭 접힘 칸과 같은 원천)
             try:
-                so_line = TB.block(A, H, pick_t, (hexv or {}).get(gk), *PB.extract(wd, g), PB.results(a.week, gk, N.SEASON), axis=AX.board_axis(a.week, A, H, pick_t)) + so_line
+                so_line = TB.block(A, H, pick_t, (hexv or {}).get(gk), *PB.extract(wd, g), PB.results(a.week, gk, N.SEASON), axis=AX.board_axis(a.week, A, H, pick_t), pm=a.week >= TB.PM_WEEK) + so_line
             except Exception as e_:
                 print("축 비교·선수 프롭 묶음 생략:", gk, e_, file=sys.stderr)
         div = '<span class="chip">디비전</span>' if g.get("div_game") == "1" else ""

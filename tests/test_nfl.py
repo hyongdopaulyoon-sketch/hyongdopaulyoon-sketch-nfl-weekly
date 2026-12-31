@@ -1191,3 +1191,22 @@ def test_espn_final_fill_backup_qb_doubtful_is_note_only(tmp_path):
     d, b = xs
     assert d["qb_flag"] == "" and d["qb_report"] == "Sam Ehlinger Doubtful" and "QB 보고 Sam Ehlinger Doubtful — 예상 선발 Bo Nix 본인이 아님" in d["qb_note"]
     assert b["qb_report"] == "Josh Allen Doubtful" and b["qb_flag"] == "QB 보고 Josh Allen Doubtful" and "본인이 아님" not in b["qb_note"]
+
+
+def test_board_injury_ref_row(tmp_path):
+    """2026-12-30: 보드 팀 상태 표 「부상 참고」 = 다이제스트 줄 그대로 · 이번 주 보고가 들어와 줄이 없어지면 행도 빠진다."""
+    import nfl_board as B
+    wd, g = str(tmp_path), {"away": "BAL", "home": "CIN"}
+    line = ("- 부상 참고 {t}(이번 주 부상 보고 전 · 값만 — ★주전 결장 수·육각형·축·모델에 안 넣음 · 발행 세션 웹 확인 대상): "
+            "ESPN 이번 주 표시(구단 지정 아님) Questionable 1: Kyle Hamilton(S · ★스냅 82%) // 16주차 지정(지난 보고 · 이번 주 지정 아님) Out 1: Jaylinn Hawkins(S · ★스냅 75%)\n")
+
+    def put(f, body):
+        B._DIG_CACHE[os.path.join(wd, f)] = "## BAL@CIN 목\n- 🏥 x\n" + body + "## WAS@JAX 토\n" + line.format(t="WAS")
+    put("a.md", line.format(t="BAL")); put("b.md", "")
+    r = B.injury_ref(wd, g, "a.md")
+    assert set(r) == {"BAL"} and r["BAL"][0].endswith("Kyle Hamilton(S · ★스냅 82%)") and r["BAL"][1].startswith("16주차 지정(지난 보고")
+    so = {"BAL": [], "CIN": []}
+    h = B.team_state_html(17, g, "CIN", so, "a.md", {}, ref=r)
+    assert h.index(">주전 결장<") < h.index("부상 참고") and "이번 주 부상 보고 전 · 참고 값" in h and "Kyle Hamilton" in h
+    assert "0명" in h                                                       # 참고 선수는 결장 수에 안 들어간다
+    assert B.injury_ref(wd, g, "b.md") == {} and "부상 참고" not in B.team_state_html(17, g, "CIN", so, "b.md", {}, ref={})

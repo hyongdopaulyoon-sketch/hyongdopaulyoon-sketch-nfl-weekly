@@ -4,12 +4,15 @@
 자리 = 팀 카드(이길 확률) 바로 아래 · 팀 상태 표 위. 접지 않는다. 컴퓨터 = 왼쪽 축 비교 | 오른쪽 선수 프롭 · 핸드폰(와 좁은 창) = 축 비교 밑에 선수 프롭.
   왼쪽  = 육각형 여섯 항목(hex.json 의 scores · 이번 주 뛰는 선수만 · 0~100 · 50 = 리그 평균). NFL 전용 축이 생기면 block(…, axis=HTML 조각) 으로 이 자리만 갈아 끼운다.
   오른쪽 = 다이제스트 「바닥선 선수 프롭」 줄(props_board.parse) + 같은 선수·항목의 시장 라인 중 바닥선에 가장 가까운 것 하나. 전체 가격 표는 아래 접힘 칸(props_board.block)에 그대로.
+  17주차~(12/30 Paul 「확실한게 우리쪽에서만 있고 실제로 폴리마켔에선 없음」 → 「NFL도 못했던작업 밤사이에하자」) = 폴리마켓에 실제로 있는 줄과 사는 값 먼저 · 우리 바닥선은 참고(market_html · props_floor.market_first).
 다시 계산하지 않고 네트워크도 쓰지 않는다 · 값만(예측 확률·★·판단 근거 아님) · 칸 배경 색 없음(글씨 색만)."""
 import html, re
 import props_board as PB
 import team_hex as TH
 
 FROM_WEEK = 16
+PM_WEEK = 17      # 이 주부터 오른쪽 표 = 폴리마켓 줄 먼저(16주차까지의 보드는 그대로)
+PM_GAP = 5        # 사자·팔자 호가가 이보다 많이(센트) 벌어지면 사자 호가도 작게 적는다
 esc = html.escape
 
 # 항목 이름 아래 작은 풀이(육각형 재료 team_hex.MATS 그대로 — 재료가 바뀌면 여기도)
@@ -28,6 +31,11 @@ CSS = """
 .axp .axs{margin:0 0 4px;font-size:.9rem}
 .axp .axc{margin:0;font-size:.8rem;color:var(--muted)}
 @media (max-width:820px){.axp{grid-template-columns:minmax(0,1fr)}}
+/* 12/30 — 폴리마켓 줄 먼저(17주차~): 줄·횟수는 크게 · 우리 바닥선은 작게 */
+.axp .pmt .pl{font-family:var(--mono);font-size:1.24rem;font-weight:700;white-space:nowrap}
+.axp .pmt .sub2{word-break:keep-all}
+.axp .obt.pmt td:nth-child(3){font-family:var(--mono);font-size:1.05rem;font-weight:600}.axp .obt.pmt td:nth-child(3) .sub2{font-family:var(--body);font-weight:400}
+.axp .obt.pmt td:nth-child(4){font-family:inherit;font-size:.82rem;font-weight:400;color:var(--muted);white-space:nowrap}
 """
 
 LEGEND = ('<div><b>축 비교 · 선수 프롭</b>(16주차~ · 펼친 줄 맨 위) — 왼쪽은 두 팀을 여섯 항목으로 견준 점수(0~100 · 50 = 리그 평균 · 이번 주에 뛰는 선수만 · 아래 육각형과 같은 값)이고, '
@@ -114,10 +122,53 @@ def props_html(ls, src, pick="", res=None):
             f'<p class="axc">시장 라인 「최근」 = 그 라인을 최근 {esc(w)}경기에서 넘긴 횟수 · {esc(src.replace(".md", ""))} 기준 · 전체 가격은 아래 접힘 칸</p>')
 
 
-def block(A, H, pick, hexg, ls, src, res=None, axis=None):
-    """펼침 맨 위 묶음 HTML — axis = 왼쪽에 넣을 HTML 조각(없으면 육각형 여섯 항목). 둘 다 없으면 ""."""
+def market_html(ls, src, pick="", res=None):
+    """오른쪽(17주차~) — 선수·항목마다 폴리마켓에 실제로 있는 가장 낮은 줄과 사는 값 먼저, 우리 바닥선은 참고(props_floor.market_first). 결과 = 실제 값 · 폴리마켓 줄 기준.
+    「해당 없음」 한 줄이거나 못 읽는 줄이 섞인 판은 props_html 그대로(줄을 빠뜨리지 않는다)."""
+    import props_floor as PF
+    d, rows = PB.parse(ls), PF.market_first(ls)
+    n = sum(len(items) for _, items in d.get("tiers", []))
+    if not rows or len(rows) != n:
+        return props_html(ls, src, pick, res)
+    res, trs, hit, tot, show = res or {}, [], 0, 0, False
+    for r in rows:
+        p = r["pm"][0] if r["pm"] else None
+        if p:
+            wide = p["bid"] is not None and p["ask"] - p["bid"] > PM_GAP
+            mk = (f'<b class="pl">{p["line"]:g} 이상</b> <span class="nb">사는 값 {p["ask"]}센트</span>'
+                  + (f'<span class="sub2 nb">사자 호가는 {p["bid"]}센트</span>' if wide else ""))
+        else:
+            mk = '<span class="muted">폴리마켓에 아직 없음</span>'
+        avg = f'<span class="sub2">평균 {r["avg"]}</span>' if r["avg"] is not None else ""
+        cnt = (f'{p["n"]}/{PF.WINDOW}' if p else "—") + avg
+        out, q = "", res.get((r["name"], PB.ITEM_KEY.get(r["item"], "")))
+        if q and q[0] == str(r["floor"]):      # 기록된 라인이 이 판 줄과 다르면 붙이지 않는다(props_board._result 와 같음)
+            show = True
+            if q[2] == "무효":
+                out = '<span class="muted">무효(출전 안 함)</span>'
+            elif p and re.fullmatch(r"-?\d+(?:\.\d+)?", q[1]):
+                ok = float(q[1]) >= p["line"]
+                tot += 1; hit += ok
+                out = f'실제 {esc(q[1])} <span class="hit {"w" if ok else "l"}">{"넘김" if ok else "못 넘김"}</span>'
+            else:
+                out = f'실제 {esc(q[1])}<span class="sub2">우리 바닥선 {"넘김" if q[2] == "1" else "못 넘김"}</span>'
+        trs.append((f'<b>{esc(r["name"])}</b> <span class="muted">{esc(r["pos"])}</span><span class="sub2">{esc(r["item"])}</span>', mk, cnt, f'{r["floor"]} 이상', out))
+    cols = ["선수 · 항목", "폴리마켓 줄 · 사는 값", f"최근 {PF.WINDOW}경기 넘김", "우리 바닥선(참고)"] + (["결과"] if show else [])
+    # data-l = 핸드폰에서 값 앞에 붙는 칸 이름 — 「사는 값」·「폴리마켓」 이 두 번 나오지 않게 줄인다
+    lab = lambda c, y: "" if "폴리마켓에 아직 없음" in y else f' data-l="{esc(c)}"'
+    body = "".join("<tr><td>" + x[0] + "</td>" + "".join(f"<td{lab(c, y)}>{y}</td>" for c, y in zip(["폴리마켓"] + cols[2:], x[1:])) + "</tr>" for x in trs)
+    team = d["pick"]
+    head = (f'이길 팀으로 본 <b{" class=pkw" if team == pick else ""}>{esc(team)}</b> 선수만' if team else "") + (f' · 결과 {hit}/{tot} 넘김(폴리마켓 줄 기준)' if tot else "")
+    return ((f'<p class="axs">{head}</p>' if head else "")
+            + f'<div class="bt obt pmt"><table><thead><tr>{"".join(f"<th>{esc(c)}</th>" for c in cols)}</tr></thead><tbody>{body}</tbody></table></div>'
+            f'<p class="axc">추천 아님 — 16주차에 같은 방식으로 고른 48줄은 71% 맞았고 본전은 84%</p>'
+            f'<p class="axc">{esc(src.replace(".md", ""))} 기준 · 전체 가격은 아래 접힘 칸</p>')
+
+
+def block(A, H, pick, hexg, ls, src, res=None, axis=None, pm=False):
+    """펼침 맨 위 묶음 HTML — axis = 왼쪽에 넣을 HTML 조각(없으면 육각형 여섯 항목) · pm=True(17주차~) = 오른쪽 표를 폴리마켓 줄 먼저로. 둘 다 없으면 ""."""
     left = axis_html(A, H, pick, hexg) if axis is None else axis
-    right = props_html(ls, src, pick, res)
+    right = (market_html if pm else props_html)(ls, src, pick, res)
     parts = [(t, x) for t, x in (("축 비교", left), ("선수 프롭", right)) if x]
     if not parts:
         return ""

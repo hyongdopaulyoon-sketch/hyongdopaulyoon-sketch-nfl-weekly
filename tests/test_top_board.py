@@ -64,3 +64,36 @@ def test_block_layout_and_axis_slot():
     assert TB.block("NYG", "DET", "DET", None, [], "") == ""
     assert 'class="axp one"' in TB.block("NYG", "DET", "DET", HEX, [], "")
     assert h.count("<div") == h.count("</div>")
+
+
+def test_market_first_table():
+    """12/30 — 17주차~ 오른쪽 표 = 폴리마켓에 실제로 있는 가장 낮은 줄 먼저 · 우리 바닥선은 참고."""
+    h = TB.market_html(LS, "DIGEST-1229-0707.md", "DET")
+    t = strip(h)
+    assert h.index("폴리마켓 줄") < h.index("우리 바닥선(참고)") and "20 이상" in t and "사는 값 65센트" in t and "7/12" in t and "평균 21" in t
+    assert "22 이상" not in t and "18 이상" not in t                       # 가장 낮은 폴리마켓 줄 하나만 · Kalshi 는 접힘 칸에
+    assert "사자 호가" not in t                                            # 1센트 차이는 적지 않는다
+    assert t.count("폴리마켓에 아직 없음") == 1 and "결과" not in t          # Gibbs = 줄 없음 · 채점 전
+    assert "추천 아님 — 16주차에 같은 방식으로 고른 48줄은 71% 맞았고 본전은 84%" in t
+    assert "background" not in h and h.count("<div") == h.count("</div>")
+    wide = [LS[0], LS[1], LS[2].replace("64~65센트", "53~72센트")]
+    assert "사자 호가는 53센트" in strip(TB.market_html(wide, "DIGEST.md", "DET"))
+
+
+def test_market_first_result_is_against_polymarket_line():
+    res = {("Jared Goff", "pass_cmp"): ("12", "19", "1"), ("Jahmyr Gibbs", "rush_att"): ("11", "25", "1")}
+    t = strip(TB.market_html(LS, "DIGEST.md", "DET", res))
+    assert "실제 19" in t and "못 넘김" in t                                # 바닥선 12 는 넘겼지만 폴리마켓 20 은 못 넘김
+    assert "결과 0/1 넘김(폴리마켓 줄 기준)" in t and "우리 바닥선 넘김" in t   # 폴리마켓 줄이 없던 선수는 셈에 안 넣는다
+    assert "실제" not in strip(TB.market_html(LS, "DIGEST.md", "DET", {("Jared Goff", "pass_cmp"): ("13", "19", "1")}))
+    assert "무효(출전 안 함)" in strip(TB.market_html(LS, "DIGEST.md", "DET", {("Jared Goff", "pass_cmp"): ("12", "", "무효")}))
+
+
+def test_market_first_falls_back_and_week_switch():
+    note = ["- 🧱 바닥선 선수 프롭: 해당 없음(픽 팀 SEA — 조건을 채운 줄 없음)"]
+    assert TB.market_html(note, "DIGEST.md", "SEA") == TB.props_html(note, "DIGEST.md", "SEA")
+    odd = [LS[0], LS[1] + " | 모양이 다른 줄", LS[2]]
+    assert TB.market_html(odd, "DIGEST.md", "DET") == TB.props_html(odd, "DIGEST.md", "DET")   # 못 읽는 줄은 빠뜨리지 않는다
+    assert TB.market_html([], "") == ""
+    assert "obt pmt" not in TB.block("NYG", "DET", "DET", HEX, LS, "DIGEST.md")
+    assert "obt pmt" in TB.block("NYG", "DET", "DET", HEX, LS, "DIGEST.md", pm=True)
