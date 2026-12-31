@@ -366,3 +366,24 @@ def test_axis_record_is_shown_with_the_market_expectation(monkeypatch):
     monkeypatch.setattr(AX, "season_rows", lambda season, build=True: [1])
     monkeypatch.setattr(AX, "score_rows", lambda rows, base: [d, dict(d, y=0.0, pm=None)])
     assert AX.season_record(2026)["QB"] == [1, 1, 0.7, 1]             # 승 · 패 · 시장 기대 승수 · 시장 값 있는 경기 수
+
+
+def test_board_pros_and_cons_under_the_bars(monkeypatch):
+    """2026-12-30 Paul 「보드에 축나오는곳에 반대 찬성의견에 들어가도록 했음좋겠음」 → 「NFL도 못했던작업 밤사이에하자」 — 픽 쪽 축·상대 결장은 찬성, 상대 쪽 축·픽 팀 결장은 반대."""
+    v = _v(SA, SH)
+    v["NYG"]["full"] = dict(v["NYG"]["scores"], **{"QB 보호": v["NYG"]["scores"]["QB 보호"] + 30})
+    v["NYG"].update(out=[["Andrew Thomas", "OT"]], bkqb="Jameis Winston"); v["DET"].update(out=[], bkqb="")
+    frag = AX.board_html("NYG", "DET", "DET", v)
+    fr, ag = frag.split('<div class="pcb for">')[1].split('<div class="pcb">')
+    assert "찬성<small>DET 쪽</small>" in fr and "NYG 결장으로 깎인 축" in fr and "QB\u00a0보호" in fr and "Jameis Winston" in fr and "NYG 주전 결장 1명" in fr and "Andrew Thomas(OT)" in fr
+    assert "반대<small>NYG 쪽</small>" in ag and "앞선 축" in ag and "DET 결장" not in ag and "DET 주전 결장" not in ag
+    out = BM._AXT.sub(BM._axis, TB.block("NYG", "DET", "DET", None, [], "", None, axis=frag))
+    assert out.count('class="bfr"') == 8 and out.count('class="pcs"') == 1          # 막대로 바뀐 뒤에도 두 칸이 남는다
+    assert 'class="pcs"' not in AX.board_html("NYG", "DET", "", v)                    # 이길 팀이 없으면 두 칸 없음
+    old = {k: (dict(x, **{}) if not isinstance(x, dict) else {a: b for a, b in x.items() if a not in ("out", "bkqb")}) if k in ("NYG", "DET") else x for k, x in v.items()}
+    assert "주전 결장" not in AX.board_html("NYG", "DET", "DET", old)                 # 전에 만든 axes.json(결장 이름 없음)도 그려진다
+
+
+def test_star_out_reads_only_starters():
+    x = {"out": "Rashod Bateman(WR · ★스냅 61% · EXE) · Devontez Walker(WR · ★스냅 60% · IR) · Mike Green(LB · 스냅 53% · IR)", "doubtful": "Nate Wiggins(CB · ★스냅 65%)", "questionable": "A B(QB · ★스냅 99%)"}
+    assert AX.star_out(x) == [["Rashod Bateman", "WR"], ["Devontez Walker", "WR"], ["Nate Wiggins", "CB"]] and AX.star_out({}) == []

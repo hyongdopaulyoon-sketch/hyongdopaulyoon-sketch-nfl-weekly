@@ -29,6 +29,9 @@ MIN_SHARE = 0.20           # 바닥선이 12경기 평균의 20% 미만이면 �
 BT_FIRST, BT_LAST = 2018, 2025
 SURE_MIN, BAND_MIN, N_MIN = 0.95, 0.88, 300
 PER_PLAYER, PER_GAME = 2, 5
+# 2026-12-30 Paul 「부상이었던선수 예외로해...」(NBA 는 그날 적용) → 「NFL도 못했던작업 밤사이에하자」: 팀 경기를 2번 이상 빠졌다가 돌아온 선수는 첫 2경기 동안 뺀다.
+# 2018~25 확실 줄(QB 는 선발 경기만): 그런 경기 467/503 92.8% ↔ 나머지 97.1% — 싣는 기준 95% 미달. 한 경기만 빠진 선수(96.0%)와 돌아온 뒤 세 번째 경기(97.4%)는 그대로 둔다.
+BACK_MISS, BACK_GAMES = 2, 2
 # key: (라벨, 값 열, 역할 열, 12경기 평균 역할 하한, 포지션)
 ITEMS = {
     "pass_yds": ("패싱 야드", "passing_yards", "attempts", 20, ("QB",)),
@@ -90,6 +93,22 @@ def window(pid, item, season, week, fetch=False):
     role = ITEMS[item][2]
     rows = [x for x in load(season - 1).get(pid, []) if x[role] > 0] + [x for x in load(season, fetch).get(pid, []) if x["week"] < week and x[role] > 0]
     return rows[-WINDOW:] if len(rows) >= WINDOW else []
+
+
+def back_from(pid, team, season, week):
+    """(빠진 팀 경기 수, 돌아온 뒤 몇 번째 경기) — 이번 주 경기가 「팀 경기 BACK_MISS 번 이상 빠졌다가 돌아온 첫 BACK_GAMES 경기」 안이면. 아니면 None.
+    빠진 경기 = 그 팀은 했는데 그 선수의 공식 기록이 없는 주(시즌 첫 경기 전도 센다)."""
+    S = load(season)
+    if ("weeks", season) not in _MEM:
+        tw = defaultdict(set)
+        for v in S.values():
+            for x in v:
+                tw[x["team"]].add(x["week"])
+        _MEM[("weeks", season)] = tw
+    tw, prev, gaps = _MEM[("weeks", season)], 0, []
+    for w, tm in [(x["week"], x["team"]) for x in S.get(pid, []) if x["week"] < week] + [(week, team)]:
+        gaps.append(sum(1 for k in tw.get(tm, ()) if prev < k < w)); prev = w
+    return next(((gaps[-k], k) for k in range(1, BACK_GAMES + 1) if len(gaps) >= k and gaps[-k] >= BACK_MISS), None)
 
 
 def lines(vals, avg_role, role_min):
@@ -276,8 +295,8 @@ EXPLAIN = ("🧱 바닥선 선수 프롭 풀이: 이길 팀으로 본 팀의 예
            "역할 조건 = 12경기 평균 패스 시도 20+ / 캐리 10+ / 타깃 4+. 2018~2025 백테스트에서 95% 이상 맞은 항목만 싣는다. 11/12 구간 단은 81~86% 로 문턱(88%) 미달이라 없다.")
 
 
-def game_props(g, ia, ih, week):
-    """(픽 팀, [확실 줄 dict], [구간 줄 dict]) — dict: pid·name·pos·item·tier·line·vals."""
+def game_props(g, ia, ih, week, gone=None):
+    """(픽 팀, [확실 줄 dict], [구간 줄 dict]) — dict: pid·name·pos·item·tier·line·vals. gone(목록)을 주면 복귀 첫 두 경기라 뺀 선수 [(이름, 포지션, 빠진 경기, 몇 번째)] 를 담는다."""
     t = pick_team(g)
     if not t:
         return None, [], []
@@ -285,6 +304,11 @@ def game_props(g, ia, ih, week):
     sure, band = [], []
     for pid, name, pos, rank in candidates(t, inj):
         got = [x for x in player_lines(pid, pos, N.SEASON, week, fetch=True) if x[0] in ALLOW[x[1]]]
+        bk = back_from(pid, t, N.SEASON, week) if got else None
+        if bk:
+            if gone is not None:
+                gone.append((name, pos) + bk)
+            continue
         for tier, bucket in (("sure", sure), ("band", band)):
             mine = [x for x in got if x[1] == tier]
             mine.sort(key=lambda x: -(x[2] / (sum(x[3]) / len(x[3]) or 1)))   # 평균에 가까운(값어치 있는) 줄 먼저
@@ -300,7 +324,7 @@ POLYUS_AB = {"LA": "lar"}      # 우리 팀 코드와 다른 것만(그 밖은 �
 POLYUS_AGE_MIN = 10
 POLYUS_NEAR = 2                # 선수·항목당 우리 바닥선에 가장 가까운 라인 몇 개
 # 보드(props_board.py · 64fb5f2)는 시장 라인 줄을 마지막 「): 」 에서 머리와 칸으로 자른다 — 이 문구 끝이나 칸 글 안에 「): 」 모양을 만들지 말 것
-MARKET_HIST = "과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김"
+MARKET_HIST = "과거 검정(10/29~12/21 Kalshi 정산 시장): 최근 12경기 12/12 넘긴 라인도 적중 82.8% vs 가격 85.7센트 — 넘긴 횟수만으로는 가격을 못 이김 · 16주차 Polymarket US 에서 살 수 있던 줄(최근 12경기 11번 이상 넘김 · 95센트 이하 · 선수·항목당 가장 높은 것) 48개도 적중 71% vs 본전 84%"
 
 
 def polyus_slug(g):
@@ -505,6 +529,57 @@ def recorded_lines(g, week):
     return L
 
 
+# ── 발행문·보드용: 폴리마켓에 실제로 있는 줄 먼저(2026-12-30 Paul 「확실한게 우리쪽에서만 있고 실제로 폴리마켔에선 없음」 · 16주차 45줄 가운데 똑같은 줄 1개) ──
+_FLOOR = re.compile(r"^(?P<name>.+?)\((?P<pos>[A-Z]{1,3})\) (?P<item>\S.*?) (?P<line>\d+) 이상(?:\(최근 \d+경기 (?P<n>\d+)/\d+ · 최저 -?\d+ · 평균 (?P<avg>-?\d+).*\))?$")
+_REAL = re.compile(r"^(?P<line>[\d.]+) 이상 예 (?:(?P<bid>\d+)~)?(?P<ask>\d+)센트\((?P<n>\d+)/\d+\)$")
+PUB_NOTE = "추천 아님 — 이런 줄은 사는 값만큼 맞지 않았다: 16주차 48줄 적중 71% · 본전 84%"
+
+
+def market_first(sec):
+    """다이제스트 경기 절 줄 목록(또는 props_board.extract 의 줄) → [{name, pos, item, floor, n, avg, pm: [{line, bid, ask, n}], kal: […]}] — 바닥선 줄마다 폴리마켓·Kalshi 에 실제로 있는 줄. 블록이 없으면 []."""
+    ls = [x.strip() for x in sec]
+    i = next((k for k, x in enumerate(ls) if x.startswith("- 🧱 바닥선 선수 프롭")), None)
+    if i is None:
+        return []
+    ls = ls[i + 1:]
+    ls = ls[:next((k for k, x in enumerate(ls) if not x.startswith("↳")), len(ls))]
+    mk = {}
+    ml = next((x for x in ls if x.startswith("↳ 시장 라인")), "")
+    for c in ml.rpartition("): ")[2].split(" | ") if ml else []:
+        who, _, body = c.partition(" — ")
+        for part in body.split(" / "):
+            src = "pm" if part.startswith("Polymarket US ") else "kal" if part.startswith("Kalshi ") else ""
+            got = [_REAL.match(e.strip()) for e in part.partition("US " if src == "pm" else "Kalshi ")[2].split(" · ")] if src else []
+            mk.setdefault(who.strip(), {})[src] = [{"line": float(m["line"]), "bid": int(m["bid"]) if m["bid"] else None, "ask": int(m["ask"]), "n": int(m["n"])} for m in got if m]
+    out = []
+    for c in next((x for x in ls if x.startswith("↳ 확실: ")), "")[len("↳ 확실: "):].split(" | "):
+        m = _FLOOR.match(c.strip())
+        if m:
+            x = mk.get(f'{m["name"]} {m["item"]}', {})
+            out.append({"name": m["name"], "pos": m["pos"], "item": m["item"], "floor": int(m["line"]), "n": int(m["n"]) if m["n"] else None, "avg": int(m["avg"]) if m["avg"] else None,
+                        "pm": sorted(x.get("pm", []), key=lambda r: r["line"]), "kal": sorted(x.get("kal", []), key=lambda r: r["line"])})
+    return out
+
+
+def pub_text(sec, short=lambda nm: nm):
+    """발행문 「- 선수 프롭」 뒤에 붙일 글 — 폴리마켓에 실제로 있는 줄(선수·항목마다 가장 낮은 것 하나) 먼저, 우리 바닥선은 끝에 참고로. short = 이름 줄이는 함수(gen_pub.sur). 바닥선 줄이 없으면 ""."""
+    rows = market_first(sec)
+    if not rows:
+        return ""
+    real, ref, last, last2 = [], [], None, None
+    for r in rows:
+        who = short(r["name"])
+        if r["pm"]:
+            p = r["pm"][0]
+            real.append(("" if who == last else who + " ") + f'{r["item"]} {p["line"]:g} 이상 {p["ask"]}센트({WINDOW}경기 중 {p["n"]}번' + (f' · 평균 {r["avg"]}' if r["avg"] is not None else "") + ")")
+            last = who
+        ref.append(("" if who == last2 else who + " ") + f'{r["item"]} {r["floor"]} 이상'); last2 = who
+    tail = "우리 계산 줄(참고 · 폴리마켓에 거의 없음): " + " · ".join(ref)
+    if not real:
+        return f"(폴리마켓에 이 선수들 줄이 아직 안 열림 · 추천 아님): {tail}"
+    return f"(폴리마켓에 실제로 있는 줄과 사는 값 · 최근 {WINDOW}경기에 넘긴 횟수 · {PUB_NOTE}): " + " · ".join(real) + f" / {tail}"
+
+
 def digest_lines(a, h, ia, ih, g, week):
     if _kicked(g):
         try:
@@ -512,7 +587,10 @@ def digest_lines(a, h, ia, ih, g, week):
         except Exception:
             rec = None
         return rec or ["- 🧱 바닥선 선수 프롭: 해당 없음(킥오프 뒤 판 — 킥오프 전에 기록된 줄 없음)"]
-    t, sure, band = game_props(g, ia or {}, ih or {}, week)
+    gone = []
+    t, sure, band = game_props(g, ia or {}, ih or {}, week, gone=gone)
+    out_ = ("" if not gone else f" · 뺀 선수(팀 경기 {BACK_MISS}번 이상 빠졌다가 돌아온 첫 {BACK_GAMES}경기 — 같은 식이 92.8%로 싣는 기준 95%에 못 미침) "
+            + " · ".join(f"{nm}({ps} · {m}경기 빠짐 · 돌아온 뒤 {k}번째 경기)" for nm, ps, m, k in gone))
     try:
         if t:
             record(g, week, t, sure + band)
@@ -523,8 +601,8 @@ def digest_lines(a, h, ia, ih, g, week):
     if not ALLOW["sure"] and not ALLOW["band"]:
         return ["- 🧱 바닥선 선수 프롭: 싣는 항목 없음(백테스트 문턱 미달)"]
     if not sure and not band:
-        return [f"- 🧱 바닥선 선수 프롭: 해당 없음(픽 팀 {t} — 조건을 채운 줄 없음)"]
-    L = [HEAD + f" · 픽 팀 {t}:"]
+        return [f"- 🧱 바닥선 선수 프롭: 해당 없음(픽 팀 {t} — 조건을 채운 줄 없음{out_})"]
+    L = [HEAD + out_ + f" · 픽 팀 {t}:"]
     if sure:
         L.append("    ↳ 확실: " + " | ".join(_txt(x["name"], x["pos"], x["item"], x["line"], x["vals"], "sure") for x in sure))
     if band:

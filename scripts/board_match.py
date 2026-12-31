@@ -53,6 +53,13 @@ table.cmp tr.xrow>td{background:var(--panel)}
 .bf span:first-child i{right:0;border-radius:3px 0 0 3px}.bf span:last-child i{left:0;border-radius:0 3px 3px 0}
 .bf span::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;margin-left:-.75px;background:var(--panel);box-shadow:0 0 0 .5px var(--off)}
 .bf i.pk{background:var(--hx1)}.bf i.op{background:var(--hx2)}
+/* 찬성 · 반대(축 칸 안 · 12/30 Paul 「보드에 축나오는곳에 반대 찬성의견에 들어가도록」) */
+.pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin:20px 0 14px}
+.pcb{min-width:0;padding-top:9px;border-top:4px solid var(--hx2)}.pcb.for{border-top-color:var(--hx1)}
+.pch{display:block;font-size:1.04rem;font-weight:700}.pch small{margin-left:6px;font-size:.82rem;font-weight:400;color:var(--muted)}
+.pcb ul{margin:5px 0 0;padding:0;list-style:none}.pcb li{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}.pcb li:last-child{border-bottom:0}
+.pcb li b{font-weight:700}.pcb li small{display:block;margin-top:2px;font-size:.84rem;line-height:1.5;color:var(--muted)}
+.pcs>.pcn{grid-column:1/-1;margin:6px 0 0;font-size:.82rem;line-height:1.55;color:var(--muted)}
 /* 선수 프롭 */
 .axp .obt table{font-size:.9rem}.axp .obt th{padding:4px 6px 7px;border-bottom:1px solid var(--line);color:var(--muted);font-weight:600;vertical-align:bottom}
 .axp .obt td{padding:9px 6px;vertical-align:baseline}.axp .obt tr:last-child td{border-bottom:0}

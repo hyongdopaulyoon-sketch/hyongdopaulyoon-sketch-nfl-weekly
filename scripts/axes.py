@@ -586,6 +586,16 @@ def rec_text(r):
     return s + f"(시장 기대 {r[2]:.1f}승, {r[0] - r[2]:+.1f})"
 
 
+def star_out(x):
+    """부상 행 → 결장이 정해진 주전(스냅 60%+ · Out·Doubtful·IR) [[이름, 포지션]] — 보드 「찬성 · 반대」 칸용."""
+    out = []
+    for n in N.re.split(r"(?<=\))\s*·\s*", " · ".join(str(x.get(k) or "") for k in ("out", "doubtful") if x.get(k))):
+        m = N.re.match(r"^(.+?)\((\w+)[^)]*★스냅", n.strip())
+        if m:
+            out.append([m.group(1).strip(), m.group(2)])
+    return out
+
+
 def week_axes(week, write=True, record=True):
     """그 주 경기별 {「A@H」: {팀: {scores, full, mat, miss, lost}, p_axis, p_mkt, up, rec}} → data/<시즌>-wNN/axes.json. 모델 파일이 없으면 {}."""
     if week in _LIVE:
@@ -634,7 +644,8 @@ def week_axes(week, write=True, record=True):
                 if hf.get(hn) is not None:
                     full[ax] = hf[hn]
             o[t] = {"scores": {ax: (50 if sc[ax] is None else sc[ax]) for ax in AXES}, "full": {ax: (50 if full[ax] is None else full[ax]) for ax in AXES},
-                    "mat": mat, "miss": [ax for ax in AXES if sc[ax] is None], "lost": [[nm, round(v)] for nm, v in lost[:4]]}
+                    "mat": mat, "miss": [ax for ax in AXES if sc[ax] is None], "lost": [[nm, round(v)] for nm, v in lost[:4]],
+                    "out": star_out(inj.get(t, {})), "bkqb": (inj.get(t, {}).get("expected_qb") or "") if inj.get(t, {}).get("qb_flag") else ""}
         x = xvec(o[h]["scores"], o[a]["scores"])
         pm = novig(g.get("ml_home"), g.get("ml_away"))
         o["p_axis"] = round(predict(m["w"], x), 4); o["p_mkt"] = None if pm is None else round(pm, 4)
@@ -725,6 +736,39 @@ def digest_lines(a, h, week):
     return L
 
 
+def pros_cons(A, H, pick, v):
+    """축 막대 아래 「찬성 · 반대」 두 칸(2026-12-30 Paul 「보드에 축나오는곳에 반대 찬성의견에 들어가도록 했음좋겠음」 → 「NFL도 못했던작업 밤사이에하자」 · 값만 — 확률·★·판단 불변).
+    찬성 = 픽 팀이 앞선 축 + 상대 결장 · 반대 = 상대가 앞선 축 + 픽 팀 결장. 결장 = 깎인 축(전원 가용 → 지금 · 5점 이상) · 백업 쿼터백 선발 · 결장이 정해진 주전. 모양은 board_match 의 .pcs."""
+    if pick not in (A, H):
+        return ""
+    opp = H if pick == A else A
+    sc = {t: v[t]["scores"] for t in (A, H)}
+    pct = lambda ph: round(100 * (ph if pick == H else 1 - ph))
+    w = (model() or {}).get("w")
+
+    def hurt(t):
+        f, li = v[t].get("full") or sc[t], []
+        cut = [f"{ax} {f[ax]} → {sc[t][ax]}".replace(" ", "\u00a0") for ax in AXES if f[ax] - sc[t][ax] >= 5]
+        if cut:
+            p = ""
+            if w:
+                g = pct(predict(w, xvec(f if t == H else sc[H], f if t == A else sc[A]))); n = pct(predict(w, xvec(sc[H], sc[A])))
+                p = f" · 축만으로 본 {pick} 확률 {g}%\u00a0→\u00a0{n}%" if g != n else ""
+            li.append((f"{t} 결장으로 깎인 축", " · ".join(cut) + p))
+        if v[t].get("bkqb"):
+            li.append((f"{t} 백업 쿼터백 선발", v[t]["bkqb"]))
+        if v[t].get("out"):
+            li.append((f"{t} 주전 결장 {len(v[t]['out'])}명", " · ".join(f"{nm}({ps})" for nm, ps in v[t]["out"])))
+        return li
+    box = ""
+    for cls, lab, t, o in ((" for", "찬성", pick, opp), ("", "반대", opp, pick)):
+        up = sorted(((sc[t][ax] - sc[o][ax], ax) for ax in AXES if sc[t][ax] > sc[o][ax]), key=lambda x: -x[0])
+        li = [(f"앞선 축 {len(up)}개", " · ".join(f"{ax} +{d}".replace(" ", "\u00a0") for d, ax in up))] if up else [("앞선 축 없음", "")]
+        box += (f'<div class="pcb{cls}"><b class="pch">{lab}<small>{esc(t)} 쪽</small></b><ul>'
+                + "".join(f"<li><b>{esc(x)}</b>{f'<small>{esc(y)}</small>' if y else ''}</li>" for x, y in li + hurt(o)) + "</ul></div>")
+    return f'<div class="pcs">{box}<p class="pcn">결장 선수는 위 축 점수에서 이미 빠져 있다(화살표 = 전원 가용일 때 → 지금). 확률·별·판단은 바꾸지 않는다.</p></div>'
+
+
 def board_html(A, H, pick, v):
     """보드 맨 위 「축 비교」 칸 HTML — top_board.block(…, axis=이 조각). 표 모양은 top_board.axis_html 과 같다(항목 | 원정 | 홈 | 어느 쪽 → board_match 가 막대로 그린다). 값이 없으면 ""."""
     if not v or not (v.get(A) or {}).get("scores") or not (v.get(H) or {}).get("scores"):
@@ -745,6 +789,7 @@ def board_html(A, H, pick, v):
     return (f'<p class="axs">{esc(head_text(A, H, v))}</p>'
             f'<p class="axs">{esc(side_text(A, H, v))}</p>'
             f'<div class="bt"><table><thead><tr><th>항목</th>{th(A, "원정")}{th(H, "홈")}<th>어느 쪽</th></tr></thead><tbody>{trs}</tbody></table></div>'
+            f'{pros_cons(A, H, pick, v)}'
             '<p class="axc">0~100 · 50 = 리그 평균 · 이번 주에 뛰는 선수만 · 축 확률은 축 점수 차만으로 낸 값(예측 확률·★·판단 근거 아님)</p>')
 
 
@@ -760,6 +805,7 @@ LEGEND = ('<div><b>축 비교 · 선수 프롭</b>(펼친 줄 맨 위) — 왼�
           '맨 윗줄 「축 8개만으로 계산하면」 은 축 점수 차만으로 낸 이길 확률이고 시장 확률을 옆에 적어요. QB·리시버·러시·QB 압박·패스 수비는 아래 육각형과 같은 값이고, '
           'QB 보호는 공격 라인 스냅 가운데 이번 주에 뛰는 선수 몫으로 계산해 육각형의 패스 보호와 숫자가 다를 수 있어요. 러시 수비·스페셜팀은 팀 단위 값이에요. '
           '축 이름 아래 「올 시즌 이 축이 가리킨 팀」 은 그 축 점수가 15점 이상 앞선 팀의 올 시즌 승-패이고, 괄호의 「시장 기대」 는 그 경기들에서 시장이 본 승수예요 — 둘이 비슷하면 시장이 이미 아는 값이에요. '
+          '막대 아래 「찬성 · 반대」 는 이길 팀으로 본 팀 쪽이 앞선 축과 상대 결장(찬성), 상대가 앞선 축과 그 팀 결장(반대)이에요 — 결장 선수는 축 점수에서 이미 빠져 있어요. '
           '오른쪽은 이길 팀으로 본 팀 선수의 바닥선(최근 12경기에서 늘 넘긴 낮은 기준)과, 같은 선수·항목으로 시장에 올라온 라인 중 바닥선에 가장 가까운 것 하나의 「예」 가격이에요. '
           '둘 다 값만 보여 줘요(예측 확률·★·판단 근거 아님).</div>')
 
