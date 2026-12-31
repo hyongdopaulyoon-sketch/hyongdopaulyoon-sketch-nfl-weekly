@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """props_floor — 복귀 첫 두 경기 제외 · 폴리마켓에 실제로 있는 줄 먼저(2026-12-30 Paul 「NFL도 못했던작업 밤사이에하자」)."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import props_floor as PF
 
 SEC = ["## BAL@CIN", PF.HEAD + " · 픽 팀 CIN:",
@@ -45,4 +47,8 @@ def test_left_out_players_are_named_in_the_head(monkeypatch):
         return "CLE", [], []
     monkeypatch.setattr(PF, "game_props", fake); monkeypatch.setattr(PF, "record", lambda *a: None); monkeypatch.setattr(PF, "_kicked", lambda g: False)
     L = PF.digest_lines("IND", "CLE", {}, {}, {}, 17)
+    assert PF.left_out(L) == [{"name": "Quinshon Judkins", "pos": "RB", "missed": 2, "nth": 2}] and PF.left_out(SEC) == []
+    assert PF.pub_text(L, lambda n: n.split()[-1]) == "(조건을 채운 줄 없음): 뺀 선수(팀 경기를 2번 이상 빠졌다가 돌아온 첫 2경기는 싣지 않는다): Judkins(2경기 빠짐 · 돌아온 뒤 2번째 경기)"
+    two = [SEC[1].replace(" · 픽 팀 CIN:", " · 뺀 선수(팀 경기 2번 이상 빠졌다가 돌아온 첫 2경기 — 같은 식이 92.8%로 싣는 기준 95%에 못 미침) Tee Higgins(WR · 3경기 빠짐 · 돌아온 뒤 1번째 경기) · A.J. St. Brown(WR · 2경기 빠짐 · 돌아온 뒤 2번째 경기) · 픽 팀 CIN:"), SEC[2]]
+    assert [(x["name"], x["missed"], x["nth"]) for x in PF.left_out(two)] == [("Tee Higgins", 3, 1), ("A.J. St. Brown", 2, 2)] and " / 뺀 선수(" in PF.pub_text(two) and len(PF.market_first(two)) == 2
     assert len(L) == 1 and L[0].startswith("- 🧱 바닥선 선수 프롭: 해당 없음(픽 팀 CLE — 조건을 채운 줄 없음 · 뺀 선수(") and "Quinshon Judkins(RB · 2경기 빠짐 · 돌아온 뒤 2번째 경기)" in L[0]

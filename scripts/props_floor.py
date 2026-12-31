@@ -561,11 +561,26 @@ def market_first(sec):
     return out
 
 
+_GONE = re.compile(r"([^·()]+?)\(([A-Z]{1,3}) · (\d+)경기 빠짐 · 돌아온 뒤 (\d+)번째 경기\)")
+
+
+def left_out(sec):
+    """다이제스트 🧱 줄 머리의 「뺀 선수(…)」 → [{name, pos, missed, nth}] — 왜 프롭에 없는지 발행문·보드에 적는 데 쓴다(2026-12-26 Paul 「다른선수들은 프롭에 왜없지 부저랑 에디 등등」 — NBA 보드 「빠진 선수」 줄과 같은 뜻). 없으면 []."""
+    head = next((x for x in sec if x.strip().startswith("- 🧱 바닥선 선수 프롭")), "")
+    return [{"name": m[1].strip(), "pos": m[2], "missed": int(m[3]), "nth": int(m[4])} for m in _GONE.finditer(head.partition("· 뺀 선수(")[2].partition("에 못 미침)")[2])]
+
+
+def left_txt(sec, short=lambda nm: nm):
+    """「뺀 선수: Judkins(2경기 빠졌다가 돌아온 뒤 2번째 경기)」 | \"\"."""
+    g = left_out(sec)
+    return "" if not g else f"뺀 선수(팀 경기를 {BACK_MISS}번 이상 빠졌다가 돌아온 첫 {BACK_GAMES}경기는 싣지 않는다): " + " · ".join(f'{short(x["name"])}({x["missed"]}경기 빠짐 · 돌아온 뒤 {x["nth"]}번째 경기)' for x in g)
+
+
 def pub_text(sec, short=lambda nm: nm):
     """발행문 「- 선수 프롭」 뒤에 붙일 글 — 폴리마켓에 실제로 있는 줄(선수·항목마다 가장 낮은 것 하나) 먼저, 우리 바닥선은 끝에 참고로. short = 이름 줄이는 함수(gen_pub.sur). 바닥선 줄이 없으면 ""."""
-    rows = market_first(sec)
+    rows, gone = market_first(sec), left_txt(sec, short)
     if not rows:
-        return ""
+        return f"(조건을 채운 줄 없음): {gone}" if gone else ""
     real, ref, last, last2 = [], [], None, None
     for r in rows:
         who = short(r["name"])
@@ -574,7 +589,7 @@ def pub_text(sec, short=lambda nm: nm):
             real.append(("" if who == last else who + " ") + f'{r["item"]} {p["line"]:g} 이상 {p["ask"]}센트({WINDOW}경기 중 {p["n"]}번' + (f' · 평균 {r["avg"]}' if r["avg"] is not None else "") + ")")
             last = who
         ref.append(("" if who == last2 else who + " ") + f'{r["item"]} {r["floor"]} 이상'); last2 = who
-    tail = "우리 계산 줄(참고 · 폴리마켓에 거의 없음): " + " · ".join(ref)
+    tail = "우리 계산 줄(참고 · 폴리마켓에 거의 없음): " + " · ".join(ref) + (f" / {gone}" if gone else "")
     if not real:
         kicked = any("킥오프 때 기록된 줄" in x for x in sec if x.strip().startswith("- 🧱 바닥선 선수 프롭"))   # 2026-12-30 발행 세션 제보: 킥오프 뒤 판은 안 열린 게 아니라 값을 안 실은 것
         return f"({'킥오프 뒤 판이라 폴리마켓 값은 싣지 않음' if kicked else '폴리마켓에 이 선수들 줄이 아직 안 열림'} · 추천 아님): {tail}"
