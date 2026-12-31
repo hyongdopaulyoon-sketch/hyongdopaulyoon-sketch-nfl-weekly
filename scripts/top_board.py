@@ -128,8 +128,11 @@ def market_html(ls, src, pick="", res=None):
     import props_floor as PF
     d, rows = PB.parse(ls), PF.market_first(ls)
     n = sum(len(items) for _, items in d.get("tiers", []))
+    gone = PF.left_txt(ls)      # 「뺀 선수(…): 이름(…)」 — 왜 표에 없는지(12/26 Paul 「다른선수들은 프롭에 왜없지 부저랑 에디 등등」 · NBA 보드 「빠진 선수」 와 같은 뜻)
+    gone = f'<p class="axc">{esc(gone)}</p>' if gone else ""
     if not rows or len(rows) != n:
-        return props_html(ls, src, pick, res)
+        cut, sep, _ = d.get("note", "").partition(" · 뺀 선수(")      # 「해당 없음(… · 뺀 선수(…))」 — 뺀 선수는 아래 줄에 한 번만
+        return (f'<p class="axs">{esc(cut)})</p>' if sep and gone else props_html(ls, src, pick, res)) + gone
     res, trs, hit, tot, show = res or {}, [], 0, 0, False
     for r in rows:
         p = r["pm"][0] if r["pm"] else None
@@ -160,7 +163,7 @@ def market_html(ls, src, pick="", res=None):
     team = d["pick"]
     head = (f'이길 팀으로 본 <b{" class=pkw" if team == pick else ""}>{esc(team)}</b> 선수만' if team else "") + (f' · 결과 {hit}/{tot} 넘김(폴리마켓 줄 기준)' if tot else "")
     return ((f'<p class="axs">{head}</p>' if head else "")
-            + f'<div class="bt obt pmt"><table><thead><tr>{"".join(f"<th>{esc(c)}</th>" for c in cols)}</tr></thead><tbody>{body}</tbody></table></div>'
+            + f'<div class="bt obt pmt"><table><thead><tr>{"".join(f"<th>{esc(c)}</th>" for c in cols)}</tr></thead><tbody>{body}</tbody></table></div>{gone}'
             f'<p class="axc">추천 아님 — 16주차에 같은 방식으로 고른 48줄은 71% 맞았고 본전은 84%</p>'
             f'<p class="axc">{esc(src.replace(".md", ""))} 기준 · 전체 가격은 아래 접힘 칸</p>')
 

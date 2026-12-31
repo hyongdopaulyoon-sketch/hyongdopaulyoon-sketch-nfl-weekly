@@ -97,3 +97,16 @@ def test_market_first_falls_back_and_week_switch():
     assert TB.market_html([], "") == ""
     assert "obt pmt" not in TB.block("NYG", "DET", "DET", HEX, LS, "DIGEST.md")
     assert "obt pmt" in TB.block("NYG", "DET", "DET", HEX, LS, "DIGEST.md", pm=True)
+
+
+def test_left_out_players_line():
+    """12/30 — 복귀 첫 두 경기라 뺀 선수의 이름·이유 한 줄(표 바로 아래 · 「해당 없음」 인 경기에도)."""
+    import props_floor as PF
+    out = (f" · 뺀 선수(팀 경기 {PF.BACK_MISS}번 이상 빠졌다가 돌아온 첫 {PF.BACK_GAMES}경기 — 같은 식이 92.8%로 싣는 기준 95%에 못 미침) "
+           "Quinshon Judkins(RB · 2경기 빠짐 · 돌아온 뒤 2번째 경기)")
+    want = "Quinshon Judkins(2경기 빠짐 · 돌아온 뒤 2번째 경기)"
+    h = TB.market_html([PF.HEAD + out + " · 픽 팀 DET:"] + LS[1:], "DIGEST.md", "DET")
+    assert h.count(want) == 1 and h.index("</table>") < h.index(want) < h.index("추천 아님")
+    n = TB.market_html([f"- 🧱 바닥선 선수 프롭: 해당 없음(픽 팀 CLE — 조건을 채운 줄 없음{out})"], "DIGEST.md", "CLE")
+    assert n.count("Judkins") == 1 and want in n and '<p class="axs">해당 없음(픽 팀 CLE — 조건을 채운 줄 없음)</p>' in n
+    assert "뺀 선수" not in TB.market_html(LS, "DIGEST.md", "DET")
