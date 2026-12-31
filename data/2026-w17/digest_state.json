@@ -2,7 +2,7 @@
 "IND@CLE": {
 "spread_home": "-6.5",
 "total": "41.5",
-"ml": "+247/-304",
+"ml": "+247/-303",
 "qb": {
 "IND": "Anthony Richardson",
 "CLE": "Shedeur Sanders"
@@ -25,7 +25,7 @@
 "BAL@CIN": {
 "spread_home": "-10.5",
 "total": "51.5",
-"ml": "+442/-593",
+"ml": "+451/-610",
 "qb": {
 "BAL": "Jacoby Brissett",
 "CIN": "Joe Burrow"
@@ -58,7 +58,7 @@
 "DET@CHI": {
 "spread_home": "-6.0",
 "total": "49.5",
-"ml": "+201/-244",
+"ml": "+196/-236",
 "qb": {
 "DET": "Jared Goff",
 "CHI": "Caleb Williams"
@@ -80,7 +80,7 @@
 "WAS@JAX": {
 "spread_home": "-6.5",
 "total": "43.5",
-"ml": "+254/-314",
+"ml": "+254/-313",
 "qb": {
 "WAS": "Jayden Daniels",
 "JAX": "Trevor Lawrence"
@@ -128,8 +128,8 @@
 },
 "PHI@SF": {
 "spread_home": "-16.5",
-"total": "41.5",
-"ml": "+900/-1580",
+"total": "40.5",
+"ml": "+930/-1680",
 "qb": {
 "PHI": "Tanner McKee",
 "SF": "Brock Purdy"
@@ -152,31 +152,30 @@
 "SF": "17"
 }
 },
-"LV@ARI": {
-"spread_home": "5.5",
-"total": "46.5",
-"ml": "-249/+206",
+"KC@LAC": {
+"spread_home": "7.5",
+"total": "43.5",
+"ml": "-411/+324",
 "qb": {
-"LV": "Fernando Mendoza",
-"ARI": "Carson Beck"
+"KC": "Patrick Mahomes",
+"LAC": "Justin Herbert"
 },
 "out": {
-"LV": [
-"Michael Mayer",
-"Tyler Linderbaum"
+"KC": [
+"Felix Anudike-Uzomah",
+"Jadon Canady",
+"Omarr Norman-Lott",
+"Xavier Worthy"
 ],
-"ARI": [
-"Hjalte Froholdt",
-"Jared Harrison-Hunte",
-"Jayden Williams",
-"Jon Gaines II",
-"L.J. Collier",
-"Teagan Quitoriano"
+"LAC": [
+"Daiyan Henley",
+"Denzel Perryman",
+"Teair Tart"
 ]
 },
 "rw": {
-"LV": "17",
-"ARI": "17"
+"KC": "17",
+"LAC": "17"
 }
 },
 "MIN@NYJ": {
@@ -203,7 +202,7 @@
 "HOU@GB": {
 "spread_home": "-3.5",
 "total": "40.5",
-"ml": "+145/-173",
+"ml": "+148/-176",
 "qb": {
 "HOU": "C.J. Stroud",
 "GB": "Jordan Love"
@@ -225,36 +224,10 @@
 "GB": "17"
 }
 },
-"KC@LAC": {
-"spread_home": "7.0",
-"total": "44.5",
-"ml": "-403/+318",
-"qb": {
-"KC": "Patrick Mahomes",
-"LAC": "Justin Herbert"
-},
-"out": {
-"KC": [
-"Felix Anudike-Uzomah",
-"Jadon Canady",
-"Omarr Norman-Lott",
-"Xavier Worthy"
-],
-"LAC": [
-"Daiyan Henley",
-"Denzel Perryman",
-"Teair Tart"
-]
-},
-"rw": {
-"KC": "17",
-"LAC": "17"
-}
-},
 "PIT@TEN": {
 "spread_home": "2.5",
 "total": "38.5",
-"ml": "-146/+124",
+"ml": "-146/+123",
 "qb": {
 "PIT": "Will Howard",
 "TEN": "Cam Ward"
@@ -270,6 +243,33 @@
 "rw": {
 "PIT": "17",
 "TEN": "17"
+}
+},
+"LV@ARI": {
+"spread_home": "4.5",
+"total": "46.5",
+"ml": "-239/+198",
+"qb": {
+"LV": "Fernando Mendoza",
+"ARI": "Carson Beck"
+},
+"out": {
+"LV": [
+"Michael Mayer",
+"Tyler Linderbaum"
+],
+"ARI": [
+"Hjalte Froholdt",
+"Jared Harrison-Hunte",
+"Jayden Williams",
+"Jon Gaines II",
+"L.J. Collier",
+"Teagan Quitoriano"
+]
+},
+"rw": {
+"LV": "17",
+"ARI": "17"
 }
 },
 "DEN@NE": {
@@ -362,7 +362,7 @@
 "NO@ATL": {
 "spread_home": "2.5",
 "total": "45.5",
-"ml": "-131/+111",
+"ml": "-132/+112",
 "qb": {
 "NO": "Spencer Rattler",
 "ATL": "Daniel Jones"
@@ -376,5 +376,5 @@
 "ATL": "17"
 }
 },
-"_stamp": "12-31 14:19"
+"_stamp": "12-31 15:18"
 }
