@@ -398,17 +398,27 @@ ANGLE_TARGET = {"SP": 30, "A13": 30, "A14": 30, "A3": 30, "A4": 20, "A5": 20, "A
 #  A6 유지: 23픽 14-9(60.9%) +3.73u · 조건 ≥52.4% 충족 → 관찰 줄 계속(서술 전용 · ATS 각도라 판단 근거 아님 · 10판 ML 전용 불변)
 #  A3 폐기(2026-11-17 Paul 「a3버리자」 · 10주차 채점 뒤 30픽 도달): 16-14(53.3%) +0.54u · 평균 CLV +0.07점 — 사전 등록 「<50% 폐기 · ≥55% & CLV≥0 상정」 어느 쪽도 아님(중간) → Paul 결정으로 폐기. 11주차부터 생성 중단(기록 행은 남김 · 경기 단위 성적·관찰 줄에서 제외 — A10 과 같은 처리)
 #  A6 폐기(2026-12-27 Paul 「A6 종결하자」): 67픽 32-31-4(50.8%) −1.91u · 기준 52.4% 미달 + 올해 ESPN 개장값이 그 주 개장이 아니라 역사 검정(2024~25)과 다른 것을 세어 왔음 → 생성 중단(기록 행은 남김 · 경기 단위 성적에서 제외)
-RETIRED_KEYS = ("A1", "A2", "A10", "A3", "A6")
+#  A9 폐기(2027-01-01 Paul 「추천대로 종결하자」): 사전 등록 20픽 도달 7-13(35.0%) −6.64u · 평균 CLV −0.2점 — 조건 「20픽 ≥52.4%」 미달(14·15주차 소급 24픽 14-10 을 더해도 21-23 47.7%)
+#   → 생성 중단(기록 행은 남김 · 경기 단위 성적에서 제외 · 소급 행 A9B 도 — retired_row)
+RETIRED_KEYS = ("A1", "A2", "A10", "A3", "A6", "A9")
 ANGLE_VERDICT = {"A10": "폐기(2026-11-15 Paul — 20픽 7-13 35% −6.65u · 조건 ≥50% & 수익 플러스 미달 · 생성 중단)",
                  "A3": "폐기(2026-11-17 Paul 「a3버리자」 — 30픽 16-14 53% +0.54u · 승격 조건 ≥55% 미달 · 생성 중단)",
                  "A8": "유지(2026-12-27 Paul 「추천대로 가자 일단은」 — 41픽 28-13 68% +2.11u · 배당 기대 25.9승 · 마감 대비 −2.95%p · 뒤 21픽 13-8 −3.16u(기대 14.3승) · 소액 관심 근거만·확률 불변 · 60픽에 재보고 / 2026-11-17 20픽 15-5 +5.27u 유지)",
-                 "A6": "폐기(2026-12-27 Paul 「A6 종결하자」 — 67픽 32-31-4 51% −1.91u · 기준 52.4% 미달 · 올해 개장값이 역사 검정과 다른 정의 · 생성 중단)"}
+                 "A6": "폐기(2026-12-27 Paul 「A6 종결하자」 — 67픽 32-31-4 51% −1.91u · 기준 52.4% 미달 · 올해 개장값이 역사 검정과 다른 정의 · 생성 중단)",
+                 "A9": "폐기(2027-01-01 Paul 「추천대로 종결하자」 — 20픽 7-13 35% −6.64u · 기준 52.4% 미달 · 생성 중단)"}
 # A11·A12(2026-11-05 사전 등록 · 조정 금지 · 서술 전용 점수 0 · 각 30픽 판정 — <50% 폐기 · ≥55% & 평균 CLV ≥0 이면 Paul 상정):
 # A11 = 실외·open & ESPN 날씨 문자열 rain|shower|thunder|storm|drizzle(snow|sleet|flurr 제외) → 그 시점 총점 Under · 판정은 경기 당일(PT) 판만, 킥오프 뒤 동결.
 # A12 = 언더독 팀 예상 선발 QB 가 2010~ 정규시즌 선발 기록 없음 & 그 팀 직전 경기 선발과 다름 & 상대가 스프레드 7+ 페이버릿 → 페이버릿 ML(현재 DK).
 import re as _re
 _RAIN = _re.compile(r"rain|shower|thunder|storm|drizzle", _re.I); _SNOWX = _re.compile(r"snow|sleet|flurr", _re.I)
 _QBHIST = None
+
+
+def retired_row(r):
+    """폐기한 각도의 행인가 — 소급 행(id 끝 A9B·A8Bh 꼴)도 같은 각도로 본다. 경기 단위 성적에서 함께 뺀다
+    (2027-01-01: 소급 행은 grade·id 끝이 달라 폐기 뒤에도 남았다 — A1 소급 3행 · A9 소급 24행)."""
+    m = _re.match(r"A\d+", str(r.get("id") or "").split(":")[-1])
+    return bool(m) and m.group() in RETIRED_KEYS
 
 
 def _qkey(nm):
@@ -640,7 +650,7 @@ def angles(week):
                     cand[f'{m["game_id"]}:ml:A8'] = (f"{a}@{h}", f"{t} ML", "A8", f"{t} 한 포제션 경기 {round(pct_ * n1)}-{n1 - round(pct_ * n1)}({100 * pct_:.0f}%)", "ml", "", o_ or "+100")
         _kick = g.get("kickoff_utc") or ""
         _tl = fnum(m.get("mkt_total"))
-        if _tl is not None and _kick[5:7] in ("12", "01") and (g.get("roof") or "").lower() in ("outdoors", "open"):   # A9 — 12월~ 실외 오버
+        if "A9" not in RETIRED_KEYS and _tl is not None and _kick[5:7] in ("12", "01") and (g.get("roof") or "").lower() in ("outdoors", "open"):   # A9(2027-01-01 폐기 — 생성 중단) — 12월~ 실외 오버
             cand[f'{m["game_id"]}:total:A9'] = (f"{a}@{h}", f"Over {_tl:g}", "A9", f"{_kick[:10]} 실외({g.get('roof')}) · 총점 {_tl:g}", "total", f"{_tl:g}", "-110")
         if os_ is not None and hl != os_ and "A6" not in RETIRED_KEYS:                      # A6(2026-12-27 폐기 — 생성 중단) — 키 넘버 역행(이동 반대쪽, 현재 라인)
             crossed = any((abs(os_) < k <= abs(hl)) or (abs(hl) < k <= abs(os_)) for k in A6_KEYS)
@@ -785,7 +795,7 @@ def stats():
     _ov = sum(1 for r in _sp if (r["id"].split(":")[0], r["side"].split()[0]) in _a6g)
     print(f"  {SP_GRADE}: {rec(_sp) if _sp else '0픽'} · 판정 = {SP_VERDICT}"
           + f" · 스프레드 픽 {len(_sp)}건 중 A6 조건 {_ov}건은 A6 장부와 같은 경기(장부는 따로 — 두 줄을 합산하지 않는다)")
-    _w, _l, _p, _n, _dup, _cf = angle_game_record([r for r in rows if r["grade"] not in tuple(ANGLE_GRADES[k_] for k_ in RETIRED_KEYS)])
+    _w, _l, _p, _n, _dup, _cf = angle_game_record([r for r in rows if not retired_row(r)])
     print(f"  ▶ 경기 단위(같은 경기·같은 시장·같은 팀 쪽 각도는 1건): {_w}-{_l}" + (f"-{_p}" if _p else "")
           + f" · {_n}건 중 각도 2개+ 겹친 건 {_dup} · 상충(같은 경기 반대쪽 각도) {_cf}경기는 전적 제외 — 각도별 줄은 겹침을 중복으로 센다")
     print("— 아래는 10판 전 기록(참고 · 손익분기 52.4%(−110) 기준) —")

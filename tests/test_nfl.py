@@ -927,14 +927,36 @@ def test_a6_retired():
     """2026-12-27 Paul 「A6 종결하자」 — 새 행을 만들지 않고 경기 단위 성적에서 빠지며 판정 글이 폐기로 나온다."""
     import picks as P
     assert "A6" in P.RETIRED_KEYS and P.ANGLE_VERDICT["A6"].startswith("폐기")
-    assert not {"A7", "A8", "A9", "A11", "A12", "A13", "A14"} & set(P.RETIRED_KEYS)
+    assert not {"A7", "A8", "A11", "A12", "A13", "A14"} & set(P.RETIRED_KEYS)
+
+
+def test_a9_retired(tmp_path, monkeypatch):
+    """2027-01-01 Paul 「추천대로 종결하자」 — 새 행을 만들지 않고 미채점 행은 다음 실행에서 지운다 · 채점된 행은 남는다 · 경기 단위 성적에서는 소급 행(A9B)까지 빠진다."""
+    import stat_research as SR, team_hex as TH
+    gid = "2026_17_IND_CLE"; wd = tmp_path / "2026-w17"; wd.mkdir()
+    N.wcsv(str(wd / "games.csv"), ["game_id", "away", "home", "kickoff_utc", "roof"], [[gid, "IND", "CLE", "2099-12-15T18:00Z", "outdoors"]])
+    N.wcsv(str(wd / "model.csv"), ["game_id", "away", "home", "mkt_spread_home", "mkt_total"], [[gid, "IND", "CLE", "-3", "41.5"]])
+    row = lambda i, res, wk, g="각도 관찰 A9(소급)": {k: "" for k in P.HDR} | dict(id=i, season=2026, week=wk, game="X@Y", market="total", side="Over 40", grade=g, result=res)
+    for k, v in (("DATA", str(tmp_path)), ("PICKS", str(tmp_path / "picks.csv")), ("_ONE", {})):
+        monkeypatch.setattr(P, k, v)
+    monkeypatch.setattr(SR, "load", lambda *a, **k: ({}, {}, {})); monkeypatch.setattr(TH, "week_values", lambda w: {})
+    P.save([row("g16:total:A9", "L", 16, P.ANGLE_GRADES["A9"]), row("g14:total:A9B", "W", 14), row("g14:ml:A8B", "W", 14, "각도 관찰 A8(소급)")])
+    ids = lambda: {r["id"] for r in P.rd(P.PICKS)}
+    now_keys = P.RETIRED_KEYS
+    monkeypatch.setattr(P, "RETIRED_KEYS", tuple(k for k in now_keys if k != "A9")); P.angles(17)
+    assert f"{gid}:total:A9" in ids()                              # 폐기 전이라면 생기던 경기
+    monkeypatch.setattr(P, "RETIRED_KEYS", now_keys); P.angles(17)
+    assert ids() == {"g16:total:A9", "g14:total:A9B", "g14:ml:A8B"}
+    assert P.ANGLE_VERDICT["A9"].startswith("폐기(2027-01-01")
+    assert [P.retired_row({"id": "x:total:" + k}) for k in ("A9", "A9B", "A1B", "A8Bh", "A10", "A11", "SP", "ML")] == [True, True, True, False, True, False, False, False]
+    assert P.angle_game_record([r for r in P.rd(P.PICKS) if not P.retired_row(r)])[:3] == (1, 0, 0)
 
 
 def test_board_marks_retired_angles():
     """2026-12-27 Paul 「A6 종결하자」 — 보드 관찰 표·코드 풀이에서 폐기한 각도는 「판정 20픽」 대신 「판정 = 폐기」 로 보인다."""
     import nfl_board as B
     assert B.retired_note("A6") == "12/27 판정 = 폐기" and B.retired_note("A10") == "11/15 판정 = 폐기"
-    assert B.retired_note("A8") == "" and B.retired_note("A9") == ""
+    assert B.retired_note("A9") == "1/1 판정 = 폐기" and B.retired_note("A8") == "" and B.retired_note("A7") == ""
 
 
 def test_board_team_state_expected_wins():
