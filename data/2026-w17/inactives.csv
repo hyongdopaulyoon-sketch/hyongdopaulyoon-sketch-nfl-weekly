@@ -1,54 +1,54 @@
 ﻿game,team,player,pos,status,reason,detail,announced_utc,official,star,snap_pct
-BAL@CIN,BAL,Gage Larvadain,WR,Active,,,2026-12-31T22:14,0,0,20
-BAL@CIN,BAL,Chidobe Awuzie,CB,Out,Neck,Not Specified,2026-12-31T00:59,0,0,16
-BAL@CIN,BAL,Keyon Martin,CB,Active,,,2026-12-31T00:38,0,0,21
-BAL@CIN,BAL,Ronnie Stanley,OT,Out,Ankle,Not Specified,2026-12-31T00:35,0,1,82
-BAL@CIN,BAL,Kyle Hamilton,S,Out,Groin,Not Specified,2026-12-30T20:25,0,1,82
-BAL@CIN,BAL,Nate Wiggins,CB,Active,,,2026-12-30T20:23,0,1,65
-BAL@CIN,BAL,Marlon Humphrey,CB,Out,Neck,Stinger,2026-12-30T20:18,0,1,80
-BAL@CIN,BAL,Josh Cuevas,TE,Active,,,2026-12-30T02:05,0,0,23
-BAL@CIN,BAL,Kaimon Rucker,LB,Active,,,2026-12-30T00:31,0,0,13
-BAL@CIN,BAL,Keondre Jackson,S,Active,,,2026-12-29T22:38,0,0,
-BAL@CIN,BAL,Mike Green,LB,Out,IR · Foot,Surgery,2026-12-29T21:16,0,0,53
-BAL@CIN,BAL,Jaylinn Hawkins,S,Out,IR · Back,Not Specified,2026-12-29T21:08,0,1,75
-BAL@CIN,BAL,Trenton Simpson,LB,Active,,,2026-12-29T03:55,0,1,76
-BAL@CIN,BAL,Roquan Smith,LB,Active,,,2026-12-29T03:47,0,1,100
-BAL@CIN,BAL,Calais Campbell,DE,Active,,,2026-12-29T03:31,0,0,49
-BAL@CIN,BAL,Matt Hibner,TE,Active,,,2026-12-29T01:50,0,0,54
-BAL@CIN,BAL,John Jenkins,DT,Out,IR · Undisclosed,Not Specified,2026-12-29T00:34,0,0,
-BAL@CIN,BAL,Bilhal Kone,CB,Active,,,2026-12-29T00:29,0,0,
-BAL@CIN,BAL,Lamar Jackson,QB,Out,IR · Thumb,Surgery,2026-12-28T23:47,0,0,
-BAL@CIN,BAL,Aeneas Peebles,DT,Active,,,2026-12-28T18:21,0,0,
-BAL@CIN,BAL,Emery Jones Jr.,OT,Active,,,2026-12-28T18:21,0,0,32
-BAL@CIN,BAL,Adam Randall,RB,Active,,,2026-12-28T18:21,0,0,
-BAL@CIN,BAL,Tyler Loop,PK,Active,,,2026-12-28T02:59,0,0,
-BAL@CIN,BAL,Mark Andrews,TE,Active,,,2026-12-28T02:08,0,1,63
-BAL@CIN,BAL,Ja'Kobi Lane,WR,Active,,,2026-12-28T00:34,0,1,80
-BAL@CIN,CIN,Joe Flacco,QB,Active,,,2026-12-31T15:45,0,0,11
-BAL@CIN,CIN,Joe Burrow,QB,Active,,,2026-12-31T15:14,0,1,93
-BAL@CIN,CIN,Dalton Risner,G,Out,Knee,Surgery,2026-12-31T03:11,0,1,93
-BAL@CIN,CIN,Cedric Johnson,DE,Out,Shoulder,Not Specified,2026-12-31T00:49,0,0,23
-BAL@CIN,CIN,Shemar Stewart,DE,Out,Knee,Not Specified,2026-12-31T00:46,0,0,21
-BAL@CIN,CIN,Swayze Bozeman,LB,Out,Neck,Not Specified,2026-12-31T00:42,0,0,10
-BAL@CIN,CIN,Dax Hill,CB,Out,Concussion,Concussion,2026-12-30T20:38,0,1,75
-BAL@CIN,CIN,Joe Giles-Harris,LB,Active,,,2026-12-30T20:11,0,0,6
-BAL@CIN,CIN,Samaje Perine,RB,Active,,,2026-12-30T20:08,0,0,44
-BAL@CIN,CIN,Chase Brown,RB,Active,,,2026-12-30T20:04,0,1,76
-BAL@CIN,CIN,Barrett Carter,LB,Active,,,2026-12-29T05:55,0,1,94
-BAL@CIN,CIN,Jordan Battle,S,Active,,,2026-12-29T05:48,0,1,92
-BAL@CIN,CIN,Bryan Cook,S,Active,,,2026-12-29T04:56,0,1,92
-BAL@CIN,CIN,Jack Endries,TE,Active,,,2026-12-29T03:00,0,0,32
-BAL@CIN,CIN,Drew Sample,TE,Active,,,2026-12-29T02:52,0,0,55
-BAL@CIN,CIN,Dohnte Meyers,WR,Active,,,2026-12-29T02:44,0,0,28
-BAL@CIN,CIN,Tahj Brooks,RB,Active,,,2026-12-29T02:28,0,0,16
-BAL@CIN,CIN,DJ Ivey,CB,Active,,,2026-12-29T02:16,0,0,20
-BAL@CIN,CIN,Colbie Young,WR,Active,,,2026-12-29T00:32,0,0,36
-BAL@CIN,CIN,Jacob Bayer,C,Active,,,2026-12-28T18:26,0,0,
-BAL@CIN,CIN,Brian Parker II,OT,Active,,,2026-12-28T18:26,0,0,
-BAL@CIN,CIN,Landon Robinson,DT,Active,,,2026-12-28T18:26,0,0,
-BAL@CIN,CIN,Andrei Iosivas,WR,Active,,,2026-12-27T22:19,0,0,34
-BAL@CIN,CIN,Cashius Howell,DE,Out,IR · Wrist,Surgery,2026-12-27T19:42,0,0,
-BAL@CIN,CIN,Evan McPherson,PK,Active,,,2026-12-27T18:22,0,0,
+BAL@CIN,BAL,Aeneas Peebles,DT,Out,Coach's Decision,Not Specified,2026-12-31T23:48,1,0,
+BAL@CIN,BAL,Kyle Hamilton,S,Out,Groin,Not Specified,2026-12-31T23:48,1,1,82
+BAL@CIN,BAL,Marlon Humphrey,CB,Out,Neck,Stinger,2026-12-31T23:48,1,1,80
+BAL@CIN,BAL,Rayshaun Benny,DT,Out,Coach's Decision,Not Specified,2026-12-31T23:48,1,0,
+BAL@CIN,BAL,Gage Larvadain,WR,Active,,,2026-12-31T22:14,1,0,20
+BAL@CIN,BAL,Chidobe Awuzie,CB,Out,Neck,Not Specified,2026-12-31T00:59,1,0,16
+BAL@CIN,BAL,Keyon Martin,CB,Active,Coach's Decision,Not Specified,2026-12-31T00:38,1,0,21
+BAL@CIN,BAL,Ronnie Stanley,OT,Out,Ankle,Not Specified,2026-12-31T00:35,1,1,82
+BAL@CIN,BAL,Nate Wiggins,CB,Active,,,2026-12-30T20:23,1,1,65
+BAL@CIN,BAL,Josh Cuevas,TE,Active,,,2026-12-30T02:05,1,0,23
+BAL@CIN,BAL,Kaimon Rucker,LB,Active,,,2026-12-30T00:31,1,0,13
+BAL@CIN,BAL,Keondre Jackson,S,Active,,,2026-12-29T22:38,1,0,
+BAL@CIN,BAL,Mike Green,LB,Out,IR · Foot,Surgery,2026-12-29T21:16,1,0,53
+BAL@CIN,BAL,Jaylinn Hawkins,S,Out,IR · Back,Not Specified,2026-12-29T21:08,1,1,75
+BAL@CIN,BAL,Trenton Simpson,LB,Active,,,2026-12-29T03:55,1,1,76
+BAL@CIN,BAL,Roquan Smith,LB,Active,,,2026-12-29T03:47,1,1,100
+BAL@CIN,BAL,Calais Campbell,DE,Active,,,2026-12-29T03:31,1,0,49
+BAL@CIN,BAL,Matt Hibner,TE,Active,,,2026-12-29T01:50,1,0,54
+BAL@CIN,BAL,John Jenkins,DT,Out,IR · Undisclosed,Not Specified,2026-12-29T00:34,1,0,
+BAL@CIN,BAL,Bilhal Kone,CB,Active,,,2026-12-29T00:29,1,0,
+BAL@CIN,BAL,Lamar Jackson,QB,Out,IR · Thumb,Surgery,2026-12-28T23:47,1,0,
+BAL@CIN,BAL,Emery Jones Jr.,OT,Active,,,2026-12-28T18:21,1,0,32
+BAL@CIN,BAL,Adam Randall,RB,Active,,,2026-12-28T18:21,1,0,
+BAL@CIN,BAL,Tyler Loop,PK,Active,,,2026-12-28T02:59,1,0,
+BAL@CIN,BAL,Mark Andrews,TE,Active,,,2026-12-28T02:08,1,1,63
+BAL@CIN,CIN,Brian Parker II,OT,Out,Coach's Decision,Not Specified,2026-12-31T23:47,1,0,
+BAL@CIN,CIN,Landon Robinson,DT,Out,Coach's Decision,Not Specified,2026-12-31T23:47,1,0,
+BAL@CIN,CIN,Dax Hill,CB,Out,Concussion,Concussion,2026-12-31T23:47,1,1,75
+BAL@CIN,CIN,Joe Flacco,QB,Active,,,2026-12-31T15:45,1,0,11
+BAL@CIN,CIN,Joe Burrow,QB,Active,,,2026-12-31T15:14,1,1,93
+BAL@CIN,CIN,Dalton Risner,G,Out,Knee,Surgery,2026-12-31T03:11,1,1,93
+BAL@CIN,CIN,Cedric Johnson,DE,Out,Shoulder,Not Specified,2026-12-31T00:49,1,0,23
+BAL@CIN,CIN,Shemar Stewart,DE,Out,Knee,Not Specified,2026-12-31T00:46,1,0,21
+BAL@CIN,CIN,Swayze Bozeman,LB,Out,Neck,Not Specified,2026-12-31T00:42,1,0,10
+BAL@CIN,CIN,Joe Giles-Harris,LB,Active,,,2026-12-30T20:11,1,0,6
+BAL@CIN,CIN,Samaje Perine,RB,Active,,,2026-12-30T20:08,1,0,44
+BAL@CIN,CIN,Chase Brown,RB,Active,,,2026-12-30T20:04,1,1,76
+BAL@CIN,CIN,Barrett Carter,LB,Active,,,2026-12-29T05:55,1,1,94
+BAL@CIN,CIN,Jordan Battle,S,Active,,,2026-12-29T05:48,1,1,92
+BAL@CIN,CIN,Bryan Cook,S,Active,,,2026-12-29T04:56,1,1,92
+BAL@CIN,CIN,Jack Endries,TE,Active,,,2026-12-29T03:00,1,0,32
+BAL@CIN,CIN,Drew Sample,TE,Active,,,2026-12-29T02:52,1,0,55
+BAL@CIN,CIN,Dohnte Meyers,WR,Active,,,2026-12-29T02:44,1,0,28
+BAL@CIN,CIN,Tahj Brooks,RB,Active,,,2026-12-29T02:28,1,0,16
+BAL@CIN,CIN,DJ Ivey,CB,Active,,,2026-12-29T02:16,1,0,20
+BAL@CIN,CIN,Colbie Young,WR,Active,,,2026-12-29T00:32,1,0,36
+BAL@CIN,CIN,Jacob Bayer,C,Active,,,2026-12-28T18:26,1,0,
+BAL@CIN,CIN,Andrei Iosivas,WR,Active,,,2026-12-27T22:19,1,0,34
+BAL@CIN,CIN,Cashius Howell,DE,Out,IR · Wrist,Surgery,2026-12-27T19:42,1,0,
+BAL@CIN,CIN,Evan McPherson,PK,Active,,,2026-12-27T18:22,1,0,
 WAS@JAX,WAS,Tim Settle,DT,Active,,,2026-12-31T21:38,0,1,60
 WAS@JAX,WAS,Amik Robertson,CB,Active,,,2026-12-31T21:38,0,1,92
 WAS@JAX,WAS,Austin Keys,LB,Active,,,2026-12-31T21:38,0,0,
@@ -275,13 +275,14 @@ NYG@DAL,NYG,J.C. Davis,OT,Active,,,2026-12-29T12:06,0,0,
 NYG@DAL,NYG,Thomas Fidone II,TE,Active,,,2026-12-29T12:06,0,0,16
 NYG@DAL,NYG,Tyrone Tracy Jr.,RB,Active,,,2026-12-29T05:31,0,0,49
 NYG@DAL,NYG,Malik Nabers,WR,Active,,,2026-12-29T05:22,0,1,78
+NYG@DAL,DAL,Shavon Revel Jr.,CB,Out,IR · Ankle,Surgery,2026-12-31T20:19,0,0,37
+NYG@DAL,DAL,Michael Trigg,TE,Active,,,2026-12-31T23:17,0,0,
 NYG@DAL,DAL,Luke Schoonmaker,TE,Out,IR · Ankle,Sprain,2026-12-31T20:19,0,0,15
 NYG@DAL,DAL,Marist Liufau,LB,Active,,,2026-12-31T21:45,0,0,
 NYG@DAL,DAL,James Houston,LB,Active,,,2026-12-31T21:45,0,0,32
 NYG@DAL,DAL,Ameer Speed,CB,Questionable,Knee,Not Specified,2026-12-31T21:44,0,0,10
 NYG@DAL,DAL,CeeDee Lamb,WR,Questionable,Concussion,Concussion,2026-12-31T21:25,0,1,84
 NYG@DAL,DAL,Jonathan Mingo,WR,Out,IR · Ankle,Surgery,2026-12-31T20:38,0,0,8
-NYG@DAL,DAL,Shavon Revel Jr.,CB,Out,IR · Ankle,Surgery,2026-12-31T20:19,0,0,37
 NYG@DAL,DAL,Caleb Downs,S,Active,,,2026-12-31T02:16,0,1,93
 NYG@DAL,DAL,Quinnen Williams,DT,Questionable,Ribs,Not Specified,2026-12-30T23:05,0,1,70
 NYG@DAL,DAL,Tyler Goodson,RB,Questionable,Knee,Not Specified,2026-12-30T22:58,0,0,17
@@ -299,7 +300,6 @@ NYG@DAL,DAL,Brandon Aubrey,PK,Active,,,2026-12-28T05:37,0,0,
 NYG@DAL,DAL,Ryan Flournoy,WR,Active,,,2026-12-28T05:22,0,1,74
 NYG@DAL,DAL,Javonte Williams,RB,Active,,,2026-12-28T05:22,0,1,77
 NYG@DAL,DAL,Malik Hooker,S,Questionable,Back,Not Specified,2026-12-28T00:11,0,0,29
-NYG@DAL,DAL,Camden Brown,WR,Out,IR · Collarbone,Not Specified,2026-12-26T19:13,0,0,27
 PIT@TEN,PIT,Pat Freiermuth,TE,Questionable,Knee,Not Specified,2026-12-31T21:00,0,1,74
 PIT@TEN,PIT,Jaquan Brisker,S,Active,,,2026-12-31T03:51,0,1,100
 PIT@TEN,PIT,Payton Wilson,LB,Active,,,2026-12-31T03:42,0,1,90
@@ -654,22 +654,22 @@ DET@CHI,CHI,Colston Loveland,TE,Active,,,2026-12-25T22:25,0,1,63
 DET@CHI,CHI,Luther Burden III,WR,Active,,,2026-12-25T22:20,0,1,63
 DET@CHI,CHI,Rome Odunze,WR,Active,,,2026-12-25T22:17,0,1,83
 DET@CHI,CHI,Caleb Williams,QB,Active,,,2026-12-25T22:14,0,1,100
+PHI@SF,PHI,Riq Woolen,CB,Active,,,2026-12-31T23:12,0,0,
+PHI@SF,PHI,Tyler Steen,G,Active,,,2026-12-31T23:11,0,1,98
 PHI@SF,PHI,Marcus Epps,S,Out,IR · Shoulder,Not Specified,2026-12-31T20:02,0,1,66
 PHI@SF,PHI,Emmanuel Henderson Jr.,WR,Active,,,2026-12-31T19:59,0,0,
 PHI@SF,PHI,DeVonta Smith,WR,Questionable,Calf,Not Specified,2026-12-31T19:41,0,1,89
 PHI@SF,PHI,Jalen Carter,DT,Questionable,Neck,Not Specified,2026-12-31T00:21,0,0,56
-PHI@SF,PHI,Jihaad Campbell,LB,Questionable,,,2026-12-31T00:19,0,1,95
+PHI@SF,PHI,Jihaad Campbell,LB,Active,,,2026-12-31T00:19,0,1,95
 PHI@SF,PHI,Darius Cooper,WR,Questionable,Knee,Not Specified,2026-12-30T23:50,0,0,59
 PHI@SF,PHI,Will Shipley,RB,Questionable,Abdomen,Not Specified,2026-12-30T23:43,0,0,37
 PHI@SF,PHI,Nolan Smith Jr.,LB,Questionable,Elbow,Not Specified,2026-12-30T23:20,0,0,45
-PHI@SF,PHI,Tyler Steen,G,Questionable,Neck,Not Specified,2026-12-30T23:20,0,1,98
 PHI@SF,PHI,Kenny Moore II,CB,Questionable,Foot,Not Specified,2026-12-30T23:20,0,0,4
 PHI@SF,PHI,Landon Dickerson,G,Questionable,Ankle,Not Specified,2026-12-30T23:19,0,1,92
 PHI@SF,PHI,Moro Ojomo,DT,Questionable,Groin,Not Specified,2026-12-30T23:18,0,1,68
 PHI@SF,PHI,Jordan Mailata,OT,Questionable,Knee,Not Specified,2026-12-30T23:17,0,1,92
 PHI@SF,PHI,Quinyon Mitchell,CB,Questionable,Shoulder,Not Specified,2026-12-30T23:17,0,1,100
 PHI@SF,PHI,Jeremiah Trotter Jr.,LB,Out,IR · Knee - ACL,Surgery,2026-12-29T22:37,0,1,63
-PHI@SF,PHI,Riq Woolen,CB,Questionable,Quadriceps,Not Specified,2026-12-29T12:07,0,0,
 PHI@SF,PHI,Jonathan Jones,CB,Questionable,Ankle,Not Specified,2026-12-29T12:07,0,1,88
 PHI@SF,PHI,Cole Payton,QB,Active,,,2026-12-28T20:23,0,0,
 PHI@SF,PHI,Ajani Cornelius,OT,Active,,,2026-12-28T18:40,0,0,
@@ -679,7 +679,9 @@ PHI@SF,PHI,Cooper DeJean,CB,Active,,,2026-12-25T17:34,0,1,98
 PHI@SF,PHI,Andrew Mukuba,S,Active,,,2026-12-25T17:32,0,1,99
 PHI@SF,PHI,Elijah Moore,WR,Active,,,2026-12-25T17:27,0,0,49
 PHI@SF,PHI,Jake Elliott,PK,Active,,,2026-12-25T16:11,0,0,
-PHI@SF,SF,Christian McCaffrey,RB,Questionable,Abdomen,Not Specified,2026-12-31T22:42,0,1,76
+PHI@SF,SF,Kaelon Black,RB,Active,,,2026-12-31T23:41,0,0,21
+PHI@SF,SF,Renardo Green,CB,Questionable,Knee,Not Specified,2026-12-31T23:33,0,1,92
+PHI@SF,SF,Christian McCaffrey,RB,Doubtful,Abdomen,Not Specified,2026-12-31T23:25,0,1,76
 PHI@SF,SF,Mike Evans,WR,Questionable,Achilles,Tendinitis,2026-12-31T21:19,0,0,59
 PHI@SF,SF,Deebo Samuel Sr.,WR,Questionable,Shoulder,Not Specified,2026-12-31T21:16,0,0,44
 PHI@SF,SF,Fred Warner,LB,Active,,,2026-12-31T03:03,0,1,93
@@ -694,7 +696,6 @@ PHI@SF,SF,De'Zhaun Stribling,WR,Out,IR · Ankle,Surgery,2026-12-30T19:33,0,0,
 PHI@SF,SF,Brandin Cooks,WR,Active,,,2026-12-30T02:28,0,0,25
 PHI@SF,SF,Jordan James,RB,Active,,,2026-12-30T02:20,0,0,10
 PHI@SF,SF,Jordan Watkins,WR,Active,,,2026-12-29T01:56,0,0,37
-PHI@SF,SF,Kaelon Black,RB,Active,,,2026-12-29T01:07,0,0,21
 PHI@SF,SF,Mykel Williams,DE,Questionable,Concussion,Concussion,2026-12-29T00:54,0,0,43
 PHI@SF,SF,Deommodore Lenoir,CB,Questionable,Knee - MCL,Sprain,2026-12-29T00:46,0,1,76
 PHI@SF,SF,Khalid Kareem,DE,Active,,,2026-12-28T18:42,0,0,
@@ -703,7 +704,6 @@ PHI@SF,SF,Eddy Pineiro,PK,Active,,,2026-12-28T03:11,0,0,
 PHI@SF,SF,Demarcus Robinson,WR,Active,,,2026-12-28T01:24,0,0,47
 PHI@SF,SF,George Kittle,TE,Active,,,2026-12-28T01:22,0,1,88
 PHI@SF,SF,Keenan Allen,WR,Active,,,2026-12-28T01:21,0,1,60
-PHI@SF,SF,Brock Purdy,QB,Active,,,2026-12-28T01:20,0,1,97
 DEN@NE,DEN,Jordan Turner,LB,Active,,,2026-12-31T16:28,0,0,59
 DEN@NE,DEN,Sai'vion Jones,DE,Out,IR · Hamstring,Not Specified,2026-12-31T01:24,0,0,
 DEN@NE,DEN,Nick Gargiulo,G,Out,Knee - ACL,Surgery,2026-12-31T01:07,0,0,
@@ -804,6 +804,7 @@ HOU@GB,GB,Kevin Zeitler,G,Questionable,Quadriceps,Not Specified,2026-12-25T21:08
 HOU@GB,GB,Warren Brinson,DT,Active,,,2026-12-25T16:42,0,0,53
 HOU@GB,GB,Lukas Van Ness,DE,Active,,,2026-12-24T19:13,0,1,61
 HOU@GB,GB,Tanner Arkin,TE,Active,,,2026-12-21T17:16,0,0,3
+NYG@DAL,DAL,Camden Brown,WR,Out,IR · Collarbone,Not Specified,2026-12-26T19:13,0,0,27
 HOU@GB,HOU,Dominique Robinson,DE,Out,IR · Knee,Not Specified,2026-12-22T00:59,0,0,4
 HOU@GB,GB,Karl Brooks,DT,Out,IR · Knee,Not Specified,2026-12-20T00:50,0,0,25
 WAS@JAX,JAX,Zach Durfee,DE,Out,IR · Oblique,Not Specified,2026-12-26T05:21,0,0,

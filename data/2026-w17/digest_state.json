@@ -56,9 +56,9 @@
 }
 },
 "DET@CHI": {
-"spread_home": "-6.0",
+"spread_home": "-5.5",
 "total": "49.5",
-"ml": "+196/-236",
+"ml": "+197/-237",
 "qb": {
 "DET": "Jared Goff",
 "CHI": "Caleb Williams"
@@ -80,7 +80,7 @@
 "WAS@JAX": {
 "spread_home": "-6.5",
 "total": "43.5",
-"ml": "+254/-313",
+"ml": "+254/-314",
 "qb": {
 "WAS": "Jayden Daniels",
 "JAX": "Trevor Lawrence"
@@ -127,9 +127,9 @@
 }
 },
 "PHI@SF": {
-"spread_home": "-16.5",
-"total": "40.5",
-"ml": "+930/-1680",
+"spread_home": "-15.5",
+"total": "39.5",
+"ml": "+820/-1360",
 "qb": {
 "PHI": "Tanner McKee",
 "SF": "Brock Purdy"
@@ -376,5 +376,5 @@
 "ATL": "17"
 }
 },
-"_stamp": "12-31 15:18"
+"_stamp": "12-31 15:58"
 }
